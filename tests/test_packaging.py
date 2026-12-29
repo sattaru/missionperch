@@ -64,14 +64,14 @@ class Cli(unittest.TestCase):
     def test_python_m_version(self):
         r = run(["-m", "paneboard", "--version"], self.tmp)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(r.stdout.strip(), "paneboard " + paneboard.__version__)
+        self.assertEqual(r.stdout.strip(), "missionperch " + paneboard.__version__)
 
     def test_doctor_masks_home_and_prints_no_secrets(self):
         env = child_env(self.tmp, PANEBOARD_DATA_DIR=os.path.join(self.tmp, "home", "pbdata"), ANTHROPIC_API_KEY="sk-ant-zzsecret")
         r = run(["-m", "paneboard", "doctor"], self.tmp, env=env)
         self.assertEqual(r.returncode, 0, r.stderr)
         out = r.stdout
-        for needle in ("paneboard " + paneboard.__version__, "python ", "config file: none", "data dir: ~",
+        for needle in ("missionperch " + paneboard.__version__, "python ", "config file: none", "data dir: ~",
                        "from env", "managed terminals: disabled", "agent CLIs on PATH:"):
             self.assertIn(needle, out)
         self.assertNotIn(os.path.join(self.tmp, "home").lower(), out.lower())
@@ -209,7 +209,7 @@ class ZipApp(unittest.TestCase):
     def test_version_from_zip(self):
         r = run(["-I", self.pyz, "--version"], self.tmp, cwd=self.tmp)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(r.stdout.strip(), "paneboard " + paneboard.__version__)
+        self.assertEqual(r.stdout.strip(), "missionperch " + paneboard.__version__)
 
     def test_server_from_zip(self):
         p = None

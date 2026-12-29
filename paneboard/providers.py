@@ -1,4 +1,4 @@
-"""One capability table for the agent CLIs Paneboard can recognise as terminals.
+"""One capability table for the agent CLIs MissionPerch can recognise as terminals.
 
 Standard library only; pure data. `external_terminals` derives its agent entries from
 this table. Matching is on the exact normalised process image name (see

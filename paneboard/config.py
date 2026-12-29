@@ -1,4 +1,4 @@
-"""Paneboard configuration (standard library only). Paneboard was formerly called Dock.
+"""MissionPerch configuration (standard library only). MissionPerch was formerly called Dock.
 
 Lookup order for the config file (first one that exists wins):
   1. $PANEBOARD_CONFIG, else $DOCK_CONFIG (a path to a JSON file)

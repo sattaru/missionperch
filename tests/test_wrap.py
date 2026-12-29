@@ -1,4 +1,4 @@
-"""Unit and mock-server integration tests for `paneboard wrap` (paneboard/wrap.py & paneboard/cli.py).
+"""Unit and mock-server integration tests for `missionperch wrap` (paneboard/wrap.py & paneboard/cli.py).
 
 Stdlib only. Cross-platform (Windows + macOS/Linux). Never touches real user config or data directories.
 """

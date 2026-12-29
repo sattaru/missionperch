@@ -1,4 +1,4 @@
-"""Read-only Engineering Manager & TPM Team Insights aggregator for Paneboard (stdlib only, cross-platform).
+"""Read-only Engineering Manager & TPM Team Insights aggregator for MissionPerch (stdlib only, cross-platform).
 
 Aggregates across tracked local git repositories and in-memory cached Jira issues:
   - Per-contributor commit counts and delivery stage (shipped to prod / in dev / pending merge)

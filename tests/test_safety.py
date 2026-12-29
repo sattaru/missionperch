@@ -1,4 +1,4 @@
-"""Paneboard safety tests: classifier table, kill switch, confirm tokens, audit log. Stdlib only, no network."""
+"""MissionPerch safety tests: classifier table, kill switch, confirm tokens, audit log. Stdlib only, no network."""
 import json
 import os
 import shutil

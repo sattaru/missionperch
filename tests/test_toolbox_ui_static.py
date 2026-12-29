@@ -16,7 +16,7 @@ TB = HTML[START:END]
 
 class ToolboxUiStatic(unittest.TestCase):
     def test_copy_and_route(self):
-        self.assertIn("Paneboard only shows links and commands. It never installs anything.", TB)
+        self.assertIn("MissionPerch only shows links and commands. It never installs anything.", TB)
         self.assertIn("ROUTES.toolbox=['Toolbox',vToolbox,'tool']", HTML)
         for t in ("Suggested for you", "Claude", "Gemini &", "Obsidian", "Saved", "Check latest stats", "Show install command",
                   "Installed in your vault", "How it fits together", "Add your own link", "Start serve.py to load the Toolbox", "Retry"):

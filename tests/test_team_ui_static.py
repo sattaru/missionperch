@@ -1,4 +1,4 @@
-"""Static + Node.js checks for Team & TPM Insights (#/team) and Paneboard debranding in index.html."""
+"""Static + Node.js checks for Team & TPM Insights (#/team) and MissionPerch debranding in index.html."""
 import json
 import os
 import re
@@ -102,7 +102,7 @@ class TeamManagerUiStatic(unittest.TestCase):
         self.assertNotIn("dock-data.local.json", HTML)
         self.assertNotIn("dock.log", HTML)
         self.assertNotIn("dock-favourites.json", HTML)
-        self.assertIn("your local Paneboard data file", HTML)
+        self.assertIn("your local MissionPerch data file", HTML)
         self.assertIn("paneboard-favourites.json", HTML)
         # Visible HTML markup outside <script> and <style> must not mention Dock
         markup = re.sub(r"<style>.*?</style>", "", HTML, flags=re.S)
@@ -115,7 +115,7 @@ class TeamManagerUiStatic(unittest.TestCase):
             "REVKEY='dock.rev'",
             "X-Dock-Token",
             "dock-favourites",
-            "window.Paneboard=window.Dock=",
+            "window.MissionPerch=window.Dock=",
             "Shipping Harbor &amp; Docks",
             "Click a dock or ship to inspect",
             "Shipping Harbor & Docks, Neural Synapse Graph",  # Help page text naming the Live scene

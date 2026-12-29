@@ -1,4 +1,4 @@
-"""Command line: `paneboard [--host H] [--port N] [--config PATH] [--data-dir PATH]`, `paneboard doctor`, `paneboard wrap`, `paneboard shell-hook`, `--version`.
+"""Command line: `paneboard [--host H] [--port N] [--config PATH] [--data-dir PATH]`, `missionperch doctor`, `missionperch wrap`, `missionperch shell-hook`, `--version`.
 
 Options are applied through the same environment variables the server already reads (PANEBOARD_PORT,
 PANEBOARD_CONFIG, PANEBOARD_DATA_DIR), so `paneboard` and `python serve.py` share one code path.
@@ -32,8 +32,8 @@ def _mask(p):
 
 
 def _parser():
-    ap = argparse.ArgumentParser(prog="paneboard", description="Paneboard: a local, loopback-only dashboard.")
-    ap.add_argument("--version", action="version", version="paneboard %s" % __version__)
+    ap = argparse.ArgumentParser(prog="missionperch", description="MissionPerch: a local, loopback-only dashboard.")
+    ap.add_argument("--version", action="version", version="missionperch %s" % __version__)
     ap.add_argument("--host", choices=LOOPBACK_HOSTS, help="loopback address to bind (default from config, else 127.0.0.1)")
     ap.add_argument("--port", type=int, help="port to listen on (default from config, else 8765)")
     ap.add_argument("--config", metavar="PATH", help="config file (same as PANEBOARD_CONFIG)")
@@ -45,7 +45,7 @@ def _parser():
 
 def _shell_hook_parser():
     sp = argparse.ArgumentParser(
-        prog="paneboard shell-hook",
+        prog="missionperch shell-hook",
         description="Print a copy-pasteable shell profile snippet to mirror CLIs or auto-wrap new shells (read-only; never edits files).",
     )
     sp.add_argument("--shell", choices=SHELL_HOOK_CHOICES, default=None,
@@ -55,11 +55,11 @@ def _shell_hook_parser():
 
 def _wrap_parser():
     wp = argparse.ArgumentParser(
-        prog="paneboard wrap",
-        description="Run a CLI in your terminal while mirroring it live into local Paneboard.",
+        prog="missionperch wrap",
+        description="Run a CLI in your terminal while mirroring it live into local MissionPerch.",
     )
-    wp.add_argument("--label", metavar="NAME", help="session label shown in Paneboard (default: command basename)")
-    wp.add_argument("--no-bridge", action="store_true", help="run the command directly without connecting to Paneboard")
+    wp.add_argument("--label", metavar="NAME", help="session label shown in MissionPerch (default: command basename)")
+    wp.add_argument("--no-bridge", action="store_true", help="run the command directly without connecting to MissionPerch")
     wp.add_argument("cmd", nargs=argparse.REMAINDER, metavar="[--] CMD [ARGS...]",
                     help="command and arguments to wrap")
     return wp
@@ -93,7 +93,7 @@ def _find_wrap_index(argv):
 
 
 def parse_args(argv=None):
-    """Parse CLI arguments while keeping `paneboard wrap <cmd...>` and `paneboard shell-hook` flags isolated."""
+    """Parse CLI arguments while keeping `missionperch wrap <cmd...>` and `missionperch shell-hook` flags isolated."""
     raw = list(sys.argv[1:] if argv is None else argv)
     sub_idx, sub_name = _find_subcommand_index(raw, ("wrap", "shell-hook"))
     if sub_name == "wrap":
@@ -104,7 +104,7 @@ def parse_args(argv=None):
         if cmd and cmd[0] == "--":
             cmd = cmd[1:]
         if not cmd:
-            wp.error("missing command to wrap (usage: paneboard wrap [--label NAME] [--no-bridge] [--] <cmd> [args...])")
+            wp.error("missing command to wrap (usage: missionperch wrap [--label NAME] [--no-bridge] [--] <cmd> [args...])")
         args.label = wargs.label
         args.no_bridge = wargs.no_bridge
         args.wrap_cmd = cmd
@@ -129,7 +129,7 @@ def parse_args(argv=None):
 def _apply_env(args):
     if args.port is not None:
         if not 0 < args.port < 65536:
-            raise SystemExit("paneboard: --port must be between 1 and 65535")
+            raise SystemExit("missionperch: --port must be between 1 and 65535")
         os.environ["PANEBOARD_PORT"] = str(args.port)
     if args.config:
         os.environ["PANEBOARD_CONFIG"] = os.path.abspath(os.path.expanduser(args.config))
@@ -142,7 +142,7 @@ def _pty_support_line():
         from . import wrap  # noqa: PLC0415
         if wrap.has_winpty():
             return "pty support: pywinpty installed"
-        return 'pty support: pywinpty not installed (optional: pip install "paneboard[pty]")'
+        return 'pty support: pywinpty not installed (optional: pip install "missionperch[pty]")'
     try:
         import pty as _pty  # noqa: F401, PLC0415
         return "pty support: stdlib pty"
@@ -159,7 +159,7 @@ def doctor(out=None, host=None):
     cands = config.data_dir_candidates(cfg)
     data_dir, source = cands[0]
     lines = [
-        "paneboard %s" % __version__,
+        "missionperch %s" % __version__,
         "python %s (%s)" % (platform.python_version(), sys.platform),
         "config file: %s" % (_mask(cfg.source) if cfg.source else "none (defaults)"),
     ]
@@ -185,7 +185,7 @@ def doctor(out=None, host=None):
 
 
 def default_shell_for_platform(plat=None):
-    """Auto-detect default shell for `paneboard shell-hook`: pwsh on Windows, zsh on macOS, bash on Linux."""
+    """Auto-detect default shell for `missionperch shell-hook`: pwsh on Windows, zsh on macOS, bash on Linux."""
     p = sys.platform if plat is None else str(plat)
     if p.startswith("win"):
         return "pwsh"
@@ -202,37 +202,37 @@ def render_shell_hook(shell=None):
     if chosen in ("pwsh", "powershell"):
         title = "PowerShell 7" if chosen == "pwsh" else "Windows PowerShell"
         return "\n".join([
-            "# Paneboard shell hook for %s ($PROFILE)" % title,
+            "# MissionPerch shell hook for %s ($PROFILE)" % title,
             "# Read-only output: copy the option you want into your profile (open with: notepad $PROFILE).",
-            '# For live ConPTY mirroring on Windows, install once: pip install "paneboard[pty]"',
+            '# For live ConPTY mirroring on Windows, install once: pip install "missionperch[pty]"',
             "",
-            "# Option A: Wrap agent CLIs only (falls back transparently when Paneboard is offline)",
-            "function claude { paneboard wrap claude @args }",
-            "function agy    { paneboard wrap agy @args }",
-            "function codex  { paneboard wrap codex @args }",
-            "function gemini { paneboard wrap gemini @args }",
+            "# Option A: Wrap agent CLIs only (falls back transparently when MissionPerch is offline)",
+            "function claude { missionperch wrap claude @args }",
+            "function agy    { missionperch wrap agy @args }",
+            "function codex  { missionperch wrap codex @args }",
+            "function gemini { missionperch wrap gemini @args }",
             "",
             "# Option B: Auto-wrap every new %s window (guarded by PANEBOARD_WRAPPED)" % title,
-            "if (-not $env:PANEBOARD_WRAPPED) { paneboard wrap %s; exit }" % chosen,
+            "if (-not $env:PANEBOARD_WRAPPED) { missionperch wrap %s; exit }" % chosen,
         ])
     profile = "~/.zshrc" if chosen == "zsh" else "~/.bashrc"
     return "\n".join([
-        "# Paneboard shell hook for %s (%s)" % (chosen, profile),
+        "# MissionPerch shell hook for %s (%s)" % (chosen, profile),
         "# Read-only output: copy the option you want into %s. Uses Python stdlib pty (no extra install)." % profile,
         "",
-        "# Option A: Wrap agent CLIs only (falls back transparently when Paneboard is offline)",
-        'claude() { paneboard wrap -- claude "$@"; }',
-        'agy()    { paneboard wrap -- agy "$@"; }',
-        'codex()  { paneboard wrap -- codex "$@"; }',
-        'gemini() { paneboard wrap -- gemini "$@"; }',
+        "# Option A: Wrap agent CLIs only (falls back transparently when MissionPerch is offline)",
+        'claude() { missionperch wrap -- claude "$@"; }',
+        'agy()    { missionperch wrap -- agy "$@"; }',
+        'codex()  { missionperch wrap -- codex "$@"; }',
+        'gemini() { missionperch wrap -- gemini "$@"; }',
         "",
         "# Option B: Auto-wrap every new %s window (guarded by PANEBOARD_WRAPPED)" % chosen,
-        '[ -z "$PANEBOARD_WRAPPED" ] && exec paneboard wrap %s' % chosen,
+        '[ -z "$PANEBOARD_WRAPPED" ] && exec missionperch wrap %s' % chosen,
     ])
 
 
 def shell_hook(shell=None, out=None):
-    """Print copy-pasteable profile snippets for `paneboard shell-hook`. Never mutates files."""
+    """Print copy-pasteable profile snippets for `missionperch shell-hook`. Never mutates files."""
     print(render_shell_hook(shell=shell), file=out or sys.stdout)
     return 0
 

@@ -1,4 +1,4 @@
-"""Weekly / monthly LOCAL usage summary for Paneboard. Stdlib only, read-only.
+"""Weekly / monthly LOCAL usage summary for MissionPerch. Stdlib only, read-only.
 
 Built purely from the per-day counters that session_insights.py (Claude) and agy_insights.py (Antigravity) already keep in
 memory: counts, minutes, token totals, model names. No message text, no network, no credentials. This is local activity,

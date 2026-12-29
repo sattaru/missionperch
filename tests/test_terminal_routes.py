@@ -1014,7 +1014,7 @@ class Wave3RoutesTests(Base):
         self.assertEqual(len([r for r in aud["rows"] if r["action"] == "relay"]), 3)
         self.assertEqual(self.call("GET", "/api/terminals/relay")[0], 405)
 
-    # 7. Cross-platform `paneboard wrap` loopback bridge
+    # 7. Cross-platform `missionperch wrap` loopback bridge
     def test_wrap_bridge_lifecycle_and_auth(self):
         # Discovery file write & remove
         bpath = os.path.join(self.audit_dir, serve.BRIDGE_FILENAME)

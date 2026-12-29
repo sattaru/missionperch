@@ -1,4 +1,4 @@
-"""Run: python -m unittest discover -s tests -v   (from the Paneboard folder). Synthetic fixtures only, no real transcripts."""
+"""Run: python -m unittest discover -s tests -v   (from the MissionPerch folder). Synthetic fixtures only, no real transcripts."""
 import atexit
 import builtins
 import json
@@ -358,7 +358,7 @@ class TestExtraSessionsGrokBuild(unittest.TestCase):
             now_ms = int(time.time() * 1000)
             old_ms = now_ms - 48 * 3600 * 1000
             for sid, title, upd, ws, wal_bytes in (
-                (sid_a, "Paneboard local setup", now_ms, [os.path.join(td, "repo-one")], b"waldata"),
+                (sid_a, "MissionPerch local setup", now_ms, [os.path.join(td, "repo-one")], b"waldata"),
                 (sid_b, "PDF report", old_ms, [os.path.join(td, "zayo-mcp-project")], b""),
                 (sid_live, "Live agent before flush", now_ms, [os.path.join(td, "repo-two")], b"waldata"),
             ):
@@ -382,7 +382,7 @@ class TestExtraSessionsGrokBuild(unittest.TestCase):
             # All 3 Grok Build sessions stay grok-build and are NOT duplicated under cursor
             self.assertEqual(by_id[sid_a]["source"], "grok-build")
             self.assertTrue(by_id[sid_a]["active"])
-            self.assertEqual(by_id[sid_a]["title"], "Paneboard local setup")
+            self.assertEqual(by_id[sid_a]["title"], "MissionPerch local setup")
             self.assertEqual(by_id[sid_a]["project"], "repo-one")
 
             self.assertEqual(by_id[sid_b]["source"], "grok-build")

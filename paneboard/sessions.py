@@ -1,4 +1,4 @@
-"""Paneboard managed terminal sessions (standard library only; Python 3.9+).
+"""MissionPerch managed terminal sessions (standard library only; Python 3.9+).
 
 Everything here is OFF unless the PANEBOARD_TERMINALS flag is on (env "1"/"true"/"on"/"yes"),
 and SessionManager checks the flag on every launch and send, not only at start.
@@ -478,9 +478,9 @@ def builtin_adapters():
 
 APP_TILES = [
     {"id": "grok", "label": "Grok", "kind": "app", "managed": False, "open_url": "https://grok.com",
-     "hint": "Grok bots run in the Grok phone or desktop app. Open it there; Paneboard does not run or meter it."},
+     "hint": "Grok bots run in the Grok phone or desktop app. Open it there; MissionPerch does not run or meter it."},
     {"id": "muse", "label": "Muse", "kind": "app", "managed": False, "open_url": None,
-     "hint": "Muse is a phone or desktop app. Open it there; Paneboard does not run or meter it."},
+     "hint": "Muse is a phone or desktop app. Open it there; MissionPerch does not run or meter it."},
 ]
 
 
@@ -492,7 +492,7 @@ def app_tiles():
 # Settings
 # --------------------------------------------------------------------------------------------
 class TerminalSettings:
-    """Plain settings object. from_config() reads Paneboard's Config plus an optional raw "terminals" dict:
+    """Plain settings object. from_config() reads MissionPerch's Config plus an optional raw "terminals" dict:
     {"workspaceRoots": [...], "maxSessions": 8, "bufferBytes": 262144,
      "generic": [{"id": "npm-dev", "label": "npm run dev", "argv": ["npm", "run", "dev"], "envAllow": []}],
      "envAllow": {"claude": ["EXTRA_KEY"]}, "promptPatterns": {"codex": ["regex"]}}

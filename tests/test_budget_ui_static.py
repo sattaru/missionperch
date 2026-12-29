@@ -112,7 +112,7 @@ class Wave4BudgetPauseAndOnboardingStatic(unittest.TestCase):
         self.assertIn("obSection()", HTML[HTML.index("function vHome()"):HTML.index("function vTasks()")])
         self.assertIn("obSection()", HTML[HTML.index("function vTerminals()"):HTML.index("ROUTES.terminals=")])
         for token in (
-            "Setup Paneboard",
+            "Setup MissionPerch",
             "Bound to ",
             "are app tiles",
             "Windows PowerShell",
@@ -196,7 +196,7 @@ class Wave4BudgetPauseAndOnboardingStatic(unittest.TestCase):
     tools:[{id:'claude',label:'Claude Code',found:true},{id:'codex',label:'Codex <x>',found:false}],
     appTiles:[{name:'Grok'},{name:'Muse'}]};
   const obH=obSection();
-  chk(obH.includes('Setup Paneboard')&&obH.includes('Windows \u00b7 pywinpty')&&obH.includes('Bound to 127.0.0.1 only')&&obH.includes('Grok &amp; Muse'),'onboarding renders pills and app tiles');
+  chk(obH.includes('Setup MissionPerch')&&obH.includes('Windows \u00b7 pywinpty')&&obH.includes('Bound to 127.0.0.1 only')&&obH.includes('Grok &amp; Muse'),'onboarding renders pills and app tiles');
   chk(obH.includes('Codex &lt;x&gt;')&&!obH.includes('Codex <x>'),'escapes tool labels');
   OB.dismissed=true;
   chk(obSection()==='','hidden when dismissed');

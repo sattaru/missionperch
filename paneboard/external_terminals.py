@@ -8,7 +8,7 @@ Privacy & safety invariants:
   - NEVER reads command-line arguments (so CLI flags and secrets cannot leak).
   - Restricts discovery to processes owned by the current user.
   - Strictly redacts and home-path-masks any optional window title (clipped to 80 chars).
-  - Excludes Paneboard's own PID, its ancestor chain, its child processes, and any
+  - Excludes MissionPerch's own PID, its ancestor chain, its child processes, and any
     active managed/wrapped session PIDs (plus their descendants) so a managed or
     wrapped terminal never appears twice.
 """
@@ -27,7 +27,7 @@ MAX_ITEMS = 32
 MAX_TITLE_LEN = 80
 PS_TIMEOUT = 2.0
 EXTERNAL_NOTE = (
-    "Started outside Paneboard (view-only). "
+    "Started outside MissionPerch (view-only). "
     "Enable shell hook or use paneboard wrap for live control."
 )
 
@@ -511,9 +511,9 @@ def _build_exclusions(procs, self_pid, exclude_pids):
                     stack.append(child)
 
     if isinstance(self_pid, int) and self_pid > 0:
-        # Exclude self and all descendants (including Paneboard-spawned helpers/sessions).
+        # Exclude self and all descendants (including MissionPerch-spawned helpers/sessions).
         _add_descendants(self_pid)
-        # Walk up Paneboard's ancestor chain (bounded to avoid loops).
+        # Walk up MissionPerch's ancestor chain (bounded to avoid loops).
         cur = ppid_map.get(self_pid)
         hops = 0
         while cur and cur not in excluded and hops < 64:

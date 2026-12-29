@@ -36,7 +36,7 @@ class TerminalsUiStatic(unittest.TestCase):
         for t in ("This server has no terminal support.", "Retry", "Terminals are off", "No terminals yet", "Launch a terminal",
                   "line-based; full-screen TUIs need pywinpty on Windows", "Trip kill switch", "Reset kill switch",
                   "Jump to latest", "Show audit log", "Tamper warning", "Log chain verified", "Send anyway", "Cancel",
-                  "phone/desktop app, opened outside Paneboard", "rel=\"noopener noreferrer\"", "st.howToEnable", "(not installed: ",
+                  "phone/desktop app, opened outside MissionPerch", "rel=\"noopener noreferrer\"", "st.howToEnable", "(not installed: ",
                   "This confirmation expired. Nothing was sent.", "cannot be overridden"):
             self.assertIn(t, TB, t)
         self.assertIn("disabled", re.search(r"'<option value=\"'\+esc\(a\.id\)[^\n]*", TB).group(0))
@@ -426,7 +426,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const TM_ST={running:['r','Running'],idle:['i','Idle'],waiting:['w','Waiting for input'],exited:['x','Exited'],error:['e','Error']};
 const TM_ORD={waiting:0,error:1,running:2,idle:3,exited:4};
 var shown=[];globalThis.Notification=function(t,o){shown.push(t)};Notification.permission='granted';
-var document={title:'Terminals - Paneboard',querySelector:()=>null};
+var document={title:'Terminals - MissionPerch',querySelector:()=>null};
 function route(){return 'home'}
 const $=()=>null;var window=globalThis;
 var TM={st:{repos:[{id:'r1',name:'app-fe'}]},sessions:[],buf:{},killArm:'',live:'',al:{n:0,prev:{},init:false,desk:true}};
@@ -494,7 +494,7 @@ class AgentGridAlertsStatic(unittest.TestCase):
         self.assertEqual((o["n2"], o["s2"]), (2, 1), "running->waiting transition notifies once")
         self.assertTrue(o["t2"].startswith("(2) "))
         self.assertEqual(o["n3"], 0, "alerts clear when status changes")
-        self.assertEqual(o["title"], "Terminals - Paneboard", "title prefix removed when cleared")
+        self.assertEqual(o["title"], "Terminals - MissionPerch", "title prefix removed when cleared")
         self.assertEqual(o["tail"], 3)
 
 
@@ -1081,9 +1081,9 @@ class ExternalTerminalsUiStatic(unittest.TestCase):
             "function tmExtCopy(",
             "tmPatchEl('tmExt',tmExtHtml())",
             "External terminals on this machine (",
-            "No extra external terminals detected outside Paneboard.",
+            "No extra external terminals detected outside MissionPerch.",
             "Auto-attach every PowerShell / macOS terminal live",
-            "paneboard shell-hook",
+            "missionperch shell-hook",
             'data-tm="extR"',
             'data-tm="extCopy"',
             'data-hook="powershell"',
@@ -1130,9 +1130,9 @@ var TM={ext:{items:[],loaded:false,loading:false,unsupported:false,at:0,err:'',p
   TM.ext={items:[],loaded:true,loading:false,unsupported:false,at:1,err:'',platform:'windows',os:'nt',hookHint:null,hookOpen:false};
   const h0=tmExtHtml();
   chk(h0.includes('External terminals on this machine (0)'),'heading count 0');
-  chk(h0.includes('No extra external terminals detected outside Paneboard.'),'empty note');
+  chk(h0.includes('No extra external terminals detected outside MissionPerch.'),'empty note');
   chk(h0.includes('Auto-attach every PowerShell / macOS terminal live'),'hook details summary');
-  chk(h0.includes('paneboard shell-hook'),'shell-hook cli hint');
+  chk(h0.includes('missionperch shell-hook'),'shell-hook cli hint');
   chk(h0.includes('PANEBOARD_WRAPPED'),'default hook hints include guard');
   chk(!hasInlineOn(h0),'zero inline on*= in empty state HTML');
 
@@ -1144,8 +1144,8 @@ var TM={ext:{items:[],loaded:false,loading:false,unsupported:false,at:0,err:'',p
     ],
     loaded:true,loading:false,unsupported:false,at:1,err:'',platform:'windows',os:'nt',
     hookHint:{
-      powershell:'if (-not $env:PANEBOARD_WRAPPED) { paneboard wrap pwsh; exit } # <b>x</b>',
-      zsh:'[ -z "$PANEBOARD_WRAPPED" ] && exec paneboard wrap zsh # <svg onload=1>'
+      powershell:'if (-not $env:PANEBOARD_WRAPPED) { missionperch wrap pwsh; exit } # <b>x</b>',
+      zsh:'[ -z "$PANEBOARD_WRAPPED" ] && exec missionperch wrap zsh # <svg onload=1>'
     },
     hookOpen:true
   };
@@ -1168,7 +1168,7 @@ var TM={ext:{items:[],loaded:false,loading:false,unsupported:false,at:0,err:'',p
   reqImpl=()=>Promise.resolve({ok:true,status:200,j:{os:'nt',platform:'windows',items:[{pid:55,name:'pwsh',label:'PowerShell',kind:'shell',ageSecs:90,title:'work'}],hookHint:{powershell:'ps-hint',zsh:'zsh-hint'}}});
   await tmExtLoad(false);
   chk(reqUrls[0]==='/api/terminals/external'&&TM.ext.items.length===1&&TM.ext.loaded===true&&TM.ext.unsupported===false,'load 200 updates items');
-  chk(tmExtHookCmd('powershell')==='ps-hint'&&tmExtHookCmd('zsh')==='zsh-hint'&&tmExtHookCmd('cli')==='paneboard shell-hook','hookHint resolved');
+  chk(tmExtHookCmd('powershell')==='ps-hint'&&tmExtHookCmd('zsh')==='zsh-hint'&&tmExtHookCmd('cli')==='missionperch shell-hook','hookHint resolved');
 
   reqUrls=[];
   reqImpl=()=>Promise.resolve({ok:false,status:404,j:null});

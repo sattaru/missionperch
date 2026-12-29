@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Smoke test for a built Paneboard (stdlib only). Used by the release workflow and for local checks.
+"""Smoke test for a built MissionPerch (stdlib only). Used by the release workflow and for local checks.
 
     python scripts/smoke_test.py -- path/to/paneboard.exe
     python scripts/smoke_test.py -- python paneboard.pyz

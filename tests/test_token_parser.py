@@ -1,4 +1,4 @@
-"""Run: python -m unittest discover -s tests -v   (from the Paneboard folder). Synthetic fixtures only, no real transcripts.
+"""Run: python -m unittest discover -s tests -v   (from the MissionPerch folder). Synthetic fixtures only, no real transcripts.
 
 Covers the token-efficiency additions to the session parsers: hourly token buckets, cache creation, subagent (sidechain)
 tokens, tool_result sizes, hourly_tokens(), and the max_age_days windowing.

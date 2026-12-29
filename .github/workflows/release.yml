@@ -167,5 +167,5 @@ jobs:
           fi
           gh release create "$TAG" release-files/* \
             --repo "$GITHUB_REPOSITORY" --draft --target "$TARGET_SHA" \
-            --title "Paneboard $TAG" \
+            --title "MissionPerch $TAG" \
             --notes "Draft. Binaries are unsigned (SmartScreen / Gatekeeper warn). Verify SHA256SUMS; see docs/install.md."

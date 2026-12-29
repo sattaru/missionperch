@@ -21,10 +21,10 @@ class McpUiStatic(unittest.TestCase):
         self.assertIn("Object.keys(ROUTES).map(k=>'<a href=\"#/'+k+'\"", HTML)
 
     def test_copy_text_and_states(self):
-        for t in ("Paneboard does not write configs. Paste it yourself.", "No MCP clients detected. Paneboard looked in:", "Retry",
+        for t in ("MissionPerch does not write configs. Paste it yourself.", "No MCP clients detected. MissionPerch looked in:", "Retry",
                   "Clients detected", "Servers:", "Files with errors", "Check command", "Not found on PATH", "Found",
                   "Scanning MCP configs...", "Loading the catalog...", "Add a server", "Search servers", "=••••",
-                  "Files Paneboard could not read", "sources.git.repos"):
+                  "Files MissionPerch could not read", "sources.git.repos"):
             self.assertIn(t, MC, t)
 
     def test_endpoints(self):

@@ -1,6 +1,6 @@
-"""Paneboard Toolbox: a catalog of Claude / Gemini+agy / Obsidian add-ons, local 'already installed' detection and personalised hints.
+"""MissionPerch Toolbox: a catalog of Claude / Gemini+agy / Obsidian add-ons, local 'already installed' detection and personalised hints.
 
-Paneboard NEVER installs or runs anything. What this module touches:
+MissionPerch NEVER installs or runs anything. What this module touches:
   * reads toolbox/catalog.json (tracked in git, no secrets);
   * lists directory NAMES in the vault plugin folder, ~/.claude/skills, ~/.gemini/config/skills and /plugins;
   * reads the KEY NAMES of ~/.claude/plugins/installed_plugins.json (never values, never other files);
@@ -43,7 +43,7 @@ MESSAGES = {
     "not_found": "GitHub has no repository at that address.",
     "upstream": "GitHub answered with a server error.",
     "too_large": "GitHub sent a reply that is too large.",
-    "bad_reply": "GitHub sent a reply Paneboard could not read.",
+    "bad_reply": "GitHub sent a reply MissionPerch could not read.",
     "unexpected": "GitHub sent an unexpected reply.",
 }
 
@@ -222,7 +222,7 @@ def suggestions(entries, installed, usage, vault_names):
         add("obsidian-skills", "Your vault has %d community plugins. These skills teach an agent Obsidian's Markdown, Bases and Canvas formats." % len(vault_names))
         if lr:
             add("mcp-obsidian", "Your vault already runs the Local REST API plugin, which is the endpoint this MCP server connects to. It can also write and delete notes, so give it a test vault first.")
-    add("claude-code-usage-monitor", "Optional. Paneboard already shows usage and token efficiency on the Insights page; this adds a live terminal view of the same kind of numbers.")
+    add("claude-code-usage-monitor", "Optional. MissionPerch already shows usage and token efficiency on the Insights page; this adds a live terminal view of the same kind of numbers.")
     return out
 
 
@@ -289,7 +289,7 @@ class GitHubRefresher:
         path = "/repos/%s/%s" % (owner, repo)
         conn = (http.client.HTTPSConnection if self.scheme == "https" else http.client.HTTPConnection)(self.host, self.port, timeout=TIMEOUT)
         try:
-            conn.request("GET", path, headers={"User-Agent": "Paneboard-Toolbox", "Accept": "application/vnd.github+json"})
+            conn.request("GET", path, headers={"User-Agent": "MissionPerch-Toolbox", "Accept": "application/vnd.github+json"})
             r = conn.getresponse()
             body = r.read(MAX_BODY + 1)
             return r.status, r.getheader("Location") or "", r.getheader("X-RateLimit-Remaining"), body

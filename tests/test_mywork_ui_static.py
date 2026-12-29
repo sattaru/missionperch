@@ -52,7 +52,7 @@ class MyWorkStatic(unittest.TestCase):
 
     def test_no_browser_storage_of_jira_data(self):
         self.assertNotRegex(JIRA_JS, r"localStorage|sessionStorage|indexedDB|cookie")
-        # not part of the synced Paneboard state (S) either
+        # not part of the synced MissionPerch state (S) either
         self.assertNotRegex(HTML, r"\bS\.(jira|jw|ji)\b")
         self.assertNotRegex(HTML, r"JSON\.stringify\((JW|JI)\b")
 
@@ -62,12 +62,12 @@ class MyWorkStatic(unittest.TestCase):
         self.assertIn("t.encrypted?", pv)
         self.assertIn("t.gitignored?", pv)
         self.assertIn("excluded from Git", pv)
-        self.assertIn("only reads", pv.replace("Paneboard only reads", "only reads"))
+        self.assertIn("only reads", pv.replace("MissionPerch only reads", "only reads"))
         self.assertIn("id.atlassian.com", pv)
         self.assertIn("Start serve.py to manage Jira", pv)
 
     def test_setup_steps_and_controls(self):
-        for t in ("id.atlassian.com &gt; Security &gt; API tokens &gt; Create API token", "name it Paneboard",
+        for t in ("id.atlassian.com &gt; Security &gt; API tokens &gt; Create API token", "name it MissionPerch",
                   "it may differ from your Google login", "Advanced: JQL", "Save and test", 'data-act="jiAsk"', 'data-act="jiYes"', 'data-act="jiShow"'):
             self.assertIn(t, JIRA_JS, t)
         self.assertNotRegex(JIRA_JS, r"\b(alert|confirm|prompt)\(")  # no native dialogs

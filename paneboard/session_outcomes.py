@@ -1,4 +1,4 @@
-"""Read-only Session Outcomes Tracker for Paneboard (Python stdlib only, cross-platform).
+"""Read-only Session Outcomes Tracker for MissionPerch (Python stdlib only, cross-platform).
 
 Maps Claude Code and Antigravity (agy) session transcripts to:
   - Problem statement (first real user prompt, redacted and clipped)

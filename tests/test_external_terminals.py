@@ -253,7 +253,7 @@ class FilteringCacheAndLiveSmokeTests(unittest.TestCase):
 
     def test_excludes_self_ancestors_descendants_and_managed_pids_and_sorts(self):
         procs = [
-            # Paneboard ancestor chain: 1 -> 10 (pwsh) -> 20 (python=self) -> 30 (bash managed child)
+            # MissionPerch ancestor chain: 1 -> 10 (pwsh) -> 20 (python=self) -> 30 (bash managed child)
             {"pid": 10, "ppid": 1, "name": "pwsh", "owned": True, "ageSecs": 900, "title": "parent shell"},
             {"pid": 20, "ppid": 10, "name": "python", "owned": True, "ageSecs": 100, "title": ""},
             {"pid": 30, "ppid": 20, "name": "bash", "owned": True, "ageSecs": 50, "title": ""},
@@ -414,10 +414,10 @@ class ShellHookCliTests(unittest.TestCase):
 
     def test_shell_hook_outputs_pwsh_powershell_zsh_bash_and_never_mutates_home(self):
         for sh_name, expected_guard in (
-            ("pwsh", "if (-not $env:PANEBOARD_WRAPPED) { paneboard wrap pwsh; exit }"),
-            ("powershell", "if (-not $env:PANEBOARD_WRAPPED) { paneboard wrap powershell; exit }"),
-            ("zsh", '[ -z "$PANEBOARD_WRAPPED" ] && exec paneboard wrap zsh'),
-            ("bash", '[ -z "$PANEBOARD_WRAPPED" ] && exec paneboard wrap bash'),
+            ("pwsh", "if (-not $env:PANEBOARD_WRAPPED) { missionperch wrap pwsh; exit }"),
+            ("powershell", "if (-not $env:PANEBOARD_WRAPPED) { missionperch wrap powershell; exit }"),
+            ("zsh", '[ -z "$PANEBOARD_WRAPPED" ] && exec missionperch wrap zsh'),
+            ("bash", '[ -z "$PANEBOARD_WRAPPED" ] && exec missionperch wrap bash'),
         ):
             buf = io.StringIO()
             rc = cli.shell_hook(shell=sh_name, out=buf)
@@ -437,7 +437,7 @@ class ShellHookCliTests(unittest.TestCase):
             cwd=HERE, env=env, capture_output=True, text=True, timeout=30,
         )
         self.assertEqual(res.returncode, 0, res.stderr)
-        self.assertIn('exec paneboard wrap zsh', res.stdout)
+        self.assertIn('exec missionperch wrap zsh', res.stdout)
         self.assertEqual(os.listdir(home), [], "shell-hook must never mutate profile files")
 
 

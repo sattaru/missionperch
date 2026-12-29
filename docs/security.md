@@ -1,20 +1,20 @@
 # Security and privacy
 
-Paneboard is a local tool for one person on one machine. This page lists what it does, what it stores, and what it cannot protect. To report a problem, follow [SECURITY.md](../SECURITY.md) (private advisory, not a public issue). Only the latest `main` is supported.
+MissionPerch is a local tool for one person on one machine. This page lists what it does, what it stores, and what it cannot protect. To report a problem, follow [SECURITY.md](../SECURITY.md) (private advisory, not a public issue). Only the latest `main` is supported.
 
 ## Threat model
 
 - In scope: other websites you have open trying to reach the local server, accidental exposure on a network, secrets leaking into logs or the browser.
-- Out of scope: malware running as your own user, other local users on a shared machine, a hostile local administrator, or running Paneboard behind a reverse proxy or on a shared host.
+- Out of scope: malware running as your own user, other local users on a shared machine, a hostile local administrator, or running MissionPerch behind a reverse proxy or on a shared host.
 
 ### Every local process is trusted
 
-Paneboard trusts every process that can open a connection to its loopback port. Be clear about what that means:
+MissionPerch trusts every process that can open a connection to its loopback port. Be clear about what that means:
 
 - `GET /api/csrf` hands the write token (`X-Paneboard-Token`) to any local client that sends no `Origin` header (browsers always send one on cross-site requests, so other websites are refused; a script, a CLI or another program is not). With that token a local program can call every write route, including terminals and the AI summary, the same as the dashboard can.
-- The scoped bridge token in `paneboard-bridge.json` (used by `paneboard wrap`) only works on the 4 bridge routes (attach, push, detach, poll input). It limits what that file alone grants to a process that can read it. It is not a boundary against a local process, which can ask `GET /api/csrf` for the full token instead.
-- A bridge caller says which program it wraps (`command`). Only the basenames `claude`, `codex`, `gemini` and `agy` get the lenient (heuristic) input check; any other or missing name gets strict. Paneboard cannot verify the claim.
-- On a machine with more than one user account, `127.0.0.1` is shared: other users' processes can reach the port and fetch the token too. Do not run Paneboard with terminals enabled on a shared or multi-user machine.
+- The scoped bridge token in `paneboard-bridge.json` (used by `missionperch wrap`) only works on the 4 bridge routes (attach, push, detach, poll input). It limits what that file alone grants to a process that can read it. It is not a boundary against a local process, which can ask `GET /api/csrf` for the full token instead.
+- A bridge caller says which program it wraps (`command`). Only the basenames `claude`, `codex`, `gemini` and `agy` get the lenient (heuristic) input check; any other or missing name gets strict. MissionPerch cannot verify the claim.
+- On a machine with more than one user account, `127.0.0.1` is shared: other users' processes can reach the port and fetch the token too. Do not run MissionPerch with terminals enabled on a shared or multi-user machine.
 
 ## Network surface
 
@@ -44,20 +44,20 @@ Paneboard trusts every process that can open a connection to its loopback port. 
 | Calendar events | Only after you add a feed | `https` or `webcal` links on `calendar.google.com`, `outlook.live.com`, `outlook.office365.com`, `outlook.office.com`, `*.office365.com`, `*.outlook.com`. IPs, `localhost`, user names in the URL and non-443 ports are refused. At most 3 redirects, each re-checked. 15 s, 5 MB. |
 | Jira issues | Only after you save Jira settings | `https://<site>.atlassian.net`, `GET /rest/api/3/search/jql` only. No redirects, 15 s, 5 MB. |
 
-Nothing else. There is no telemetry, no crash reporting, no update check, and no account. Paneboard never runs `git fetch` or `git push`; git is run read-only with `--no-optional-locks`.
+Nothing else. There is no telemetry, no crash reporting, no update check, and no account. MissionPerch never runs `git fetch` or `git push`; git is run read-only with `--no-optional-locks`.
 
 ## What is stored and where
 
-See [config.md](config.md) for the data folder order. Files: your local Paneboard state file for tasks and settings (plain JSON, with three rotating backups), `calendars.local.json`, `calendars_ics/`, `jira.local.json`, `paneboard-brain.local.json`, `watched-repos.local.json`, `watched-ignored.local.json`, `toolbox.cache.local.json`, `paneboard-killswitch.json`, `paneboard-bridge.json` (while terminals are enabled), the local server log (about 1 MB, rotated; no URLs or data), and in browser `localStorage` a copy of tasks and settings plus Favourites. The terminals audit log is covered in [terminals.md](terminals.md).
+See [config.md](config.md) for the data folder order. Files: your local MissionPerch state file for tasks and settings (plain JSON, with three rotating backups), `calendars.local.json`, `calendars_ics/`, `jira.local.json`, `paneboard-brain.local.json`, `watched-repos.local.json`, `watched-ignored.local.json`, `toolbox.cache.local.json`, `paneboard-killswitch.json`, `paneboard-bridge.json` (while terminals are enabled), the local server log (about 1 MB, rotated; no URLs or data), and in browser `localStorage` a copy of tasks and settings plus Favourites. The terminals audit log is covered in [terminals.md](terminals.md).
 
 ## Secrets handling
 
-- Calendar secret iCal links and the Jira API token are the only secrets Paneboard stores.
+- Calendar secret iCal links and the Jira API token are the only secrets MissionPerch stores.
 - Windows: encrypted with DPAPI (current user scope, via `ctypes`). Another Windows user, or a copy of the file on another computer, cannot decrypt them.
 - macOS and Linux: stored as plain text in the same file, created with mode 0600 (owner only). There is no encryption. Anyone who can read your files as you, or a backup of your home folder, can read them. Treat the data folder as sensitive and keep it out of cloud sync and Git.
 - On every platform, software running as your own user can read them (on Windows it can ask DPAPI to decrypt). Treat your OS account as the boundary.
 - The Settings page shows which storage is active, based on what the server reports. Secrets are not put in `localStorage`, logs or API responses. The calendar list returns only a masked host and the last 6 characters; the Jira token is never shown again after you save it.
-- To revoke: remove the calendar in Paneboard and reset its secret address at Google (or unpublish at Outlook); revoke the Jira token at id.atlassian.com.
+- To revoke: remove the calendar in MissionPerch and reset its secret address at Google (or unpublish at Outlook); revoke the Jira token at id.atlassian.com.
 
 ## Local AI summary
 
@@ -65,7 +65,7 @@ See [config.md](config.md) for the data folder order. Files: your local Paneboar
 
 ## Reading your local data
 
-Paneboard reads, never writes: Claude Code transcripts (`~/.claude/projects`), agy data (`~/.gemini`), Codex/Cursor/Grok Build session metadata (including read-only SQLite `mode=ro` reads of `~/.codex/state_5.sqlite` and Cursor `state.vscdb`), your Obsidian / Brain vault markdown files, Claude memory notes, git worktree status, MCP config files, and folder names for the Toolbox. For the Live view it also reads the current folder of your own terminal processes, to show which repo each one is in (on Windows this is a read-only look at the process's memory, never another user's process; PowerShell shells are skipped because their folder is not tracked in the process). Insights holds only counts, sizes, timestamps, tool and model names in memory. SQLite files under `~/.gemini` are never opened. The Sessions page shows transcript text, with common secret shapes (`sk-`, `ghp_`, `AKIA`, JWTs, private keys, `password=` values) replaced by `[redacted]`. This is pattern matching, not a guarantee, so do not expose the page.
+MissionPerch reads, never writes: Claude Code transcripts (`~/.claude/projects`), agy data (`~/.gemini`), Codex/Cursor/Grok Build session metadata (including read-only SQLite `mode=ro` reads of `~/.codex/state_5.sqlite` and Cursor `state.vscdb`), your Obsidian / Brain vault markdown files, Claude memory notes, git worktree status, MCP config files, and folder names for the Toolbox. For the Live view it also reads the current folder of your own terminal processes, to show which repo each one is in (on Windows this is a read-only look at the process's memory, never another user's process; PowerShell shells are skipped because their folder is not tracked in the process). Insights holds only counts, sizes, timestamps, tool and model names in memory. SQLite files under `~/.gemini` are never opened. The Sessions page shows transcript text, with common secret shapes (`sk-`, `ghp_`, `AKIA`, JWTs, private keys, `password=` values) replaced by `[redacted]`. This is pattern matching, not a guarantee, so do not expose the page.
 
 ## Terminals
 

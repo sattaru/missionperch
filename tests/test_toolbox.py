@@ -190,7 +190,7 @@ class Personalisation(unittest.TestCase):
             self.assertNotRegex(r.lower(), r"\b(save you|will save|guarantee)")
 
     def test_usage_monitor_says_optional(self):
-        self.assertIn("Paneboard already shows", self.ids(None)["claude-code-usage-monitor"])
+        self.assertIn("MissionPerch already shows", self.ids(None)["claude-code-usage-monitor"])
 
 
 class Mock(BaseHTTPRequestHandler):

@@ -39,7 +39,7 @@ class SessionsUiStatic(unittest.TestCase):
         self.assertIn("esc(k)", m.group(0))
 
     def test_no_invented_agy_resume_flag(self):
-        self.assertIn("Paneboard never runs agy. Open this workspace in agy to continue.", HTML)
+        self.assertIn("MissionPerch never runs agy. Open this workspace in agy to continue.", HTML)
         self.assertIn("Copy id", HTML)
         self.assertIsNone(re.search(r"agy\s+(--resume|--continue|resume|-r)\b", HTML))
         self.assertGreaterEqual(len(re.findall(r"claude --resume", HTML)), 1)

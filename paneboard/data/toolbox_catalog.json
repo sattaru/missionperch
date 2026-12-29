@@ -6,7 +6,7 @@
  "howItFits": [
   "Your Obsidian vault is the second brain. Notes stay as plain Markdown files on disk, so every tool below can read the same source of truth, and Obsidian plugins only add views and search on top.",
   "Claude Code and the Antigravity CLI (agy) reach the vault in three ways: skills that teach the agent the Obsidian file formats (obsidian-skills), an Obsidian MCP server, or the Local REST API plugin that you already run. The REST API plugin is the bridge that MCP servers such as mcp-obsidian talk to.",
-  "Paneboard reads the TODO and PROJECT notes straight from the vault folder. It does not need any plugin for that. This page only suggests tools. Paneboard never installs or runs any of them."
+  "MissionPerch reads the TODO and PROJECT notes straight from the vault folder. It does not need any plugin for that. This page only suggests tools. MissionPerch never installs or runs any of them."
  ],
  "platformFacts": [
   {

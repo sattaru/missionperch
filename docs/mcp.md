@@ -4,7 +4,7 @@ The MCP page (`#/mcp`) shows which MCP servers your AI tools are set up with, an
 
 ## Read-only guarantee
 
-- Paneboard never writes another tool's config file.
+- MissionPerch never writes another tool's config file.
 - It never starts an MCP server and never runs a command taken from a config file.
 - "Check command" (`POST /api/mcp/check`, needs the write token) calls `shutil.which` on a bare command name. Nothing is executed.
 - Snippets are text for you to paste yourself.
@@ -40,7 +40,7 @@ Masking prefers hiding a harmless word over showing a private one. The scan is p
 
 ## Catalog and snippets
 
-"Add a server" lists entries from the catalog (`GET /api/mcp/catalog`; file limit 256 KB, 200 servers). Each entry has `id`, `name`, `repo`, `transport` (stdio or http), `secrets` (names only), `risk`, `note` and `verifiedAt`. `GET /api/mcp/snippet?id=<id>&client=<client>&os=posix|nt` renders a snippet. Clients: `claude-code-cli`, `claude-code-json`, `claude-desktop`, `cursor`, `vscode`, `gemini`, `codex`, `windsurf`. Secret values are placeholders: you fill them in. The page repeats: "Paneboard does not write configs. Paste it yourself."
+"Add a server" lists entries from the catalog (`GET /api/mcp/catalog`; file limit 256 KB, 200 servers). Each entry has `id`, `name`, `repo`, `transport` (stdio or http), `secrets` (names only), `risk`, `note` and `verifiedAt`. `GET /api/mcp/snippet?id=<id>&client=<client>&os=posix|nt` renders a snippet. Clients: `claude-code-cli`, `claude-code-json`, `claude-desktop`, `cursor`, `vscode`, `gemini`, `codex`, `windsurf`. Secret values are placeholders: you fill them in. The page repeats: "MissionPerch does not write configs. Paste it yourself."
 
 Catalog entries record the date they were last checked against the upstream README. Check the upstream project before you install anything.
 
@@ -55,7 +55,7 @@ GET routes refuse requests whose Origin is not this server, or whose `Sec-Fetch-
 
 ## Known limitations
 
-- The client list and file locations are fixed in code. A client that moves its config file is missed until Paneboard is updated.
+- The client list and file locations are fixed in code. A client that moves its config file is missed until MissionPerch is updated.
 - Per-OS file locations (for example packaged Claude Desktop folders) were written from documentation and are only checked on Windows here.
 - Masking can hide useful arguments.
 - Codex `config.toml` scanning requires Python 3.11 or newer (stdlib `tomllib`). Older Python versions (3.9–3.10) report a notice instead of parsing TOML files.

@@ -2,7 +2,7 @@
 
 Runs any CLI (claude, agy, codex, gemini, shells, etc.) inside the user's normal
 Windows Terminal or macOS/Linux Terminal while transparently mirroring output to a
-running local Paneboard instance and accepting approved browser inputs/resizes/kills.
+running local MissionPerch instance and accepting approved browser inputs/resizes/kills.
 
 Design & safety invariants:
   - Pure Python stdlib on macOS/Linux (`pty`, `termios`, `tty`, `select`, `fcntl`, `SIGWINCH`).
@@ -11,7 +11,7 @@ Design & safety invariants:
   - Loopback-only HTTP (`127.0.0.1` strictly hardcoded; ignores proxy env vars, never
     follows redirects, validates bridge port 1..65535, short socket timeout ~1.5s).
   - Never sends raw filesystem paths when cwd is not inside a tracked repo in `cfg.git_repos`.
-  - Non-blocking bounded output queue: a slow, unreachable, or stopped Paneboard server
+  - Non-blocking bounded output queue: a slow, unreachable, or stopped MissionPerch server
     NEVER stalls or crashes the wrapped command.
   - Always restores terminal attributes (`termios` / Windows console modes) and calls
     `/api/terminals/<sid>/detach` in `finally`, propagating the child's exit code.
@@ -168,7 +168,7 @@ def match_repo_id(cwd, git_repos):
 
 
 class BridgeInfo:
-    """Validated local Paneboard bridge discovery record."""
+    """Validated local MissionPerch bridge discovery record."""
 
     __slots__ = ("port", "token", "pid", "path")
 
@@ -281,7 +281,7 @@ def discover_bridge(cfg=None, data_dir=None, verify_pid=False):
 
 
 class BridgeClient:
-    """Loopback-only HTTP client for the Paneboard wrap bridge.
+    """Loopback-only HTTP client for the MissionPerch wrap bridge.
 
     Always connects strictly to `127.0.0.1:<port>`, sends `X-Dock-Token`, never follows
     redirects, and uses a short socket timeout.
@@ -336,7 +336,7 @@ class BridgeClient:
                 pass
 
     def attach(self, label, repo=None, cols=80, rows=24, pid=None, command=None):
-        """Register this wrapped session with local Paneboard. Returns sid or None.
+        """Register this wrapped session with local MissionPerch. Returns sid or None.
         command: the wrapped program's basename; the server picks the input-safety mode from it, not from label."""
         c, r = _clamp_size(cols, rows)
         payload = {
@@ -389,7 +389,7 @@ class BridgeClient:
         return {"writes": writes, "resize": resize, "kill": kill}
 
     def detach(self, exit_code=None):
-        """Notify Paneboard that this wrapped session exited. Best effort."""
+        """Notify MissionPerch that this wrapped session exited. Best effort."""
         if not self.sid:
             return False
         code = exit_code if isinstance(exit_code, int) and not isinstance(exit_code, bool) else None
@@ -678,7 +678,7 @@ def _set_posix_winsize(fd, cols, rows):
 
 
 def _run_posix_pty(argv, bridge_info, label, repo_id, stderr=None, command=None):
-    """Run `argv` under a stdlib POSIX PTY, bridging output/input to local Paneboard."""
+    """Run `argv` under a stdlib POSIX PTY, bridging output/input to local MissionPerch."""
     import fcntl  # noqa: PLC0415
     import pty  # noqa: PLC0415
     import select  # noqa: PLC0415
@@ -957,7 +957,7 @@ class _WinConsoleRaw:
 
 
 def _run_winpty(argv, bridge_info, label, repo_id, pty_cls, stderr=None, command=None):
-    """Run `argv` under Windows ConPTY (`pywinpty`), bridging output/input to local Paneboard."""
+    """Run `argv` under Windows ConPTY (`pywinpty`), bridging output/input to local MissionPerch."""
     err = stderr or sys.stderr
     cols, rows = _terminal_size()
     child_env = _child_env()
@@ -1121,7 +1121,7 @@ def _run_winpty(argv, bridge_info, label, repo_id, pty_cls, stderr=None, command
 
 
 def wrap_command(argv, label=None, no_bridge=False, cfg=None, data_dir=None, stderr=None):
-    """Run `argv` wrapped with optional live Paneboard bridge mirroring. Returns child exit code."""
+    """Run `argv` wrapped with optional live MissionPerch bridge mirroring. Returns child exit code."""
     err = stderr or sys.stderr
     if not argv:
         print("paneboard wrap: missing command", file=err)

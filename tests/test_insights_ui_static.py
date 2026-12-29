@@ -109,7 +109,7 @@ class InsightsUiStatic(unittest.TestCase):
     def test_exact_plan_limit_wording(self):
         self.assertIn("This is your local activity, not your plan's enforced limit. The real limit is tracked by Anthropic and Google; "
                       "check Claude's /usage or your account page and agy's own quota screen.", HTML)
-        self.assertIn("Paneboard makes no claim about how many tokens you could save.", HTML)
+        self.assertIn("MissionPerch makes no claim about how many tokens you could save.", HTML)
         self.assertIn("comes from the open-source Claude Code Usage Monitor", HTML)
 
     def test_dynamic_text_is_escaped(self):

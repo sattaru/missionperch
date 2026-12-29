@@ -1,5 +1,5 @@
 ---
-name: Paneboard
+name: MissionPerch
 description: Calm, translucent Operate-mode developer command center with 6-mode adaptive theming, deterministic repository color identity, and a live orbital session map.
 colors:
   bg-canvas: "#080b12"
@@ -148,7 +148,7 @@ components:
     padding: "22px"
 ---
 
-# Design System: Paneboard
+# Design System: MissionPerch
 
 All tokens, components, and constraints below are documented directly from `paneboard/static/index.html` and verified by the static test suite (`tests/test_static_and_config.py`, `tests/test_sessions_ui_static.py`, `tests/test_insights_ui_static.py`, `tests/test_terminals_ui_static.py`, `tests/test_team_ui_static.py`, `tests/test_budget_ui_static.py`, `tests/test_mcp_ui_static.py`, `tests/test_live.py`).
 
@@ -156,7 +156,7 @@ All tokens, components, and constraints below are documented directly from `pane
 
 **Creative North Star: "The Calm Observatory"**
 
-Paneboard is an **Operate-mode** developer command center designed for sustained, multi-hour engineering sessions. Its visual direction pairs restrained, translucent glass cards floating over a subtle ambient backdrop with crisp, high-contrast semantic indicators so active tasks, blocked sessions, and delivery stages stand out immediately without visual noise.
+MissionPerch is an **Operate-mode** developer command center designed for sustained, multi-hour engineering sessions. Its visual direction pairs restrained, translucent glass cards floating over a subtle ambient backdrop with crisp, high-contrast semantic indicators so active tasks, blocked sessions, and delivery stages stand out immediately without visual noise.
 
 Following Operate-mode discipline, familiarity is treated as a feature: standard sidebar-plus-topbar navigation, predictable pill tabs, native `<dialog>` forms, tabular numerals, and flat, fast-scrolling dense cards let the interface disappear into the user's work. Visual ambition is concentrated where spatial clarity earns it—most notably the **Live Universe** canvas, where repository planets, orbital progress halos, and orbiting agent nodes turn multi-session status into an instant visual scan.
 
@@ -168,7 +168,7 @@ Following Operate-mode discipline, familiarity is treated as a feature: standard
 
 ## Colors
 
-Paneboard's color system is strictly token-driven via `:root[data-theme="..."]` CSS custom properties. Frontmatter lists the default **Night (`dark`)** theme; all five concrete shades and `auto` mode are normative and tested across `paneboard/static/index.html`, `docs/storyboard/index.html`, and `docs/demo/index.html`.
+MissionPerch's color system is strictly token-driven via `:root[data-theme="..."]` CSS custom properties. Frontmatter lists the default **Night (`dark`)** theme; all five concrete shades and `auto` mode are normative and tested across `paneboard/static/index.html`, `docs/storyboard/index.html`, and `docs/demo/index.html`.
 
 ### Theme Modes & Auto Resolution
 
@@ -260,7 +260,7 @@ The Live view maintains both scoped CSS custom properties (`.lv` `--lv-*`) for i
 
 ### Hierarchy
 
-Paneboard uses a fixed Operate-mode pixel scale (no `clamp()` fluid typography) with `font-variant-numeric: tabular-nums` on every live counter, timer, and metric cell.
+MissionPerch uses a fixed Operate-mode pixel scale (no `clamp()` fluid typography) with `font-variant-numeric: tabular-nums` on every live counter, timer, and metric cell.
 
 | Role | Size | Weight | Line Height | Tracking / Treatment | Usage |
 | --- | --- | --- | --- | --- | --- |
@@ -310,7 +310,7 @@ Base spacing steps follow `4px`, `8px`, `10px`, `12px`, `14px`, `16px`, `20px`, 
 
 ## Elevation & Depth
 
-Paneboard combines a **translucent glass shell** for primary structure with **flat tonal layering** for high-density data surfaces.
+MissionPerch combines a **translucent glass shell** for primary structure with **flat tonal layering** for high-density data surfaces.
 
 - **Ambient Backdrop (`body::before`):** Fixed full-viewport canvas combining three soft radial glows (`--blob1` `600x400`, `--blob3` `520x420`, `--blob2` `640x460` fading to transparent at `70%`) over a `160deg` gradient from `--bg` to `--bg2`.
 - **Glass Surfaces:** `.sidebar` (`backdrop-filter: blur(22px)`), primary `.card` and `.chip` (`backdrop-filter: blur(18px)`), `.lv-zoom` (`blur(8px)`), and `dialog::backdrop` (`rgba(0,0,0,.55)` + `blur(3px)`).

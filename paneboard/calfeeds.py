@@ -1,4 +1,4 @@
-"""Paneboard calendar feeds: persisted feed list (calendars.local.json), per-feed stale-while-revalidate cache, merged events.
+"""MissionPerch calendar feeds: persisted feed list (calendars.local.json), per-feed stale-while-revalidate cache, merged events.
 
 Feed URLs live only in the JSON file and in memory. No function here returns or logs a URL.
 On Windows each URL is encrypted with DPAPI (current user) before it is written; elsewhere it is stored in plain text
@@ -268,7 +268,7 @@ class DpapiCrypto:
         ent, keep2 = self._blob(self.entropy)
         out = self._BLOB()
         if protect:
-            okc = self._crypt.CryptProtectData(self._ct.byref(src), "Paneboard calendar link", self._ct.byref(ent), None, None, self.UI_FORBIDDEN, self._ct.byref(out))
+            okc = self._crypt.CryptProtectData(self._ct.byref(src), "MissionPerch calendar link", self._ct.byref(ent), None, None, self.UI_FORBIDDEN, self._ct.byref(out))
         else:
             okc = self._crypt.CryptUnprotectData(self._ct.byref(src), None, self._ct.byref(ent), None, None, self.UI_FORBIDDEN, self._ct.byref(out))
         del keep, keep2

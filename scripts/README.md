@@ -11,7 +11,7 @@ Build tooling for the no-Python downloads. Run everything from the repository ro
 | `paneboard_entry.py` | Entry point for the frozen app (`paneboard/__main__.py` uses a relative import). | none |
 | `smoke_test.py` | Checks a built app: `--version`, `doctor`, start, GET 4 URLs, stop. | standard library only |
 | `check_personal_strings.py` | CI lint helper that checks tracked files against newline-separated regex patterns from `PERSONAL_STRINGS`. | standard library only |
-| `record_demo_video.mjs` | Launches a real temporary Paneboard server with synthetic seeded data and records a 1280×720 WebM product walkthrough. | Node.js, Playwright (`playwright` / `playwright-core`), Chrome/Chromium, Python |
+| `record_demo_video.mjs` | Launches a real temporary MissionPerch server with synthetic seeded data and records a 1280×720 WebM product walkthrough. | Node.js, Playwright (`playwright` / `playwright-core`), Chrome/Chromium, Python |
 
 ## Zipapp
 
@@ -54,7 +54,7 @@ Then it prints the SHA-256. To test the result, unzip it into an empty folder an
 node scripts/record_demo_video.mjs --out docs/demo/paneboard-demo.webm
 ```
 
-Starts the real Paneboard server (`serve.py`) against an isolated temporary workspace seeded with synthetic git repositories, sample Claude Code JSONL transcripts, sample `.mcp.json`, and sample local state (zero personal data or real user paths), then records a 1280×720 WebM walkthrough via Playwright + Chrome CDP (`Page.startScreencast`). Optional flags: `--out <path>`, `--poster <path>`, `--port <num>`, `--frames-dir <dir>`. Environment overrides: `CHROME_PATH`, `PLAYWRIGHT_PATH`, `PYTHON_PATH`.
+Starts the real MissionPerch server (`serve.py`) against an isolated temporary workspace seeded with synthetic git repositories, sample Claude Code JSONL transcripts, sample `.mcp.json`, and sample local state (zero personal data or real user paths), then records a 1280×720 WebM walkthrough via Playwright + Chrome CDP (`Page.startScreencast`). Optional flags: `--out <path>`, `--poster <path>`, `--port <num>`, `--frames-dir <dir>`. Environment overrides: `CHROME_PATH`, `PLAYWRIGHT_PATH`, `PYTHON_PATH`.
 
 ## Release
 

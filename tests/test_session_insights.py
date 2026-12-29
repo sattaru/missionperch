@@ -1,4 +1,4 @@
-"""Run: python -m unittest discover -s tests -v   (from the Paneboard folder). Synthetic fixtures only, no real transcripts."""
+"""Run: python -m unittest discover -s tests -v   (from the MissionPerch folder). Synthetic fixtures only, no real transcripts."""
 import json
 import os
 import shutil

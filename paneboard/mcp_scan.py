@@ -1,4 +1,4 @@
-"""Paneboard MCP scan: a READ-ONLY inventory of MCP server definitions found in the config files of common AI clients.
+"""MissionPerch MCP scan: a READ-ONLY inventory of MCP server definitions found in the config files of common AI clients.
 
 What this module does:
   * reads a fixed list of known config files (plus per-repo files for the tracked repos passed in; no folder crawling);
