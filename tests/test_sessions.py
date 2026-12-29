@@ -1,4 +1,4 @@
-"""Paneboard session manager tests. Stdlib only, no network, temp dirs, no server, no fixed ports."""
+"""MissionPerch session manager tests. Stdlib only, no network, temp dirs, no server, no fixed ports."""
 import os
 import queue
 import re

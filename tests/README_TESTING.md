@@ -18,7 +18,7 @@ No `pip install -e .` is needed and CI runs the same command. Keep that header i
 new test modules. Tests that import `paneboard.server` set `PANEBOARD_DATA_DIR` to
 a temporary folder first, so the server never writes into the checkout or the
 real data folder. `tests/test_packaging.py` covers `python -m paneboard`,
-`paneboard doctor`, the data-folder resolution order and running from a zipapp.
+`missionperch doctor`, the data-folder resolution order and running from a zipapp.
 
 ## Run one module
 

@@ -116,7 +116,7 @@ class Rendering(unittest.TestCase):
                 continue
             d = json.loads(s)
             self.assertNotIn("_note", d)
-            self.assertNotIn("Paneboard does not write", s)
+            self.assertNotIn("MissionPerch does not write", s)
             top = "servers" if c == "vscode" else "mcpServers"
             self.assertIn(e["id"], d[top])
 

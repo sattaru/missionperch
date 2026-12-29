@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paneboard — Interactive Static Demo</title>
-<meta name="description" content="Zero-backend interactive static demo of Paneboard with canned sample data: managed terminals, risky confirm gates, broadcast, opt-in pane relay, Team &amp; TPM Insights for Engineering Managers &amp; TPMs, Insights Top 10 Business Impacts with Approx. AI Build Cost and Local Claude / AGY AI Summary, owner review queue for Jira and ad-hoc asks, automatic startup repo discovery, session outcomes tracker, token budgets, read-only MCP scanner, and favourites.">
+<title>MissionPerch — Interactive Static Demo</title>
+<meta name="description" content="Zero-backend interactive static demo of MissionPerch with canned sample data: managed terminals, risky confirm gates, broadcast, opt-in pane relay, Team &amp; TPM Insights for Engineering Managers &amp; TPMs, Insights Top 10 Business Impacts with Approx. AI Build Cost and Local Claude / AGY AI Summary, owner review queue for Jira and ad-hoc asks, automatic startup repo discovery, session outcomes tracker, token budgets, read-only MCP scanner, and favourites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -548,7 +548,7 @@ pre.snip{
 <header class="topbar">
   <div class="brand">
     <span class="logo"><svg viewBox="0 0 24 24"><use href="#i-anchor"/></svg></span>
-    <span>Paneboard</span>
+    <span>MissionPerch</span>
     <span class="pill acc">Interactive Demo</span>
   </div>
   <span class="sp"></span>
@@ -702,20 +702,20 @@ pre.snip{
         </div>
         <div id="externalTerminalsList" class="ext-grid" role="list" aria-label="External terminals detected"></div>
         <details class="ext-hook">
-          <summary>Auto-attach every PowerShell / macOS terminal live (<code>paneboard shell-hook</code>)</summary>
+          <summary>Auto-attach every PowerShell / macOS terminal live (<code>missionperch shell-hook</code>)</summary>
           <div class="ext-hook-body">
-            <div class="small muted">External terminals above are view-only. Run <code>paneboard shell-hook</code> or add a one-line shell hook (guarded by <code>PANEBOARD_WRAPPED</code> so it never loops) for live control:</div>
+            <div class="small muted">External terminals above are view-only. Run <code>missionperch shell-hook</code> or add a one-line shell hook (guarded by <code>PANEBOARD_WRAPPED</code> so it never loops) for live control:</div>
             <div>
               <div class="ext-snip-h"><span>Windows PowerShell (<code>$PROFILE</code>)</span><button class="btn sm" type="button" data-copy-hook="powershell">Copy</button></div>
-              <pre class="snip" id="demoHookPs">if (-not $env:PANEBOARD_WRAPPED) { paneboard wrap pwsh; exit }</pre>
+              <pre class="snip" id="demoHookPs">if (-not $env:PANEBOARD_WRAPPED) { missionperch wrap pwsh; exit }</pre>
             </div>
             <div>
               <div class="ext-snip-h"><span>macOS / Linux (<code>~/.zshrc</code>)</span><button class="btn sm" type="button" data-copy-hook="zsh">Copy</button></div>
-              <pre class="snip" id="demoHookZsh">[ -z "$PANEBOARD_WRAPPED" ] &amp;&amp; exec paneboard wrap zsh</pre>
+              <pre class="snip" id="demoHookZsh">[ -z "$PANEBOARD_WRAPPED" ] &amp;&amp; exec missionperch wrap zsh</pre>
             </div>
             <div>
               <div class="ext-snip-h"><span>Print all shell-hook snippets</span><button class="btn sm" type="button" data-copy-hook="cli">Copy</button></div>
-              <pre class="snip" id="demoHookCli">paneboard shell-hook</pre>
+              <pre class="snip" id="demoHookCli">missionperch shell-hook</pre>
             </div>
           </div>
         </details>
@@ -2471,9 +2471,9 @@ pre.snip{
 
   /* External terminal shell-hook copy buttons */
   var DEMO_HOOKS = {
-    powershell: 'if (-not $env:PANEBOARD_WRAPPED) { paneboard wrap pwsh; exit }',
-    zsh: '[ -z "$PANEBOARD_WRAPPED" ] && exec paneboard wrap zsh',
-    cli: 'paneboard shell-hook'
+    powershell: 'if (-not $env:PANEBOARD_WRAPPED) { missionperch wrap pwsh; exit }',
+    zsh: '[ -z "$PANEBOARD_WRAPPED" ] && exec missionperch wrap zsh',
+    cli: 'missionperch shell-hook'
   };
   document.querySelectorAll('[data-copy-hook]').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -2482,7 +2482,7 @@ pre.snip{
       if(!txt) return;
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(txt).then(function(){
-          showToast('Copied ' + (key === 'cli' ? 'paneboard shell-hook' : key + ' hook') + ' snippet.');
+          showToast('Copied ' + (key === 'cli' ? 'missionperch shell-hook' : key + ' hook') + ' snippet.');
         }, function(){
           showToast('Snippet ready to copy from the code box.');
         });

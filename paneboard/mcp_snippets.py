@@ -1,6 +1,6 @@
-"""Read-only MCP snippet generator for Paneboard.
+"""Read-only MCP snippet generator for MissionPerch.
 
-Paneboard NEVER writes other tools' config files and never launches servers.
+MissionPerch NEVER writes other tools' config files and never launches servers.
 This module only validates the catalog and renders copy-paste text.
 Stdlib only. Pure functions; the only I/O is load_catalog(path).
 """
@@ -8,7 +8,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
-NOTE = "Paneboard does not write configs. Paste it yourself."
+NOTE = "MissionPerch does not write configs. Paste it yourself."
 
 CLIENTS = ("claude-code-cli", "claude-code-json", "claude-desktop", "cursor",
            "vscode", "gemini", "codex", "windsurf")

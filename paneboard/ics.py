@@ -1,4 +1,4 @@
-"""Paneboard calendar feeds: URL guard, ICS parser and safe fetcher. Python 3 stdlib only.
+"""MissionPerch calendar feeds: URL guard, ICS parser and safe fetcher. Python 3 stdlib only.
 
 Read-only. Feed URLs are secrets: nothing in this module puts a URL into an exception message or a log line.
 """
@@ -122,7 +122,7 @@ def fetch_ics(url, opener=None):
     _check_dns(urlsplit(url).hostname)
     # ProxyHandler({}): ignore HTTPS_PROXY / ALL_PROXY env vars, so the connection goes to the host _check_dns() vetted
     op = opener or urllib.request.build_opener(urllib.request.ProxyHandler({}), _Redirects())
-    req = urllib.request.Request(url, headers={"User-Agent": "Paneboard-calendar/1.0", "Accept": "text/calendar, text/plain"})
+    req = urllib.request.Request(url, headers={"User-Agent": "MissionPerch-calendar/1.0", "Accept": "text/calendar, text/plain"})
     deadline = time.time() + FETCH_TIMEOUT
     try:
         with op.open(req, timeout=FETCH_TIMEOUT) as r:

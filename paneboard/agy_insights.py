@@ -1,4 +1,4 @@
-"""Antigravity (agy) insights for Paneboard: counts and timestamps from agy transcripts. Stdlib only, read-only.
+"""Antigravity (agy) insights for MissionPerch: counts and timestamps from agy transcripts. Stdlib only, read-only.
 
 Reads ONLY (under ~/.gemini):
   antigravity-cli/history.jsonl                      (timestamp, workspace, conversationId; never `display`)

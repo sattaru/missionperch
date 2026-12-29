@@ -1,4 +1,4 @@
-"""Paneboard read-only Brain / Knowledge Vault (Obsidian / Markdown / RAG) backend.
+"""MissionPerch read-only Brain / Knowledge Vault (Obsidian / Markdown / RAG) backend.
 
 Python 3 stdlib only, cross-platform (Windows/macOS/Linux), 100% read-only on the user's vault.
 Config is stored atomically in a gitignored local JSON file (paneboard-brain.local.json, 0o600):

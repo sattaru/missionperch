@@ -1,4 +1,4 @@
-"""Session insights for Paneboard: counts and timestamps from Claude Code JSONL transcripts. Stdlib only, read-only.
+"""Session insights for MissionPerch: counts and timestamps from Claude Code JSONL transcripts. Stdlib only, read-only.
 
 Privacy: message text, prompts, tool inputs and tool outputs are parsed in memory only to be counted; nothing of
 them is stored or returned. The only strings that leave this module are the decoded project folder name, the raw

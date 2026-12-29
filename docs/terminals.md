@@ -4,12 +4,12 @@ Managed terminals let the Terminals page start, watch, and steer local CLI sessi
 
 ## Enable
 
-Either of these, then restart Paneboard:
+Either of these, then restart MissionPerch:
 
 - environment: `PANEBOARD_TERMINALS=1` (also `true`, `on`, `yes`)
 - config: `"terminals": { "enabled": true }` in `paneboard.config.json`
 
-`paneboard doctor` prints `managed terminals: enabled` or `disabled (default)`, plus `pty support:` and `wrap command: available`. While off, the Terminals nav entry is removed and every `/api/terminals...` route except `GET /api/terminals/status` answers 404 `terminals_disabled`. The flag is also checked on every launch and send.
+`missionperch doctor` prints `managed terminals: enabled` or `disabled (default)`, plus `pty support:` and `wrap command: available`. While off, the Terminals nav entry is removed and every `/api/terminals...` route except `GET /api/terminals/status` answers 404 `terminals_disabled`. The flag is also checked on every launch and send.
 
 ## Model
 
@@ -21,7 +21,7 @@ Either of these, then restart Paneboard:
 ## Backends
 
 - Pipe mode: `subprocess` with stdin and stdout pipes, `TERM=dumb`. No prompts, no colours, no cursor control. Automated tests cover pipe mode with a Python echo child.
-- PTY mode: stdlib `pty` on POSIX (macOS and Linux, zero extra dependencies), picked automatically when importable. On Windows it needs the optional `pywinpty` package: `pip install "paneboard[pty]"` (Windows only; not a hard dependency). Windows PTY was exercised by hand with pywinpty 3.1.2 (launch, read, send text + Enter, keys, resize, kill of the whole tree via the Job Object); the POSIX PTY path has not yet been hand-verified end to end.
+- PTY mode: stdlib `pty` on POSIX (macOS and Linux, zero extra dependencies), picked automatically when importable. On Windows it needs the optional `pywinpty` package: `pip install "missionperch[pty]"` (Windows only; not a hard dependency). Windows PTY was exercised by hand with pywinpty 3.1.2 (launch, read, send text + Enter, keys, resize, kill of the whole tree via the Job Object); the POSIX PTY path has not yet been hand-verified end to end.
 - `GET /api/terminals/status` reports `mode` (`pipe` or `pty`) and `pywinpty`. There is no config key to force a mode.
 - Full-screen TUIs (editors, the interactive Claude Code and agy UIs) need PTY mode. By default the Terminals page renders each session through a bounded server-side VT100/xterm-subset screen emulator (`paneboard/vt_screen.py`), so cursor-positioned repaints (including Windows ConPTY blank runs) lay out on a readable text grid rather than running words together. Use the **Show stream history** / **Show screen** button to switch between the rendered screen and the plain escape-stripped stream. It is a plain-text screen view (no ANSI colours or mouse tracking), not a full browser terminal emulator.
 
@@ -38,7 +38,7 @@ Every send goes through `safety.classify_input` before it is written.
 
 ### Per-session exact-match allowlist
 
-Standard `/send` confirmation dialogs include an unchecked-by-default option: **Allow this exact command for this session only**. When checked and confirmed with a valid `confirm_token`, Paneboard adds that exact normalised command string to the session's in-memory allowlist (at most 50 entries; cleared when the session exits or is killed).
+Standard `/send` confirmation dialogs include an unchecked-by-default option: **Allow this exact command for this session only**. When checked and confirmed with a valid `confirm_token`, MissionPerch adds that exact normalised command string to the session's in-memory allowlist (at most 50 entries; cleared when the session exits or is killed).
 
 - Exact match only — no wildcards or prefixes.
 - Never bypasses hard `block` rules or the kill switch.
@@ -48,7 +48,7 @@ Standard `/send` confirmation dialogs include an unchecked-by-default option: **
 
 `POST /api/terminals/killswitch` with `{"action": "trip"}` or `{"action": "reset"}` (optional `reason`, 200 characters). Tripping kills every live session and refuses launches, sends, approvals, broadcasts, and relays until reset.
 
-- **Persists across restarts**: tripping atomically writes `paneboard-killswitch.json` (`{"tripped": true, "reason": ..., "ts": ...}`) next to the audit log (mode `0600` on POSIX, best-effort owner-only ACL on Windows). On server startup, Paneboard reloads an active latch so a crash or restart cannot silently re-enable terminals.
+- **Persists across restarts**: tripping atomically writes `paneboard-killswitch.json` (`{"tripped": true, "reason": ..., "ts": ...}`) next to the audit log (mode `0600` on POSIX, best-effort owner-only ACL on Windows). On server startup, MissionPerch reloads an active latch so a crash or restart cannot silently re-enable terminals.
 - **Fail-closed reset**: `reset` writes the audit row first and refuses to clear or remove `paneboard-killswitch.json` if the audit log cannot be written.
 - Individual sessions: `POST /api/terminals/<id>/kill`.
 
@@ -110,11 +110,11 @@ Press `Ctrl+B` on `#/terminals` (or click **Broadcast** in the toolbar; `Esc` ex
 
 ## Resume in Terminal (`claude --resume`)
 
-From `#/sessions`, any Claude Code session whose UUID is valid and whose project matches a tracked repo in `sources.git.repos` shows a **Resume in Terminal** button when managed terminals are enabled. Clicking it calls `POST /api/terminals` with `{"adapter": "claude", "repo": "<repoId>", "opts": {"resume_sid": "<uuid>"}}`, launching `claude --resume <uuid>` inside a managed Paneboard PTY (identical on Windows and macOS/Linux) and jumping straight to `#/terminals`. Malformed session IDs are rejected with `400`.
+From `#/sessions`, any Claude Code session whose UUID is valid and whose project matches a tracked repo in `sources.git.repos` shows a **Resume in Terminal** button when managed terminals are enabled. Clicking it calls `POST /api/terminals` with `{"adapter": "claude", "repo": "<repoId>", "opts": {"resume_sid": "<uuid>"}}`, launching `claude --resume <uuid>` inside a managed MissionPerch PTY (identical on Windows and macOS/Linux) and jumping straight to `#/terminals`. Malformed session IDs are rejected with `400`.
 
 ## Opt-in Pane Relay
 
-Pane Relay is collapsed and off by default. When at least two live panes share the same tracked repo, a subtle **Relay ->** toggle appears in `#/terminals` so you can hand off context between panes (for example, a coding pane and a testing/review pane) without leaving Paneboard (`POST /api/terminals/relay`).
+Pane Relay is collapsed and off by default. When at least two live panes share the same tracked repo, a subtle **Relay ->** toggle appears in `#/terminals` so you can hand off context between panes (for example, a coding pane and a testing/review pane) without leaving MissionPerch (`POST /api/terminals/relay`).
 
 - **Same repo only**: `from_sid` and `to_sid` must both be live and share the exact same `repoId`.
 - **Two modes**:
@@ -126,79 +126,79 @@ Pane Relay is collapsed and off by default. When at least two live panes share t
   - **Round cap**: capped at 3 relays per pair within 10 minutes (`429 relay_cap`) to prevent runaway ping-pong loops.
   - Every relay runs through `safety.classify_input`, confirm tokens when required, `paneboard-audit.jsonl` (action `relay`), and the global kill switch.
 
-## Mirroring your own terminal (`paneboard wrap`)
+## Mirroring your own terminal (`missionperch wrap`)
 
-`paneboard wrap` is a thin, cross-platform PTY wrapper that lets you run `claude`, `agy`, `codex`, `gemini`, or any other CLI directly in your normal Windows Terminal or macOS/Linux Terminal while mirroring it live into local Paneboard and accepting browser inputs, approvals, resizes, and kills.
+`missionperch wrap` is a thin, cross-platform PTY wrapper that lets you run `claude`, `agy`, `codex`, `gemini`, or any other CLI directly in your normal Windows Terminal or macOS/Linux Terminal while mirroring it live into local MissionPerch and accepting browser inputs, approvals, resizes, and kills.
 
 ```
-paneboard wrap [--label NAME] [--no-bridge] [--] <cmd> [args...]
+missionperch wrap [--label NAME] [--no-bridge] [--] <cmd> [args...]
 ```
 
 ### How it works
 
-- When Paneboard runs with managed terminals enabled, it writes `<data_dir>/paneboard-bridge.json` (mode `0600`) with `{"port": <int>, "token": "<bridge-token>", "pid": <int>}`. The bridge token is accepted only on the terminal attach, push, poll and detach routes; it is not the page token and removes it on clean shutdown.
-- `paneboard wrap` discovers that file using the same data-folder resolution as `paneboard`, validates the port (`1..65535`), and connects strictly to `http://127.0.0.1:<port>` with `X-Paneboard-Token` (no redirects, short ~1.5 s HTTP timeout).
-- **Privacy**: if your current working directory is inside one of `sources.git.repos`, `paneboard wrap` sends only the matching opaque `repoId`; otherwise it omits the repo and never sends raw filesystem paths.
-- **Non-blocking & graceful offline**: if `paneboard-bridge.json` is missing, Paneboard isn't running, or `--no-bridge` is set, `paneboard wrap` runs `<cmd...>` transparently with zero crash or delay. Output pushed to the bridge uses a bounded background queue so a slow or stopped server never stalls your terminal.
+- When MissionPerch runs with managed terminals enabled, it writes `<data_dir>/paneboard-bridge.json` (mode `0600`) with `{"port": <int>, "token": "<bridge-token>", "pid": <int>}`. The bridge token is accepted only on the terminal attach, push, poll and detach routes; it is not the page token and removes it on clean shutdown.
+- `missionperch wrap` discovers that file using the same data-folder resolution as `paneboard`, validates the port (`1..65535`), and connects strictly to `http://127.0.0.1:<port>` with `X-Paneboard-Token` (no redirects, short ~1.5 s HTTP timeout).
+- **Privacy**: if your current working directory is inside one of `sources.git.repos`, `missionperch wrap` sends only the matching opaque `repoId`; otherwise it omits the repo and never sends raw filesystem paths.
+- **Non-blocking & graceful offline**: if `paneboard-bridge.json` is missing, MissionPerch isn't running, or `--no-bridge` is set, `missionperch wrap` runs `<cmd...>` transparently with zero crash or delay. Output pushed to the bridge uses a bounded background queue so a slow or stopped server never stalls your terminal.
 - **Platform backends**:
   - **macOS / Linux**: pure Python stdlib (`pty`, `termios`, `tty`, `select`, `fcntl`, `SIGWINCH`) — zero extra packages.
-  - **Windows**: uses optional `pywinpty` ConPTY (`pip install "paneboard[pty]"`). If `pywinpty` is not installed when a bridge is active, `paneboard wrap` prints a one-line notice to stderr and falls back transparently to running the command directly.
-- **Infinite-recursion guard**: `paneboard wrap` sets `PANEBOARD_WRAPPED=1` in the child environment and checks it on startup; if already set, `<cmd...>` runs directly without double-wrapping, making shell-profile auto-wrap hooks safe even when Paneboard is offline.
+  - **Windows**: uses optional `pywinpty` ConPTY (`pip install "missionperch[pty]"`). If `pywinpty` is not installed when a bridge is active, `missionperch wrap` prints a one-line notice to stderr and falls back transparently to running the command directly.
+- **Infinite-recursion guard**: `missionperch wrap` sets `PANEBOARD_WRAPPED=1` in the child environment and checks it on startup; if already set, `<cmd...>` runs directly without double-wrapping, making shell-profile auto-wrap hooks safe even when MissionPerch is offline.
 - Child exit codes are propagated faithfully, local terminal settings are always restored on exit, and `/api/terminals/<id>/detach` is called in `finally`.
 
 ## External terminal auto-discovery (`GET /api/terminals/external`)
 
-When managed terminals are enabled, `GET /api/terminals/external` performs a fast, read-only scan of externally opened terminals and agent CLIs owned by the current user so `#/terminals` can surface sessions you started outside Paneboard (for example, multiple PowerShell windows on Windows or `zsh`/`bash`/`claude`/`agy` sessions on macOS/Linux):
+When managed terminals are enabled, `GET /api/terminals/external` performs a fast, read-only scan of externally opened terminals and agent CLIs owned by the current user so `#/terminals` can surface sessions you started outside MissionPerch (for example, multiple PowerShell windows on Windows or `zsh`/`bash`/`claude`/`agy` sessions on macOS/Linux):
 
 - **Recognised processes**: 13 external agent CLIs from `paneboard/providers.py` — `claude` (Claude Code), `codex` (Codex), `gemini` (Gemini CLI), `agy` (agy), `copilot` (GitHub Copilot CLI), `opencode` (OpenCode), `kiro-cli` (Kiro), `qwen` (Qwen Code), `droid` (Factory Droid), `amp` (Amp), `grok` (Grok), `cursor-agent` (Cursor Agent), and `kimi` (Kimi) — plus shells (`pwsh`, `powershell`, `cmd`, `zsh`, `bash`, `fish`). Matching is strictly on the exact normalised process image name (never substrings or command-line arguments); the three generic-sounding names (`droid`, `amp`, `kimi`, flagged `weak`) are listed only when running inside a shell tab. Agents are sorted first, then shells, newest first, capped at 32 items with a 5-second cache.
-- **View-only until wrapped**: external processes cannot be controlled directly from the browser; each item carries `status: "external"` alongside copy-pasteable `hookHint` snippets for upgrading to live control with `paneboard wrap` or `paneboard shell-hook`.
+- **View-only until wrapped**: external processes cannot be controlled directly from the browser; each item carries `status: "external"` alongside copy-pasteable `hookHint` snippets for upgrading to live control with `missionperch wrap` or `missionperch shell-hook`.
 - **Zero command-line leakage**:
   - **Windows**: pure Python stdlib `ctypes` (`CreateToolhelp32Snapshot`, `Process32FirstW`/`Process32NextW`, `GetProcessTimes`, optional visible window titles via `EnumWindows`) — zero subprocesses, fast (<10 ms), never reads process command lines. Any optional window title is redacted for secrets, home-path masked (`~`), and clipped to 80 characters.
   - **macOS / Linux**: read-only `ps -u <uid> -o pid=,ppid=,etime=,comm=` (2 s timeout, `stdin=DEVNULL`), never reading command arguments.
-- **No duplicates**: Paneboard excludes its own PID, its parent/ancestor chain, its child processes, and all active managed or `paneboard wrap` session PIDs (plus their descendants), so a managed or wrapped terminal never appears twice.
+- **No duplicates**: MissionPerch excludes its own PID, its parent/ancestor chain, its child processes, and all active managed or `missionperch wrap` session PIDs (plus their descendants), so a managed or wrapped terminal never appears twice.
 
-## Shell profile hooks (`paneboard shell-hook`)
+## Shell profile hooks (`missionperch shell-hook`)
 
-`paneboard shell-hook` prints clean, copy-pasteable snippets for your shell profile so you can wrap agent CLIs or auto-wrap every new terminal window for live browser control. It is strictly **read-only** and never edits your profile files automatically.
+`missionperch shell-hook` prints clean, copy-pasteable snippets for your shell profile so you can wrap agent CLIs or auto-wrap every new terminal window for live browser control. It is strictly **read-only** and never edits your profile files automatically.
 
 ```
-paneboard shell-hook [--shell pwsh|powershell|zsh|bash]
+missionperch shell-hook [--shell pwsh|powershell|zsh|bash]
 ```
 
 Without `--shell`, it auto-detects the default shell for your OS (`pwsh` on Windows, `zsh` on macOS, `bash` on Linux).
 
 ### Windows PowerShell (`$PROFILE`)
 
-Run `paneboard shell-hook --shell pwsh` (or `--shell powershell` for Windows PowerShell), then paste the option you prefer into `notepad $PROFILE`:
+Run `missionperch shell-hook --shell pwsh` (or `--shell powershell` for Windows PowerShell), then paste the option you prefer into `notepad $PROFILE`:
 
 ```powershell
-# Option A: Wrap agent CLIs only (falls back transparently when Paneboard is offline)
-# For live ConPTY mirroring on Windows, install once: pip install "paneboard[pty]"
-function claude { paneboard wrap claude @args }
-function agy    { paneboard wrap agy @args }
-function codex  { paneboard wrap codex @args }
-function gemini { paneboard wrap gemini @args }
+# Option A: Wrap agent CLIs only (falls back transparently when MissionPerch is offline)
+# For live ConPTY mirroring on Windows, install once: pip install "missionperch[pty]"
+function claude { missionperch wrap claude @args }
+function agy    { missionperch wrap agy @args }
+function codex  { missionperch wrap codex @args }
+function gemini { missionperch wrap gemini @args }
 
 # Option B: Auto-wrap every new PowerShell window (guarded by PANEBOARD_WRAPPED)
-if (-not $env:PANEBOARD_WRAPPED) { paneboard wrap pwsh; exit }
+if (-not $env:PANEBOARD_WRAPPED) { missionperch wrap pwsh; exit }
 ```
 
 ### macOS / Linux (`~/.zshrc` or `~/.bashrc`)
 
-Run `paneboard shell-hook --shell zsh` (macOS) or `paneboard shell-hook --shell bash` (Linux) — uses Python stdlib `pty` with no extra install needed:
+Run `missionperch shell-hook --shell zsh` (macOS) or `missionperch shell-hook --shell bash` (Linux) — uses Python stdlib `pty` with no extra install needed:
 
 ```zsh
-# Option A: Wrap agent CLIs only (falls back transparently when Paneboard is offline)
-claude() { paneboard wrap -- claude "$@"; }
-agy()    { paneboard wrap -- agy "$@"; }
-codex()  { paneboard wrap -- codex "$@"; }
-gemini() { paneboard wrap -- gemini "$@"; }
+# Option A: Wrap agent CLIs only (falls back transparently when MissionPerch is offline)
+claude() { missionperch wrap -- claude "$@"; }
+agy()    { missionperch wrap -- agy "$@"; }
+codex()  { missionperch wrap -- codex "$@"; }
+gemini() { missionperch wrap -- gemini "$@"; }
 
 # Option B: Auto-wrap every new zsh window (guarded by PANEBOARD_WRAPPED)
-[ -z "$PANEBOARD_WRAPPED" ] && exec paneboard wrap zsh
+[ -z "$PANEBOARD_WRAPPED" ] && exec missionperch wrap zsh
 ```
 
-Inside `paneboard wrap`, the child runs directly via `PATH` with `PANEBOARD_WRAPPED=1` set (even when Paneboard is offline), preventing infinite recursion in both Option A and Option B.
+Inside `missionperch wrap`, the child runs directly via `PATH` with `PANEBOARD_WRAPPED=1` set (even when MissionPerch is offline), preventing infinite recursion in both Option A and Option B.
 
 ## API summary
 
@@ -211,7 +211,7 @@ All writes are `POST` and need `X-Paneboard-Token` (from `GET /api/csrf`), a mat
 - `POST /api/terminals/relay` (`from_sid`, `to_sid`, `mode`, `preview_only`, `text`, `confirm_token`)
 - `POST /api/terminals/killswitch` (`action`, `reason`)
 - `POST /api/terminals/budget-pause` (`paused`, `reason`)
-- Loopback CLI bridge (`paneboard wrap`, requires `X-Paneboard-Token` + loopback `Host`):
+- Loopback CLI bridge (`missionperch wrap`, requires `X-Paneboard-Token` + loopback `Host`):
   - `POST /api/terminals/attach` (`adapter`, `label`, `repo`, `cols`, `rows`, optional `pid`)
   - `POST /api/terminals/<id>/push` (`data`)
   - `GET /api/terminals/<id>/poll_in`
@@ -220,8 +220,8 @@ All writes are `POST` and need `X-Paneboard-Token` (from `GET /api/csrf`), a mat
 
 ## Known limitations
 
-- Automated tests cover pipe mode with a Python echo child and mock-server `paneboard wrap` bridge flows. Real Claude Code and agy sessions were run by hand once in Windows PTY mode; POSIX PTY, Codex, and Gemini real sessions are still unverified by hand.
-- No PTY or live `paneboard wrap` mirroring on Windows without `pywinpty` (`pip install "paneboard[pty]"`).
+- Automated tests cover pipe mode with a Python echo child and mock-server `missionperch wrap` bridge flows. Real Claude Code and agy sessions were run by hand once in Windows PTY mode; POSIX PTY, Codex, and Gemini real sessions are still unverified by hand.
+- No PTY or live `missionperch wrap` mirroring on Windows without `pywinpty` (`pip install "missionperch[pty]"`).
 - Redacting output removes secrets you may want to copy.
 - Prompt detection is heuristic and may show `idle` for a waiting agent.
 - The classifier does not understand every shell. Treat it as a prompt to think.

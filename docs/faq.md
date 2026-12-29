@@ -1,6 +1,6 @@
 # FAQ
 
-## What is Paneboard?
+## What is MissionPerch?
 
 A local-first dashboard and CLI command center for developers, engineering managers, and TPMs: tasks, Team & TPM Insights, calendar, open work from your notes and repos, Leadership Wins, and a read-only view of your Claude Code, Codex, and Antigravity activity. It runs as a small Python server on your machine.
 
@@ -14,7 +14,7 @@ No, apart from the Google Fonts stylesheet, and the optional GitHub, calendar an
 
 ## The page says "Not configured". What do I do?
 
-That source has no path yet. Copy `paneboard.config.example.json` to `paneboard.config.json`, set the path (for example `sources.obsidian.vault`), and restart. Run `paneboard doctor` to see which config file was found. See [config.md](config.md).
+That source has no path yet. Copy `paneboard.config.example.json` to `paneboard.config.json`, set the path (for example `sources.obsidian.vault`), and restart. Run `missionperch doctor` to see which config file was found. See [config.md](config.md).
 
 ## The page says "Run python serve.py". Why?
 
@@ -22,7 +22,7 @@ Open items, Sessions, Insights, live Team & TPM Insights, MCP, Terminals, calend
 
 ## Where is my data?
 
-In the data folder: see the data folder section in [config.md](config.md). `paneboard doctor` prints it. Back up your local Paneboard state file in that folder to keep your tasks and settings.
+In the data folder: see the data folder section in [config.md](config.md). `missionperch doctor` prints it. Back up your local MissionPerch state file in that folder to keep your tasks and settings.
 
 ## Do I need Python?
 
@@ -38,15 +38,15 @@ No. It only listens on loopback by design. Remote read-only access is on the [ro
 
 ## Why do Insights numbers not match my plan limits?
 
-They are estimates from local logs. Paneboard does not know your plan's limits and hard-codes none. "Busiest of last 12 periods" is compared with your own history only.
+They are estimates from local logs. MissionPerch does not know your plan's limits and hard-codes none. "Busiest of last 12 periods" is compared with your own history only.
 
-## Can Paneboard control Grok, Muse or other apps?
+## Can MissionPerch control Grok, Muse or other apps?
 
-No. Phone and desktop apps appear as links (app tiles). Paneboard does not launch them, send input or read costs. See [adapters.md](adapters.md).
+No. Phone and desktop apps appear as links (app tiles). MissionPerch does not launch them, send input or read costs. See [adapters.md](adapters.md).
 
 ## Can the Terminals page run Claude Code, Codex or Gemini?
 
-Yes, when managed terminals are enabled (`PANEBOARD_TERMINALS=1` or `"terminals": {"enabled": true}`). Paneboard uses **PTY mode** automatically on macOS/Linux (Python stdlib `pty`) and on Windows when the optional `pywinpty` ConPTY extra is installed (`pip install "paneboard[pty]"`), falling back to pipe mode otherwise. For full-screen TUIs, a bounded server-side **VT100/xterm screen emulator** (`paneboard/vt_screen.py`) renders cursor-positioned output cleanly with a screen/stream toggle. You can also run any CLI in your own native terminal and mirror it live into Paneboard with `paneboard wrap <cli>` (or print profile snippets with `paneboard shell-hook`). Real Claude Code and `agy` sessions have been hand-tested on Windows ConPTY; POSIX PTY, Codex, and Gemini CLI remain unverified by hand. See [terminals.md](terminals.md).
+Yes, when managed terminals are enabled (`PANEBOARD_TERMINALS=1` or `"terminals": {"enabled": true}`). MissionPerch uses **PTY mode** automatically on macOS/Linux (Python stdlib `pty`) and on Windows when the optional `pywinpty` ConPTY extra is installed (`pip install "missionperch[pty]"`), falling back to pipe mode otherwise. For full-screen TUIs, a bounded server-side **VT100/xterm screen emulator** (`paneboard/vt_screen.py`) renders cursor-positioned output cleanly with a screen/stream toggle. You can also run any CLI in your own native terminal and mirror it live into MissionPerch with `missionperch wrap <cli>` (or print profile snippets with `missionperch shell-hook`). Real Claude Code and `agy` sessions have been hand-tested on Windows ConPTY; POSIX PTY, Codex, and Gemini CLI remain unverified by hand. See [terminals.md](terminals.md).
 
 ## Why did a harmless command ask for confirmation?
 

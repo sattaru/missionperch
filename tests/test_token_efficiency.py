@@ -1,4 +1,4 @@
-"""Run: python -m unittest discover -s tests -v   (from the Paneboard folder). Synthetic data only; never reads the real CLAUDE.md."""
+"""Run: python -m unittest discover -s tests -v   (from the MissionPerch folder). Synthetic data only; never reads the real CLAUDE.md."""
 import json
 import os
 import shutil

@@ -1,4 +1,4 @@
-"""Codex, Cursor AI, Cursor Bot, and Cursor Build conversations for Paneboard. Stdlib only, read-only.
+"""Codex, Cursor AI, Cursor Bot, and Cursor Build conversations for MissionPerch. Stdlib only, read-only.
 
 Reads ONLY local session/transcript files under:
   - ~/.codex/sessions/**/*.jsonl, ~/.codex/archived_sessions/**/*.jsonl, and (read-only) ~/.codex/state_5.sqlite

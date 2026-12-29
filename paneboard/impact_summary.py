@@ -1,4 +1,4 @@
-"""Read-only Leadership Wins & Delivered Value generator for Paneboard (Python stdlib only, cross-platform).
+"""Read-only Leadership Wins & Delivered Value generator for MissionPerch (Python stdlib only, cross-platform).
 
 Aggregates:
   - Session outcomes from `SessionOutcomes` (Claude Code + Antigravity)

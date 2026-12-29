@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a no-Python-needed Paneboard bundle with PyInstaller for the CURRENT OS and CPU (stdlib-only script).
+"""Build a no-Python-needed MissionPerch bundle with PyInstaller for the CURRENT OS and CPU (stdlib-only script).
 
     python scripts/build_exe.py [--out DIR] [--onefile] [--work DIR] [--python PYTHON]
 

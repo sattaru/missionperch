@@ -2640,7 +2640,7 @@ class LiveReplyManager:
         return self.enabled() and bool(self._which("claude"))
 
     def sources(self):
-        """Tools that can take a reply typed in Paneboard."""
+        """Tools that can take a reply typed in MissionPerch."""
         if not self.enabled():
             return []
         out = []
@@ -2672,7 +2672,7 @@ class LiveReplyManager:
         """Validate, classify, and start a background reply. Returns a JSON-ready dict."""
         if not self.enabled():
             raise LiveReplyError("reply_disabled",
-                                 "Replies from Paneboard are off (liveReply setting). Answer in the tool itself.", 403)
+                                 "Replies from MissionPerch are off (liveReply setting). Answer in the tool itself.", 403)
         if self._tripped():
             raise LiveReplyError("kill_switch", "Kill switch is tripped; reset it before sending replies.", 403)
         source = str(source or "claude").strip().lower()
@@ -2693,7 +2693,7 @@ class LiveReplyManager:
             label = REPLY_SOURCE_LABEL.get(source) or source or "This tool"
             raise LiveReplyError(
                 "bad_session",
-                "%s has no Paneboard reply path. Open that app and answer there." % label,
+                "%s has no MissionPerch reply path. Open that app and answer there." % label,
                 400,
             )
         if not isinstance(text, str) or not text.strip() or len(text) > REPLY_MAX_TEXT:
@@ -2706,7 +2706,7 @@ class LiveReplyManager:
         reasons = list(verdict.get("reasons") or [])
         if level == "block":
             self._write_audit("blocked", sid, text, "block", source=source, rules=verdict.get("rules") or None)
-            raise LiveReplyError("blocked", "Paneboard blocked this input.", 403, {"reasons": reasons})
+            raise LiveReplyError("blocked", "MissionPerch blocked this input.", 403, {"reasons": reasons})
         if level == "confirm":
             if not (confirm_token and self._confirms.redeem(confirm_token, sid, text)):
                 tok = self._confirms.issue(sid, text)

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paneboard</title>
-<meta name="description" content="Paneboard: a local developer cockpit for AI coding sessions, managed terminals, insights, tasks, and repos.">
+<title>MissionPerch</title>
+<meta name="description" content="MissionPerch: a local developer cockpit for AI coding sessions, managed terminals, insights, tasks, and repos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -1277,7 +1277,7 @@ a.tmi-jira-k{text-decoration:underline}
 <a class="skip" href="#view">Skip to content</a>
 <div class="app">
   <aside class="sidebar" aria-label="Sidebar">
-    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17h16M7 17V9l5-4 5 4v8"/></svg></span>Paneboard</div>
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17h16M7 17V9l5-4 5 4v8"/></svg></span>MissionPerch</div>
     <nav class="nav" id="nav" aria-label="Main"></nav>
     <div class="side-sec" id="pinsSec"><h2>Pinned</h2><ul class="pins" id="pins"></ul></div>
     <div class="user" id="userCard"></div>
@@ -1354,7 +1354,7 @@ a.tmi-jira-k{text-decoration:underline}
     <h2 id="cdTitle">Add calendar</h2>
     <div class="tabs" role="group" aria-label="Calendar provider"><button type="button" data-act="calTab" data-t="google" aria-pressed="true">Google (Gmail)</button><button type="button" data-act="calTab" data-t="outlook" aria-pressed="false">Outlook (Web)</button><button type="button" data-act="calTab" data-t="ics_file" aria-pressed="false">Local .ics file</button><button type="button" data-act="calTab" data-t="local_desktop" aria-pressed="false">Desktop Sync</button></div>
     <ol class="cf-steps" id="cdSteps"></ol>
-    <p class="cf-warn" id="cdWarn"><b>Treat this link like a password.</b> Anyone who has it can read that calendar. Paneboard keeps it only on this computer, in calendars.local.json, and never shows it again. Paneboard only reads your calendar: it cannot change or delete anything.</p>
+    <p class="cf-warn" id="cdWarn"><b>Treat this link like a password.</b> Anyone who has it can read that calendar. MissionPerch keeps it only on this computer, in calendars.local.json, and never shows it again. MissionPerch only reads your calendar: it cannot change or delete anything.</p>
     <label class="field">Name<input type="text" id="cName" maxlength="60" autocomplete="off" aria-describedby="cErr"></label>
     <div class="field" id="cUrlWrap"><label for="cUrl">Secret calendar link</label><div class="urlrow"><input type="password" id="cUrl" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="2000" aria-describedby="cErr" placeholder="https://… or webcal://…"><button type="button" class="btn sm" data-act="calShow" id="cShow" aria-pressed="false">Show</button></div></div>
     <div id="cFileWrap" hidden>
@@ -2620,8 +2620,8 @@ function ciLoad(){
     CI.st=t;CI.err=false;
   }).catch(()=>{CI.st=null;CI.err=true}).finally(()=>{CI.loading=false;CI.at=Date.now();if(route()==='settings')render()});
 }
-const CI_G=['Open calendar.google.com and select the gear icon, then Settings.','Under "Settings for my calendars" pick the calendar.','Choose "Integrate calendar".','Copy "Secret address in iCal format" (it ends in .ics).','In Paneboard open the Calendar page, select Add calendar, choose the Google tab and paste the link.'];
-const CI_O=['Open outlook.office.com or outlook.live.com and select Settings (the gear icon), then Calendar.','Choose Shared calendars.','Under "Publish a calendar" choose the calendar and "Can view all details" (or the availability-only option if you prefer).','Select Publish.','Copy the ICS link.','In Paneboard open the Calendar page, select Add calendar, choose the Outlook tab and paste the link.'];
+const CI_G=['Open calendar.google.com and select the gear icon, then Settings.','Under "Settings for my calendars" pick the calendar.','Choose "Integrate calendar".','Copy "Secret address in iCal format" (it ends in .ics).','In MissionPerch open the Calendar page, select Add calendar, choose the Google tab and paste the link.'];
+const CI_O=['Open outlook.office.com or outlook.live.com and select Settings (the gear icon), then Calendar.','Choose Shared calendars.','Under "Publish a calendar" choose the calendar and "Can view all details" (or the availability-only option if you prefer).','Select Publish.','Copy the ICS link.','In MissionPerch open the Calendar page, select Add calendar, choose the Outlook tab and paste the link.'];
 function ciPrivacy(){
   if(!CI.at||(CI.loading&&!CI.st&&!CI.err))return '<p class="muted small" role="status">Checking how saved links are stored…</p>';
   if(CI.err||!CI.st)return '<p role="status">Start serve.py to manage calendar links.</p>';
@@ -2632,9 +2632,9 @@ function ciPrivacy(){
     :'<li class="ci-warn">Saved links are stored in plain text on this computer (encryption is not available here). They stay out of Git, but treat this computer as the only place they are protected.</li>';
   return '<ul>'+git+
     '<li>The link is stored only on this computer (not in the browser\'s saved data, and not sent anywhere except to Google or Microsoft to download your calendar).</li>'+
-    '<li>After saving, Paneboard shows only a masked version of the link.</li>'+enc+'</ul>'+
+    '<li>After saving, MissionPerch shows only a masked version of the link.</li>'+enc+'</ul>'+
     '<p>Treat each link like a password. If it leaks, reset it: in Google use "Reset secret address"; in Outlook unpublish and publish again.</p>'+
-    '<p>Remove a calendar in Paneboard to delete its saved link.</p>';
+    '<p>Remove a calendar in MissionPerch to delete its saved link.</p>';
 }
 function ciSteps(k,title,steps,note){
   return '<details data-ci="'+k+'"'+(CI.open[k]?' open':'')+'><summary>'+esc(title)+'</summary><ol>'+steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p class="note">'+esc(note)+'</p></details>';
@@ -2642,10 +2642,10 @@ function ciSteps(k,title,steps,note){
 function ciSection(){
   if(!CI.loading&&Date.now()-CI.at>10000)ciLoad();
   return '<section class="card s12" aria-labelledby="hCi"><h2 id="hCi">Calendar integration</h2><div class="ci">'+
-   '<p>Paneboard can show your Google (Gmail) and Outlook calendars, read-only, using each calendar\'s private ICS link. Paneboard never reads email, never changes or deletes calendar entries, and never signs in to your accounts.</p>'+
+   '<p>MissionPerch can show your Google (Gmail) and Outlook calendars, read-only, using each calendar\'s private ICS link. MissionPerch never reads email, never changes or deletes calendar entries, and never signs in to your accounts.</p>'+
    ciSteps('g','Google (Gmail)',CI_G,'Google Workspace admins can disable this link. If it is missing, ask your admin.')+
    ciSteps('o','Outlook / Microsoft 365',CI_O,'Microsoft 365 admins can block publishing. If you cannot publish, ask your admin.')+
-   '<p>Paneboard refreshes calendars about every 15 minutes. Use the Refresh button on the Calendar page for now. Imported events are read-only.</p>'+
+   '<p>MissionPerch refreshes calendars about every 15 minutes. Use the Refresh button on the Calendar page for now. Imported events are read-only.</p>'+
    '<div><a class="btn primary" href="#/calendar">Go to Calendar</a></div>'+
    '<div class="ci-priv" aria-live="polite"><h3>Your privacy</h3>'+ciPrivacy()+'</div>'+
    '<div class="ci-priv"><h3>Where your data lives</h3><p id="dlLine" role="status">'+dlText()+'</p></div></div></section>';
@@ -2858,11 +2858,11 @@ const OI={data:null,loading:false,error:'',tab:'obsidian',q:'',wt:'all',loaded:f
 function oiExplain(err,timedOut){
   if(timedOut)return 'The scan took longer than 45 seconds. The first scan of ~230 worktrees can be slow; press Retry.';
   const m=String(err&&err.message||err);
-  if(/^HTTP 4\d\d/.test(m)&&!/^HTTP 404/.test(m))return 'The server refused the request ('+m+'). Open Paneboard from '+pbOrigin()+' so the Host matches.';
-  if(/^HTTP 404/.test(m))return 'This server has no /api/items. It is a plain file server: stop it and run python serve.py in the Paneboard folder.';
+  if(/^HTTP 4\d\d/.test(m)&&!/^HTTP 404/.test(m))return 'The server refused the request ('+m+'). Open MissionPerch from '+pbOrigin()+' so the Host matches.';
+  if(/^HTTP 404/.test(m))return 'This server has no /api/items. It is a plain file server: stop it and run python serve.py in the MissionPerch folder.';
   if(/^HTTP 5\d\d/.test(m))return 'serve.py hit an error while scanning ('+m+'). Check its console, then Retry.';
-  if(m==='bad payload')return 'The server answered with something that is not Paneboard data. Make sure serve.py (not another server) is running at '+pbOrigin()+'.';
-  return 'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry.';
+  if(m==='bad payload')return 'The server answered with something that is not MissionPerch data. Make sure serve.py (not another server) is running at '+pbOrigin()+'.';
+  return 'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry.';
 }
 function oiInvalidate(){
   OI.data=null;OI.loaded=false;OI.error='';OI.stale=true;
@@ -2991,7 +2991,7 @@ function oiAddTask(key){
   save();toast('Added to my tasks');chrome();
 }
 
-/* ---------- Claude sessions (read-only viewer via serve.py; Paneboard never runs claude) ---------- */
+/* ---------- Claude sessions (read-only viewer via serve.py; MissionPerch never runs claude) ---------- */
 const SS={list:null,loading:false,error:'',q:'',p:'',src:'',tab:'transcripts',loaded:false,d:null,dKey:'',dLoading:false,dError:'',shown:100};
 /*SSPURE*/
 const SS_SRC={claude:'Claude','agy-cli':'agy','agy-ide':'agy IDE',antigravity:'Antigravity',codex:'Codex',cursor:'Cursor AI','cursor-bot':'Cursor Bot','cursor-build':'Cursor Build','grok-build':'Grok Build',gemini:'Gemini CLI',copilot:'Copilot'};
@@ -3062,12 +3062,12 @@ function ssTotals(d){
 function ssExplain(err,timedOut,what){
   if(timedOut)return 'Reading '+what+' took longer than 45 seconds. Press Retry.';
   const m=String(err&&err.message||err);
-  if(/^HTTP 404/.test(m))return what==='the transcript'?'That session file no longer exists in the Claude projects folder.':'This server has no /api/sessions. It is a plain file server, or an older serve.py: stop it and run python serve.py in the Paneboard folder.';
+  if(/^HTTP 404/.test(m))return what==='the transcript'?'That session file no longer exists in the Claude projects folder.':'This server has no /api/sessions. It is a plain file server, or an older serve.py: stop it and run python serve.py in the MissionPerch folder.';
   if(/^HTTP 400/.test(m))return 'The server rejected that session link (unknown project or bad id).';
-  if(/^HTTP 403/.test(m))return 'The server refused the request. Open Paneboard from '+pbOrigin()+' so the Host matches.';
+  if(/^HTTP 403/.test(m))return 'The server refused the request. Open MissionPerch from '+pbOrigin()+' so the Host matches.';
   if(/^HTTP 5\d\d/.test(m))return 'serve.py hit an error while reading '+what+' ('+m+'). Check its console, then Retry.';
-  if(m==='bad payload')return 'The server answered with something that is not Paneboard data. Make sure serve.py (not another server) is running at '+pbOrigin()+'.';
-  return 'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry.';
+  if(m==='bad payload')return 'The server answered with something that is not MissionPerch data. Make sure serve.py (not another server) is running at '+pbOrigin()+'.';
+  return 'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry.';
 }
 function ssGet(url,what,sig){
   const ctl=typeof AbortController==='function'?new AbortController():null;
@@ -3156,7 +3156,7 @@ function ssListView(){
      (t.hasSource?'<div class="ss-srcrow">'+ssChips(t)+'</div>':'<p class="muted small ss-hint" role="status">Restart serve.py to see agy conversations.</p>')+
      '<div id="ssBody">'+ssBody()+'</div>';
   }
-  const sub=(typeof TM!=='undefined'&&TM.st&&TM.st.enabled)?'Read-only transcript viewer · Resume opens in Terminals':'Read-only transcript viewer. Paneboard never starts a session on its own.';
+  const sub=(typeof TM!=='undefined'&&TM.st&&TM.st.enabled)?'Read-only transcript viewer · Resume opens in Terminals':'Read-only transcript viewer. MissionPerch never starts a session on its own.';
   return '<h2 class="sr">Sessions</h2><section class="card s12" aria-labelledby="hSs"><div class="page-h"><h2 id="hSs">Sessions</h2>'+ssSubTabs()+'<span class="muted small">'+sub+'</span></div>'+inner+'</section>';
 }
 function ssTurn(t,who){
@@ -3175,7 +3175,7 @@ function ssTurnsBlock(r){
    (turns.length?'<div class="ss-turns" role="log" aria-label="Transcript">'+turns.slice(from).map(x=>ssTurn(x,(agy||isExtra)?srcLbl:'Claude')).join('')+'</div>':ssState('Empty transcript','This session has no user or assistant messages yet.'));
 }
 /* ---- chat with a session from the Sessions page (uses the same /api/live/reply as Live) ---- */
-/* A Paneboard-managed or wrapped Claude terminal in the same repo can take the message directly. Only when exactly one matches. */
+/* A MissionPerch-managed or wrapped Claude terminal in the same repo can take the message directly. Only when exactly one matches. */
 function ssTermTarget(r){
   const ls=askSessionById(r.id);
   if(!ls||!LV.d||!lvTermOn())return {t:null,n:0};
@@ -3194,11 +3194,11 @@ function ssChatStatus(r){
 }
 function ssBannerHtml(r){
   const ls=askSessionById(r.id),tg=ssTermTarget(r);
-  if(tg.t)return '<div class="ss-banner ok" role="note"><b>Connected to a Paneboard terminal.</b> Your message is typed straight into <code>'+esc(tg.t.label||'Claude')+'</code> ('+esc(tg.t.repo)+'), the same terminal the session is running in.</div>';
+  if(tg.t)return '<div class="ss-banner ok" role="note"><b>Connected to a MissionPerch terminal.</b> Your message is typed straight into <code>'+esc(tg.t.label||'Claude')+'</code> ('+esc(tg.t.repo)+'), the same terminal the session is running in.</div>';
   const active=(!r.fromLive&&!!(SS.d&&SS.d.session&&SS.d.session.active))||!!(ls&&(ls.status==='working'||ls.status==='needs_you'));
   if(!active)return '';
-  if(tg.n>1)return '<div class="ss-banner" role="note"><b>'+tg.n+' Paneboard Claude terminals are open in this repo, so Paneboard cannot tell which one is this session.</b> Messages here run a separate background <code>claude --resume</code> and will not appear in a terminal. Close the extra terminals to connect.</div>';
-  return '<div class="ss-banner" role="note"><b>This session is open in a terminal Paneboard does not control.</b> Messages sent here run a separate background <code>claude --resume</code> and will <u>not</u> appear in that terminal, and its own prompt keeps waiting. To reply into the live terminal, answer there, or start it with <code>paneboard wrap claude</code> (terminals must be enabled).</div>';
+  if(tg.n>1)return '<div class="ss-banner" role="note"><b>'+tg.n+' MissionPerch Claude terminals are open in this repo, so MissionPerch cannot tell which one is this session.</b> Messages here run a separate background <code>claude --resume</code> and will not appear in a terminal. Close the extra terminals to connect.</div>';
+  return '<div class="ss-banner" role="note"><b>This session is open in a terminal MissionPerch does not control.</b> Messages sent here run a separate background <code>claude --resume</code> and will <u>not</u> appear in that terminal, and its own prompt keeps waiting. To reply into the live terminal, answer there, or start it with <code>missionperch wrap claude</code> (terminals must be enabled).</div>';
 }
 function ssAskHtml(r){const s=askSessionById(r.id);return ssBannerHtml(r)+(s&&s.status==='needs_you'?(askCard(s)||''):'')}
 function ssChatShellKey(r){return (LV.d?'d':'n')+(ssCanChat(r)?'y':'n')}
@@ -3206,7 +3206,7 @@ function ssChatBox(r){
   const key='s:'+r.id;
   if(!LV.d)return '<div class="ss-chat" id="ssChat" data-shell="nn"><p class="muted small">Checking whether this session can take replies…</p></div>';
   if(!ssCanChat(r)){
-    const why=r.source==='claude'&&LV.d.canReply===false?'The Claude Code CLI (<code>claude</code>) was not found on PATH.':'Paneboard cannot send input to this tool. Open the workspace in the tool to continue.';
+    const why=r.source==='claude'&&LV.d.canReply===false?'The Claude Code CLI (<code>claude</code>) was not found on PATH.':'MissionPerch cannot send input to this tool. Open the workspace in the tool to continue.';
     return '<div class="ss-chat" id="ssChat" data-shell="dn"><p class="muted small">'+why+'</p></div>';
   }
   const rs=lvReplyState(r.id),busy=!!LV.sending[ssChatKey(r)]||!!(rs&&rs.status==='running');
@@ -3300,16 +3300,16 @@ function ssDetailView(r){
      '<div class="ss-resume"><div>agy conversation id: <code>'+esc(s.id)+'</code></div>'+
      '<div>'+(where?'Workspace: <code>'+esc(where)+'</code>':'Repo: <code>'+esc(s.project||'unknown')+'</code>')+'</div>'+
      '<div class="ss-acts"><button class="btn sm" data-act="ssCopy" data-v="'+esc(s.id)+'" data-m="Conversation id copied">'+ic('check')+'Copy id</button>'+
-     '<button class="btn sm" data-act="ssRetryDetail">'+ic('reset')+'Reload</button></div><div class="muted small">Paneboard never runs agy. Open this workspace in agy to continue.</div></div>':
+     '<button class="btn sm" data-act="ssRetryDetail">'+ic('reset')+'Reload</button></div><div class="muted small">MissionPerch never runs agy. Open this workspace in agy to continue.</div></div>':
      isExtra?
      '<div class="ss-resume"><div>'+esc(srcLbl)+' session id: <code>'+esc(s.id)+'</code></div>'+
      '<div>'+(where?'Workspace: <code>'+esc(where)+'</code>':'Repo: <code>'+esc(s.project||'unknown')+'</code>')+'</div>'+
      '<div class="ss-acts"><button class="btn sm" data-act="ssCopy" data-v="'+esc(s.id)+'" data-m="Session id copied">'+ic('check')+'Copy id</button>'+
-     '<button class="btn sm" data-act="ssRetryDetail">'+ic('reset')+'Reload</button></div><div class="muted small">Read-only transcript viewer. Paneboard never runs '+esc(srcLbl)+'.</div></div>':
+     '<button class="btn sm" data-act="ssRetryDetail">'+ic('reset')+'Reload</button></div><div class="muted small">Read-only transcript viewer. MissionPerch never runs '+esc(srcLbl)+'.</div></div>':
      '<div class="ss-resume"><div>To continue this session yourself, run: <code>'+esc(cmd)+'</code> (in <code>'+esc(s.cwd||'the project folder')+'</code>)</div>'+
      '<div class="ss-acts">'+ssResumeBtn(s,true)+'<button class="btn sm" data-act="ssCopy" data-v="'+esc(s.id)+'" data-m="Session id copied">'+ic('check')+'Copy session id</button>'+
      '<button class="btn sm" data-act="ssCopy" data-v="'+esc(cmd)+'" data-m="Command copied">'+ic('check')+'Copy command</button>'+
-     '<button class="btn sm" data-act="ssRetryDetail">'+ic('reset')+'Reload</button></div><div class="muted small">Paneboard runs claude only when you press Send in the chat box below.</div></div>';
+     '<button class="btn sm" data-act="ssRetryDetail">'+ic('reset')+'Reload</button></div><div class="muted small">MissionPerch runs claude only when you press Send in the chat box below.</div></div>';
     ssLiveStart();
     inner='<div class="ss-meta muted small" id="ssMeta">'+ssBadge({source:r.source})+' <span class="'+rpToneClass((agy||isExtra)?(s.project||'unknown'):ssShort(s))+' rp-sm">'+esc((agy||isExtra)?(s.project||'unknown'):ssShort(s))+'</span>'+(s.gitBranch?' · '+esc(s.gitBranch):'')+(s.model?' · '+esc(s.model):'')+' · '+esc(ssSize(s.sizeBytes||0))+' · last activity '+esc(ssRel(s.lastActivity))+(s.active?' · <span class="cls ss-live"><i aria-hidden="true"></i>active now</span>':'')+'</div>'+resume+
      '<div id="ssTurnsWrap">'+ssTurnsBlock(r)+'</div>'+ssChatBox(r);
@@ -3501,11 +3501,11 @@ function ocCard(item,tags,idx){
 function ocExplain(err,timedOut){
   if(timedOut)return 'Analyzing session outcomes took longer than 45 seconds. Press Retry.';
   const m=String(err&&err.message||err);
-  if(/^HTTP 404/.test(m))return 'This server has no /api/sessions/outcomes. Restart serve.py (or update Paneboard) to use Outcomes tracker.';
-  if(/^HTTP 403/.test(m))return 'The server refused the request. Open Paneboard from '+pbOrigin()+' so the Host matches.';
+  if(/^HTTP 404/.test(m))return 'This server has no /api/sessions/outcomes. Restart serve.py (or update MissionPerch) to use Outcomes tracker.';
+  if(/^HTTP 403/.test(m))return 'The server refused the request. Open MissionPerch from '+pbOrigin()+' so the Host matches.';
   if(/^HTTP 5\d\d/.test(m))return 'serve.py hit an error while reading session outcomes ('+m+'). Check its console, then press Retry.';
-  if(m==='bad payload')return 'The server answered with something that is not Paneboard outcomes data. Make sure serve.py is running at '+pbOrigin()+'.';
-  return 'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry.';
+  if(m==='bad payload')return 'The server answered with something that is not MissionPerch outcomes data. Make sure serve.py is running at '+pbOrigin()+'.';
+  return 'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry.';
 }
 function ocFetch(refresh){
   const seq=++OC.seq,days=OC.days;
@@ -3564,7 +3564,7 @@ function ocView(){
   const filters='<div class="oc-filters"><div class="tabs ss-srcs" role="group" aria-label="Filter outcomes by source">'+srcBtns+'</div>'+
     '<label class="sr" for="ocQ">Search outcomes</label><input type="search" id="ocQ" class="oi-filter" placeholder="Search problem, repo, branch, commit SHA..." value="'+esc(OC.q)+'" autocomplete="off" maxlength="100"></div>';
   const cfg=OC.d.config||{},devB=(cfg.devBranches||[]).slice(0,4).join(', '),prodB=(cfg.prodBranches||[]).slice(0,4).join(', ');
-  const cfgNote=(devB||prodB)?'<p class="oc-note">Read-only git check'+(prodB?' · Prod: '+esc(prodB):'')+(devB?' · Dev: '+esc(devB):'')+'. Manual status overrides stay local in Paneboard state.</p>':'';
+  const cfgNote=(devB||prodB)?'<p class="oc-note">Read-only git check'+(prodB?' · Prod: '+esc(prodB):'')+(devB?' · Dev: '+esc(devB):'')+'. Manual status overrides stay local in MissionPerch state.</p>':'';
   return bar+(OC.error?ssState('Could not refresh',OC.error,true,'ocRetry'):'')+kpis+filters+cfgNote+'<div id="ocBody">'+ocBody()+'</div>';
 }
 
@@ -3573,11 +3573,11 @@ const INS={days:7,d:null,err:'',loading:false,at:0,seq:0,timer:0};
 function insExplain(e,timedOut){
   const m=String(e&&e.message||e);
   if(timedOut)return 'Reading your sessions took longer than 45 seconds. Press Retry.';
-  if(/^HTTP 404/.test(m))return 'This server has no /api/session-insights. It is an older serve.py or a plain file server: stop it and run python serve.py in the Paneboard folder.';
-  if(/^HTTP 403/.test(m))return 'The server refused the request. Open Paneboard from '+pbOrigin()+' so the Host matches.';
+  if(/^HTTP 404/.test(m))return 'This server has no /api/session-insights. It is an older serve.py or a plain file server: stop it and run python serve.py in the MissionPerch folder.';
+  if(/^HTTP 403/.test(m))return 'The server refused the request. Open MissionPerch from '+pbOrigin()+' so the Host matches.';
   if(/^HTTP 5\d\d/.test(m))return 'serve.py failed while reading your sessions ('+m+'). Check its console, then press Retry.';
-  if(m==='bad payload')return 'The server answered with something that is not Paneboard data. Make sure serve.py is the server at '+pbOrigin()+'.';
-  return 'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry.';
+  if(m==='bad payload')return 'The server answered with something that is not MissionPerch data. Make sure serve.py is the server at '+pbOrigin()+'.';
+  return 'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry.';
 }
 function insFetch(){
   const seq=++INS.seq,days=INS.days;
@@ -3681,7 +3681,7 @@ function insLoad(st,path,what,o){
       if(d.status==='warming')st.timer=setTimeout(()=>{st.timer=0;if(route()==='insights')insLoad(st,path,what,o)},poll)},
       e=>{if(seq!==st.seq)return;
         const m=String(e&&e.message||e);
-        st.err=timedOut?'Reading '+what+' took longer than 45 seconds. Press Retry.':/^HTTP 404/.test(m)?'This server has no '+path+'. It is an older serve.py: stop it and run python serve.py in the Paneboard folder.':/^HTTP 5\d\d/.test(m)?'serve.py failed while reading '+what+' ('+m+'). Check its console, then press Retry.':m==='bad payload'?'The server answered with something that is not Paneboard data. Make sure serve.py is the server at '+pbOrigin()+'.':/^HTTP 403/.test(m)?'The server refused the request. Open Paneboard from '+pbOrigin()+' so the Host matches.':'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry.';
+        st.err=timedOut?'Reading '+what+' took longer than 45 seconds. Press Retry.':/^HTTP 404/.test(m)?'This server has no '+path+'. It is an older serve.py: stop it and run python serve.py in the MissionPerch folder.':/^HTTP 5\d\d/.test(m)?'serve.py failed while reading '+what+' ('+m+'). Check its console, then press Retry.':m==='bad payload'?'The server answered with something that is not MissionPerch data. Make sure serve.py is the server at '+pbOrigin()+'.':/^HTTP 403/.test(m)?'The server refused the request. Open MissionPerch from '+pbOrigin()+' so the Host matches.':'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry.';
         st.at=Date.now();if(secKey)insDirty.add(secKey)})
     .finally(()=>{clearTimeout(to);if(seq===st.seq){st.loading=false;if(route()==='insights')renderSoon()}});
 }
@@ -3733,7 +3733,7 @@ function agySection(){
   if(AGY.err&&!d)inner=ssState('agy insights unavailable',AGY.err,true,rt);
   else if(!d)inner=ssState('Reading your agy conversations','Contacting serve.py.');
   else if(d.status==='warming'){const pr=d.progress||{};inner='<div class="state" role="status"><b><span class="spin" aria-hidden="true"></span>Reading your agy conversations for the first time...</b>'+(pr.total?'Read '+pr.done+' of '+pr.total+' transcripts so far. This page updates by itself.':'This page updates by itself.')+'</div>'}
-  else if(d.available&&!d.available.cli&&!d.totals.conversations)inner=ssState('agy not found on this computer','Paneboard looks for the Antigravity CLI folder .gemini/antigravity-cli in your user folder and did not find it. Nothing to show here.');
+  else if(d.available&&!d.available.cli&&!d.totals.conversations)inner=ssState('agy not found on this computer','MissionPerch looks for the Antigravity CLI folder .gemini/antigravity-cli in your user folder and did not find it. Nothing to show here.');
   else if(!d.totals.conversations)inner=(AGY.err?ssState('Could not refresh',AGY.err,true,rt):'')+ssState('No agy activity in the last '+d.days+' days','Try a longer range, or start an agy conversation.');
   else inner=(AGY.err?ssState('Could not refresh',AGY.err,true,rt):'')+agyBody(d);
   return '<section id="insSecAgy" class="card s12" aria-labelledby="hAgy"><div class="ins-head"><h2 id="hAgy">Antigravity (agy)'+(AGY.loading&&d&&d.status!=='warming'?'<span class="sub">Updating...</span>':'')+'</h2>'+insRange()+'</div>'+
@@ -4037,11 +4037,11 @@ function impBodyHtml(d,fmt,ai){
 function impExplain(err,timedOut){
   if(timedOut)return 'Building the leadership impact summary took longer than 90 seconds. Press Retry.';
   const m=String(err&&err.message||err);
-  if(/^HTTP 404/.test(m))return 'This server has no /api/insights/impact. Restart serve.py (or update Paneboard) to see Leadership Wins.';
-  if(/^HTTP 403/.test(m))return 'The server refused the request. Open Paneboard from '+pbOrigin()+' so the Host matches.';
+  if(/^HTTP 404/.test(m))return 'This server has no /api/insights/impact. Restart serve.py (or update MissionPerch) to see Leadership Wins.';
+  if(/^HTTP 403/.test(m))return 'The server refused the request. Open MissionPerch from '+pbOrigin()+' so the Host matches.';
   if(/^HTTP 5\d\d/.test(m))return 'serve.py hit an error while summarizing impact ('+m+'). Check its console, then press Retry.';
   if(m==='bad payload')return 'The server answered with unexpected impact data. Make sure serve.py is running at '+pbOrigin()+'.';
-  return 'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry.';
+  return 'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry.';
 }
 function impFetch(refresh){
   const seq=++IMP.seq,days=IMP.days;
@@ -4254,7 +4254,7 @@ function fmtBytes(n){n=+n||0;return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+
 function fmtRate(r){return r==null||!isFinite(r)?'n/a':(r*100).toFixed(1)+'%'}
 /*USG-PURE-END*/
 const USG_NOTE="This is your local activity, not your plan's enforced limit. The real limit is tracked by Anthropic and Google; check Claude's /usage or your account page and agy's own quota screen.";
-const TOK_NOTE='Everything here is a local estimate built from counts, sizes and timestamps. No message text is shown and nothing is sent anywhere. Paneboard makes no claim about how many tokens you could save.';
+const TOK_NOTE='Everything here is a local estimate built from counts, sizes and timestamps. No message text is shown and nothing is sent anywhere. MissionPerch makes no claim about how many tokens you could save.';
 const USG={d:null,err:'',loading:false,at:0,seq:0,timer:0,wait:0,draft:{},limOpen:'',tbl:{}},TOK={d:null,err:'',loading:false,at:0,seq:0,timer:0,wait:0};
 function usgPeriod(){return S.ui.usagePeriod==='month'?'month':'week'}
 function usgLimit(tool,p){const l=usageCleanLimits(S.ui.usageLimits);return l[tool]&&l[tool][p]||null}
@@ -4303,7 +4303,7 @@ function usgCard(tool,name,b,d,p){
   const sub=tool==='claude'?'<p class="usg-sub">'+esc(usgSubLine(b))+'</p>':'';
   const dr=USG.draft[tool]||{},mval=dr.metric||(lim&&lim.metric)||'hours',vval=dr.value!=null?dr.value:(lim?String(lim.value):'');
   const lm=(lim?'<p class="small" style="margin:6px 0 0">Gauge uses your limit: '+esc(usageLimitText(lim))+' per '+w+'.</p>':'');
-  const limit='<details class="usg-lim"'+(USG.limOpen===tool?' open':'')+'><summary>Set my own limit</summary><p class="ins-note" style="margin:6px 0 8px">Optional and blank by default. The gauge then compares with your busiest '+w+' instead. Saved with your Paneboard settings; it is only a number you pick, not your plan limit.</p>'+
+  const limit='<details class="usg-lim"'+(USG.limOpen===tool?' open':'')+'><summary>Set my own limit</summary><p class="ins-note" style="margin:6px 0 8px">Optional and blank by default. The gauge then compares with your busiest '+w+' instead. Saved with your MissionPerch settings; it is only a number you pick, not your plan limit.</p>'+
    '<div class="usg-limrow"><label for="ulm-'+tool+'">Measure</label><select id="ulm-'+tool+'" data-tool="'+tool+'"><option value="hours"'+(mval==='hours'?' selected':'')+'>Active hours</option><option value="messages"'+(mval==='messages'?' selected':'')+'>Messages</option><option value="tokens"'+(mval==='tokens'?' selected':'')+'>Tokens</option></select>'+
    '<label for="ulv-'+tool+'">Limit per '+w+'</label><input id="ulv-'+tool+'" data-tool="'+tool+'" type="number" min="0" step="any" inputmode="decimal" value="'+esc(vval)+'">'+
    '<button type="button" class="btn sm" data-act="usgLimSave" data-tool="'+tool+'">Save</button><button type="button" class="btn sm" data-act="usgLimClear" data-tool="'+tool+'">Clear</button></div>'+lm+'</details>';
@@ -4380,7 +4380,7 @@ function budSection(){
   if(BUD.err||!d)return '';   // fetch failed or not read yet: stay out of the way
   let inner;
   if(d.configured!==true){
-    inner='<p class="usg-empty"><b>Token budget is not set</b><span>Add a <code>budgets</code> object to your Paneboard config file, for example <code>{"budgets":{"dailyTokens":2000000,"weeklyTokens":10000000}}</code>. Each value is a whole number of tokens; leave one out to skip it. See docs/config.md. Paneboard only reads this setting; you cannot change it from this page.</span></p>';
+    inner='<p class="usg-empty"><b>Token budget is not set</b><span>Add a <code>budgets</code> object to your MissionPerch config file, for example <code>{"budgets":{"dailyTokens":2000000,"weeklyTokens":10000000}}</code>. Each value is a whole number of tokens; leave one out to skip it. See docs/config.md. MissionPerch only reads this setting; you cannot change it from this page.</span></p>';
   }else{
     const warm=d.status==='warming';
     inner=budRows(d).map(r=>{
@@ -4439,13 +4439,13 @@ function tokSection(){
      '<h3 class="usg-h3">Current 5-hour block</h3><div class="ins-grid">'+tokBlockCard('Claude',d.claude.currentBlock)+tokBlockCard('Antigravity (agy)',d.agy.currentBlock)+'</div>'+
      '<p class="ins-note" style="margin:8px 0 14px">'+esc(d.note||'')+'</p><div class="ins-grid">'+tokCacheBlock(d)+tokToolBlock(d)+tokOverBlock(d)+'</div>'+
      (sub?'<p class="usg-sub" style="margin-top:12px">'+esc(sub)+'</p>':'')+
-     '<p class="ins-note" style="margin:12px 0 0">Ideas behind this: the 5-hour block and burn-rate idea comes from the open-source Claude Code Usage Monitor. Paneboard reimplements it from your local logs.</p>';
+     '<p class="ins-note" style="margin:12px 0 0">Ideas behind this: the 5-hour block and burn-rate idea comes from the open-source Claude Code Usage Monitor. MissionPerch reimplements it from your local logs.</p>';
   }
   return '<section id="insSecTok" class="card s12 ins-cv" aria-labelledby="hTok"><div class="ins-head"><h2 id="hTok">Token efficiency'+(TOK.loading&&d&&d.status!=='warming'?'<span class="sub">Updating...</span>':'')+'</h2>'+insRange()+'</div>'+
    '<p class="ins-note">'+esc(TOK_NOTE)+'</p>'+inner+'</section>';
 }
 
-/* ---------- Toolbox: suggestions only. Paneboard never installs or runs anything. ---------- */
+/* ---------- Toolbox: suggestions only. MissionPerch never installs or runs anything. ---------- */
 ICON.tool='<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>';
 const TB={d:null,err:'',loading:false,at:0,seq:0,tab:'sug',risk:'all',hide:true,q:'',show:{},busy:false,msg:''};
 /*TB-VALIDATE-START*/
@@ -4484,7 +4484,7 @@ function tbFetch(){
     .then(d=>{if(!d||!Array.isArray(d.entries)||!Array.isArray(d.suggested))throw new Error('bad payload');return d})
     .then(d=>{if(seq!==TB.seq)return;TB.d=d;TB.at=Date.now()},e=>{if(seq!==TB.seq)return;
       const m=String(e&&e.message||e);
-      TB.err=timedOut?'Reading the Toolbox took longer than 45 seconds. Press Retry.':/^HTTP 404/.test(m)?'This server has no /api/toolbox. It is an older serve.py: stop it and run python serve.py in the Paneboard folder.':/^HTTP 5\d\d/.test(m)?'serve.py failed while reading the Toolbox ('+m+'). Check its console, then press Retry.':m==='bad payload'?'The server answered with something that is not Paneboard data. Make sure serve.py is the server at '+pbOrigin()+'.':/^HTTP 403/.test(m)?'The server refused the request. Open Paneboard from '+pbOrigin()+' so the Host matches.':'Start serve.py to load the Toolbox. Run python serve.py in the Paneboard folder, then press Retry.';
+      TB.err=timedOut?'Reading the Toolbox took longer than 45 seconds. Press Retry.':/^HTTP 404/.test(m)?'This server has no /api/toolbox. It is an older serve.py: stop it and run python serve.py in the MissionPerch folder.':/^HTTP 5\d\d/.test(m)?'serve.py failed while reading the Toolbox ('+m+'). Check its console, then press Retry.':m==='bad payload'?'The server answered with something that is not MissionPerch data. Make sure serve.py is the server at '+pbOrigin()+'.':/^HTTP 403/.test(m)?'The server refused the request. Open MissionPerch from '+pbOrigin()+' so the Host matches.':'Start serve.py to load the Toolbox. Run python serve.py in the MissionPerch folder, then press Retry.';
       TB.at=Date.now()})
     .finally(()=>{clearTimeout(to);if(seq===TB.seq){TB.loading=false;if(route()==='toolbox')renderSoon()}});
 }
@@ -4493,7 +4493,7 @@ function tbRefresh(){
   calWrite('POST','/api/toolbox/refresh',{}).then(r=>{
     if(r.ok&&r.j&&r.j.results){const v=Object.keys(r.j.results).map(k=>r.j.results[k]),bad=v.filter(x=>x.error),msgs=[...new Set(bad.map(x=>x.message))];
       TB.msg='Checked '+v.length+' repositories on '+String(r.j.checkedAt||'').slice(0,10)+(r.j.fromCache?' ('+r.j.fromCache+' from the 24 h cache)':'')+(r.j.capped?'; the list was capped at 40':'')+(bad.length?'. '+bad.length+' could not be checked: '+msgs.join(' '):'.');tbFetch()}
-    else TB.msg=(r.j&&r.j.message)||(r.status===403?'The server refused the request. Reload Paneboard and try again.':'The check failed (HTTP '+r.status+').')},
+    else TB.msg=(r.j&&r.j.message)||(r.status===403?'The server refused the request. Reload MissionPerch and try again.':'The check failed (HTTP '+r.status+').')},
     e=>{TB.msg=e&&e.net?(e.timeout?'The server did not answer within 40 seconds.':'Start serve.py to run the check.'):'The check failed.'})
   .finally(()=>{TB.busy=false;render()});
 }
@@ -4563,7 +4563,7 @@ function vToolbox(){
   if(!TB.d&&!TB.loading&&!TB.err)setTimeout(()=>{if(route()==='toolbox'&&!TB.loading&&!TB.d)tbFetch()},0);
   else if(TB.d&&!TB.loading&&Date.now()-TB.at>120000)setTimeout(()=>{if(route()==='toolbox'&&!TB.loading)tbFetch()},0);
   const d=TB.d;
-  let head='<section class="card s12" aria-labelledby="hTb"><h2 id="hTb">Toolbox'+(TB.loading&&d?'<span class="sub">Updating...</span>':'')+'</h2><p>Paneboard only shows links and commands. It never installs anything.</p>'+
+  let head='<section class="card s12" aria-labelledby="hTb"><h2 id="hTb">Toolbox'+(TB.loading&&d?'<span class="sub">Updating...</span>':'')+'</h2><p>MissionPerch only shows links and commands. It never installs anything.</p>'+
    (d?'<p class="ins-note">Catalog verified '+tbDay(d.verifiedAt)+'. Stars and dates come from that check unless you press the button, which asks api.github.com once for each repository.</p>':'')+
    '<div class="frow"><button type="button" class="btn sm primary" data-act="tbRefresh"'+(TB.busy||!d?' disabled':'')+'>Check latest stats</button><span class="small" role="status" aria-live="polite">'+esc(TB.msg)+'</span></div></section>';
   if(TB.err)return '<h2 class="sr">Toolbox</h2><div class="grid">'+head+'<section class="card s12"><p class="ferr" role="alert">'+esc(TB.err)+'</p><button type="button" class="btn" data-act="tbRetry">Retry</button></section></div>';
@@ -4679,7 +4679,7 @@ function routeSub(r){
   if(r==='tasks'){const oc=openCount(),ov=liveTasks().filter(isOver).length;return oc+' open task'+(oc===1?'':'s')+(ov?' · '+ov+' overdue':'')}
   if(r==='insights')return 'Leadership wins, token budgets, usage, and focus trends';
   if(r==='projects'){const lp=liveProjects(),linked=lp.reduce((a,p)=>a+projCleanRepos(p.repos).length,0);return lp.length+' active project'+(lp.length===1?'':'s')+(linked?' · '+linked+' linked repo'+(linked===1?'':'s'):'')}
-  if(r==='help')return 'What each page does, shortcuts, and what Paneboard can touch';
+  if(r==='help')return 'What each page does, shortcuts, and what MissionPerch can touch';
   if(r==='settings')return 'Themes, focus defaults, knowledge vault, and integrations';
   if(r==='mywork')return mwCount()+' open item'+(mwCount()===1?'':'s')+' across Jira and local tasks';
   if(r==='open-items'){const t=oiTotals();return t?(t.total+' open items across notes, memory, and worktrees'):'Obsidian notes, Claude memory, and git worktrees'}
@@ -4715,7 +4715,7 @@ function chrome(){
   $('#sub').textContent=routeSub(r);
   applyTheme();
   notifRender();
-  document.title=(TM.al.n?'('+TM.al.n+') ':'')+ROUTES[r][0]+' · Paneboard';
+  document.title=(TM.al.n?'('+TM.al.n+') ':'')+ROUTES[r][0]+' · MissionPerch';
 }
 let firstRender=true;
 /* Targeted per-section DOM patching for Insights async sections: avoids full #view rebuilds while coalescing updates. */
@@ -4803,7 +4803,7 @@ window.addEventListener('hashchange',()=>{
 });
 
 /* ---------- Help & features ---------- */
-/* One list drives the whole page. kind: page (one per route), key (a shortcut or mouse action), safe (what Paneboard can and cannot touch).
+/* One list drives the whole page. kind: page (one per route), key (a shortcut or mouse action), safe (what MissionPerch can and cannot touch).
    page.needs: offline | server | mixed (taken from the README table). key.handler: a string that must exist in the keyboard code (checked by tests/test_help_page.py). */
 const HELP_ITEMS=[
  {kind:'page',id:'home',route:'home',title:'Home',needs:'mixed',note:'Live cards and the first-run card need the server.',text:'Your day at a glance: focus timer, task list, up next, and a project and team summary.'},
@@ -4819,7 +4819,7 @@ const HELP_ITEMS=[
  {kind:'page',id:'terminals',route:'terminals',title:'Terminals',needs:'server',note:'Experimental. Off by default; it needs the terminals setting turned on and a restart.',text:'Start, watch and steer local CLI sessions in split panes (1, 2 or 4), approve or deny waiting prompts, and broadcast one message to several terminals.'},
  {kind:'page',id:'favorites',route:'favorites',title:'Favourites',needs:'mixed',note:'Launches and GitHub refresh need the server.',text:'Your GitHub profile, favourite repos and tools, launch groups and pinned commands.'},
  {kind:'page',id:'mcp',route:'mcp',title:'MCP',needs:'server',text:'Read-only list of the MCP servers your AI tools are set up with. Secret values are never shown, only their key names.'},
- {kind:'page',id:'toolbox',route:'toolbox',title:'Toolbox',needs:'server',text:'Suggested Claude, Gemini and agy add-ons as links and commands to copy. Paneboard never installs them for you.'},
+ {kind:'page',id:'toolbox',route:'toolbox',title:'Toolbox',needs:'server',text:'Suggested Claude, Gemini and agy add-ons as links and commands to copy. MissionPerch never installs them for you.'},
  {kind:'page',id:'settings',route:'settings',title:'Settings',needs:'mixed',note:'Integrations and the safety panel need the server.',text:'Your name, the six themes, focus length, calendar and Jira setup, the Safety & Audit panel and reset.'},
  {kind:'page',id:'help',route:'help',title:'Help & features',needs:'offline',text:'This page.'},
  {kind:'key',id:'k-search',keys:'Ctrl+K (Cmd+K on Mac)',title:'Search',text:'Move to the search box in the top bar. It searches your tasks.',handler:"e.key.toLowerCase()==='k'"},
@@ -4834,9 +4834,9 @@ const HELP_ITEMS=[
  {kind:'key',id:'k-live-mouse',keys:'Click, scroll, drag',title:'Live view',text:'Click a planet or similar item to inspect it, scroll to zoom, drag to pan.',handler:"Scroll to zoom · Drag to pan"},
  {kind:'safe',id:'s-net',title:'Local only',text:'The server listens on 127.0.0.1 only and refuses any other Host header. Writes need a random token created at each start.'},
  {kind:'safe',id:'s-tel',title:'No telemetry',text:'No accounts, analytics, crash reports or update checks. The page loads its font from Google Fonts unless you block it. Other outside requests happen only when you set them up: calendar feeds, Jira, and GitHub stats or avatar.'},
- {kind:'safe',id:'s-read',title:'Reads, never writes',text:'Session transcripts, Obsidian notes, Claude memory, MCP config files and git repos are only read. Git runs read-only (--no-optional-locks) and Paneboard never fetches or pushes. For the Live view it also reads the current folder of your own terminal processes (on Windows through read-only process-memory access).'},
+ {kind:'safe',id:'s-read',title:'Reads, never writes',text:'Session transcripts, Obsidian notes, Claude memory, MCP config files and git repos are only read. Git runs read-only (--no-optional-locks) and MissionPerch never fetches or pushes. For the Live view it also reads the current folder of your own terminal processes (on Windows through read-only process-memory access).'},
  {kind:'safe',id:'s-write',title:'Writes only its own files',text:'Your tasks and settings, calendar and Jira settings, the Toolbox cache, its log and, for terminals, the audit log and kill switch file. Calendar links and the Jira token are the only secrets it stores.'},
- {kind:'safe',id:'s-keys',title:'Keystrokes only to managed terminals',text:'Paneboard types only into terminals it started or that you wrapped with paneboard wrap, and risky input needs your confirmation first. External terminals it detects are view-only; it never types into them.'},
+ {kind:'safe',id:'s-keys',title:'Keystrokes only to managed terminals',text:'MissionPerch types only into terminals it started or that you wrapped with missionperch wrap, and risky input needs your confirmation first. External terminals it detects are view-only; it never types into them.'},
  {kind:'safe',id:'s-docs',title:'Read more',text:'Files in the repository: README.md, docs/security.md, docs/faq.md, docs/terminals.md, docs/config.md.'}
 ];
 const HELP_NEEDS={offline:'Works offline',server:'Needs the server',mixed:'Partly needs the server'};
@@ -4861,7 +4861,7 @@ function helpBody(){
     const rows=HELP_ITEMS.filter(it=>it.kind===kind&&helpMatch(it,q));
     return rows.length?'<section class="hp-sec" aria-labelledby="'+id+'"><h2 id="'+id+'">'+esc(title)+'</h2><ul class="'+cls+'">'+rows.map(helpCard).join('')+'</ul></section>':'';
   };
-  const html=sec('page','hpPages','Pages','hp-grid')+sec('key','hpKeys','Keyboard & mouse','hp-keys')+sec('safe','hpSafe','What Paneboard can and cannot touch','hp-grid');
+  const html=sec('page','hpPages','Pages','hp-grid')+sec('key','hpKeys','Keyboard & mouse','hp-keys')+sec('safe','hpSafe','What MissionPerch can and cannot touch','hp-grid');
   return html||'<p class="muted" role="status">Nothing matches "'+esc(q)+'". Try a page name such as Live or Board.</p>';
 }
 function vHelp(){
@@ -4912,7 +4912,7 @@ function tmPost(path,body,ms){try{return calWrite('POST',path,body,false,ms).cat
 function tmRepoName(id){const r=((TM.st&&TM.st.repos)||[]).find(x=>x&&x.id===id);return r&&r.name?String(r.name):String(id||'')}
 function tmMsg(r,what){
   if(r&&r.j&&r.j.message)return String(r.j.message);
-  if(r&&r.client)return 'Paneboard hit an error in the page while '+what+': '+r.msg+'. The server was not blamed; reload the page and try again.';
+  if(r&&r.client)return 'MissionPerch hit an error in the page while '+what+': '+r.msg+'. The server was not blamed; reload the page and try again.';
   if(r&&r.net&&r.timeout)return 'The server did not answer in time while '+what+'. It may be busy. Press Retry.';
   if(!r||r.net||!r.status)return 'Cannot reach serve.py while '+what+'. Press Retry.';
   return 'The server refused '+what+' (HTTP '+r.status+').';
@@ -5178,7 +5178,7 @@ function tmAlerts(){
 }
 function tmNotify(s){
   if(!tmDeskOn())return;
-  try{new Notification('Paneboard: '+(s.name||s.adapter||'a session')+' needs input',{body:s.repo?tmRepoName(s.repo):'',tag:'pb-'+s.id})}catch(e){}
+  try{new Notification('MissionPerch: '+(s.name||s.adapter||'a session')+' needs input',{body:s.repo?tmRepoName(s.repo):'',tag:'pb-'+s.id})}catch(e){}
 }
 function tmAlertUi(){
   const n=TM.al.n,a=document.querySelector('#nav a[href="#/terminals"]');
@@ -5348,7 +5348,7 @@ function tmPatch(){
 function tmTiles(){
   const t=(TM.st&&Array.isArray(TM.st.appTiles)?TM.st.appTiles:[]).map(a=>({n:a&&a.name,u:tmSafeUrl(a&&a.url)})).filter(a=>a.n&&a.u);
   if(!t.length)return '';
-  return '<section class="card s12" aria-labelledby="hTmA"><h2 id="hTmA">Apps</h2><p class="muted small">Phone/desktop app, opened outside Paneboard.</p><div class="tm-tiles">'+t.map(a=>'<a class="tm-tile" href="'+esc(a.u)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(a.n)+'</b><span class="muted small">phone/desktop app, opened outside Paneboard</span></a>').join('')+'</div></section>';
+  return '<section class="card s12" aria-labelledby="hTmA"><h2 id="hTmA">Apps</h2><p class="muted small">Phone/desktop app, opened outside MissionPerch.</p><div class="tm-tiles">'+t.map(a=>'<a class="tm-tile" href="'+esc(a.u)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(a.n)+'</b><span class="muted small">phone/desktop app, opened outside MissionPerch</span></a>').join('')+'</div></section>';
 }
 function tmLaunchHtml(){
   const st=TM.st,ad=st.adapters||[],rp=st.repos||[],why=tmLaunchWhy();
@@ -5378,9 +5378,9 @@ function tmAuditLoad(){
 }
 /*TM-EXT-START*/
 const TM_HOOK_DEF={
-  powershell:'if (-not $env:PANEBOARD_WRAPPED) { paneboard wrap pwsh; exit }',
-  zsh:'[ -z "$PANEBOARD_WRAPPED" ] && exec paneboard wrap zsh',
-  bash:'[ -z "$PANEBOARD_WRAPPED" ] && exec paneboard wrap bash'
+  powershell:'if (-not $env:PANEBOARD_WRAPPED) { missionperch wrap pwsh; exit }',
+  zsh:'[ -z "$PANEBOARD_WRAPPED" ] && exec missionperch wrap zsh',
+  bash:'[ -z "$PANEBOARD_WRAPPED" ] && exec missionperch wrap bash'
 };
 function tmExtUptime(secs){
   if(secs==null||secs===''||typeof secs==='boolean')return '';
@@ -5392,7 +5392,7 @@ function tmExtUptime(secs){
   return Math.floor(s/86400)+'d';
 }
 function tmExtHookCmd(key){
-  if(key==='cli')return 'paneboard shell-hook';
+  if(key==='cli')return 'missionperch shell-hook';
   const hh=TM.ext&&TM.ext.hookHint&&typeof TM.ext.hookHint==='object'?TM.ext.hookHint:null;
   if(hh&&typeof hh[key]==='string'&&hh[key].trim())return hh[key];
   return TM_HOOK_DEF[key]||'';
@@ -5410,7 +5410,7 @@ function tmExtHtml(){
   }else if(ext.err&&!cnt){
     h+='<p class="muted small" role="status">'+esc(ext.err)+'</p>';
   }else if(!cnt){
-    h+='<p class="muted small">No extra external terminals detected outside Paneboard.</p>';
+    h+='<p class="muted small">No extra external terminals detected outside MissionPerch.</p>';
   }else{
     h+='<div class="tm-ext-grid" role="list" aria-label="External terminals on this machine">'+items.map(it=>{
       const kind=it&&it.kind==='agent'?'agent':'shell';
@@ -5427,7 +5427,7 @@ function tmExtHtml(){
   }
   const psCmd=tmExtHookCmd('powershell'),zshCmd=tmExtHookCmd('zsh'),cliCmd=tmExtHookCmd('cli');
   h+='<details class="tm-ext-hook" data-tm-hook="1"'+(ext.hookOpen?' open':'')+'><summary>Auto-attach every PowerShell / macOS terminal live</summary><div class="tm-ext-hook-body">'+
-    '<p class="muted small" style="margin:0">External terminals above are view-only. Add a one-line shell hook (guarded by <code>PANEBOARD_WRAPPED</code> so it never loops) or run <code>paneboard shell-hook</code> for live control:</p>'+
+    '<p class="muted small" style="margin:0">External terminals above are view-only. Add a one-line shell hook (guarded by <code>PANEBOARD_WRAPPED</code> so it never loops) or run <code>missionperch shell-hook</code> for live control:</p>'+
     '<div class="tm-ext-snip"><div class="tm-ext-snip-h"><span>Windows PowerShell (<code>$PROFILE</code>)</span><button type="button" class="btn sm" data-tm="extCopy" data-hook="powershell">Copy</button></div><pre class="tm-cmd" tabindex="0">'+esc(psCmd)+'</pre></div>'+
     '<div class="tm-ext-snip"><div class="tm-ext-snip-h"><span>macOS / Linux (<code>~/.zshrc</code>)</span><button type="button" class="btn sm" data-tm="extCopy" data-hook="zsh">Copy</button></div><pre class="tm-cmd" tabindex="0">'+esc(zshCmd)+'</pre></div>'+
     '<div class="tm-ext-snip"><div class="tm-ext-snip-h"><span>Print all shell-hook snippets</span><button type="button" class="btn sm" data-tm="extCopy" data-hook="cli">Copy</button></div><pre class="tm-cmd" tabindex="0">'+esc(cliCmd)+'</pre></div>'+
@@ -5460,10 +5460,10 @@ function vTerminals(){
   const live='<div class="sr" id="tmLive" role="status" aria-live="polite"></div>';
   if(!TM.st){
     if(TM.loading||!TM.asked)return '<h2 class="sr">Terminals</h2>'+live+'<div class="grid"><section class="card s12"><p class="muted" role="status">Checking for terminal support...</p></section></div>';
-    return '<h2 class="sr">Terminals</h2>'+live+'<div class="grid"><section class="card s12" aria-labelledby="hTm"><h2 id="hTm">Terminals</h2><p class="'+(TM.err==='no-support'?'':'ferr')+'" role="alert">'+(TM.err==='no-support'?'This server has no terminal support.':esc(TM.err))+'</p>'+(TM.err==='no-support'?'<p class="muted">It is probably an older serve.py. Stop it, update, and run python serve.py in the Paneboard folder.</p>':'')+'<button type="button" class="btn" data-tm="retry">Retry</button></section></div>';
+    return '<h2 class="sr">Terminals</h2>'+live+'<div class="grid"><section class="card s12" aria-labelledby="hTm"><h2 id="hTm">Terminals</h2><p class="'+(TM.err==='no-support'?'':'ferr')+'" role="alert">'+(TM.err==='no-support'?'This server has no terminal support.':esc(TM.err))+'</p>'+(TM.err==='no-support'?'<p class="muted">It is probably an older serve.py. Stop it, update, and run python serve.py in the MissionPerch folder.</p>':'')+'<button type="button" class="btn" data-tm="retry">Retry</button></section></div>';
   }
   const st=TM.st;
-  if(!st.enabled)return '<h2 class="sr">Terminals</h2>'+live+'<div class="grid">'+(typeof obSection==='function'?obSection():'')+'<section class="card s12" aria-labelledby="hTm"><h2 id="hTm">Terminals are off</h2><p>Paneboard can run command-line tools such as Claude Code in terminals you control from this page. It is off on this server.</p>'+
+  if(!st.enabled)return '<h2 class="sr">Terminals</h2>'+live+'<div class="grid">'+(typeof obSection==='function'?obSection():'')+'<section class="card s12" aria-labelledby="hTm"><h2 id="hTm">Terminals are off</h2><p>MissionPerch can run command-line tools such as Claude Code in terminals you control from this page. It is off on this server.</p>'+
     (st.howToEnable?'<p class="muted small">How to turn it on:</p><pre class="tm-cmd" id="tmHow" tabindex="0">'+esc(st.howToEnable)+'</pre><div class="frow"><button type="button" class="btn sm" data-tm="copy">Copy</button><button type="button" class="btn sm" data-tm="retry">Check again</button></div>':'<div class="frow"><button type="button" class="btn sm" data-tm="retry">Check again</button></div>')+'</section>'+tmTiles()+'</div>';
   const s=TM.sessions.find(x=>x.id===TM.sel);
   const h='<h2 class="sr">Terminals</h2>'+live+'<div class="grid">'+(typeof obSection==='function'?obSection():'')+'<section class="card s12" aria-label="Status" id="tmTop">'+tmTopHtml()+'</section>'+tmLaunchHtml()+
@@ -5549,7 +5549,7 @@ function tmSendNow(sid,text,enter,token,allowSession){
     const j=r.j||{};
     if(r.ok&&j.sent){TM.draft[sid]='';const t=$('#tmIn');if(t&&TM.sel===sid)t.value='';const pi=document.querySelector('.tm-pin[data-psid="'+CSS.escape(sid)+'"]');if(pi)pi.value='';tmLive('Sent');TM.back=700;tmKick();return 'ok'}
     if(r.ok&&j.needs_confirm){tmConfirmOpen({sid,text,enter,token:j.token,level:j.level,severity:j.severity,reasons:j.reasons,preview:j.preview,expires_in:j.expires_in});return 'confirm'}
-    if(r.status===403&&j.error==='blocked'){TM.alert='Blocked by Paneboard safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';tmPatch();toast('Blocked by Paneboard safety rules');return 'blocked'}
+    if(r.status===403&&j.error==='blocked'){TM.alert='Blocked by MissionPerch safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';tmPatch();toast('Blocked by MissionPerch safety rules');return 'blocked'}
     if(token&&/expire|token/i.test(String(j.error||'')+' '+String(j.message||'')))return 'expired';
     TM.alert=tmMsg(r,'sending');tmPatch();return 'error';
   });
@@ -5607,7 +5607,7 @@ function tmApprove(sid,action,promptHash,token){
       return 'confirm';
     }
     if(r.ok&&(j.ok||j.sent)){toast(action==='approve'?'Approved once':'Denied');tmLive(action==='approve'?'Approved once':'Denied');TM.back=700;tmList().finally(()=>{tmPatch();tmDraw();tmKick()});return 'ok'}
-    if(r.status===403&&j.error==='blocked'){TM.alert='Blocked by Paneboard safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';tmPatch();toast('Blocked by Paneboard safety rules');return 'blocked'}
+    if(r.status===403&&j.error==='blocked'){TM.alert='Blocked by MissionPerch safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';tmPatch();toast('Blocked by MissionPerch safety rules');return 'blocked'}
     if(token&&/expire|token/i.test(String(j.error||'')+' '+String(j.message||'')))return 'expired';
     TM.alert=tmMsg(r,action==='approve'?'approving':'denying');tmPatch();return 'error';
   }).finally(()=>{delete TM.approving[sid];tmPatch()});
@@ -5626,7 +5626,7 @@ function tmBcPreview(){
   TM.bc.busy=true;TM.bc.err='';TM.bc.res=null;tmPatch();
   return tmPost('/api/terminals/broadcast',{sids,text,include_agents:!!TM.bc.includeAgents,preview_only:true}).then(r=>{
     const j=r.j||{};
-    if(r.status===403&&j.error==='blocked'){TM.bc.preview=null;TM.bc.err='Blocked by Paneboard safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';return 'blocked'}
+    if(r.status===403&&j.error==='blocked'){TM.bc.preview=null;TM.bc.err='Blocked by MissionPerch safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';return 'blocked'}
     if(r.ok&&j){TM.bc.preview=j;return 'ok'}
     TM.bc.err=tmMsg(r,'previewing broadcast');return 'error';
   }).finally(()=>{TM.bc.busy=false;tmPatch()});
@@ -5643,7 +5643,7 @@ function tmBcSend(token){
       tmConfirmOpen({sid:ready[0]||sids[0]||'',text,enter:true,token:j.token,level:j.level||'confirm',severity:j.severity||'medium',reasons:Array.isArray(j.reasons)&&j.reasons.length?j.reasons:['Broadcast to '+String(j.ready_count||ready.length||sids.length)+' panes'],preview:j.preview!=null?j.preview:text,expires_in:j.expires_in,allowOption:false,onConfirm:tok=>tmBcSend(tok),onRetry:()=>tmBcSend('')});
       return 'confirm';
     }
-    if(r.status===403&&j.error==='blocked'){TM.bc.err='Blocked by Paneboard safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';toast('Blocked by Paneboard safety rules');return 'blocked'}
+    if(r.status===403&&j.error==='blocked'){TM.bc.err='Blocked by MissionPerch safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';toast('Blocked by MissionPerch safety rules');return 'blocked'}
     if(token&&/expire|token/i.test(String(j.error||'')+' '+String(j.message||'')))return 'expired';
     if(r.ok&&j){TM.bc.res=j;TM.bc.preview=null;TM.bc.text='';const inp=$('#tmBcIn');if(inp)inp.value='';TM.back=700;tmKick();toast('Broadcast sent');tmLive('Broadcast sent');return 'ok'}
     TM.bc.err=tmMsg(r,'sending broadcast');return 'error';
@@ -5676,7 +5676,7 @@ function tmRlSend(token){
     if(token&&/expire|token/i.test(String(j.error||'')+' '+String(j.message||'')))return 'expired';
     if(r.status===409&&(j.error==='target_busy'||!j.error)){TM.rl.err=String(j.message||'Target pane must be idle before relaying.');toast(TM.rl.err);tmList().finally(()=>{tmPatch();tmDraw()});return 'busy'}
     if(r.status===429){TM.rl.err=String(j.message||'Relay limit reached for this pair. Try again later.');toast(TM.rl.err);return 'cap'}
-    if(r.status===403&&j.error==='blocked'){TM.rl.err='Blocked by Paneboard safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';toast('Blocked by Paneboard safety rules');return 'blocked'}
+    if(r.status===403&&j.error==='blocked'){TM.rl.err='Blocked by MissionPerch safety rules: '+(Array.isArray(j.reasons)&&j.reasons.length?j.reasons.map(String).join('; '):'no reason given')+'. This cannot be overridden.';toast('Blocked by MissionPerch safety rules');return 'blocked'}
     if(r.ok&&(j.sent||j.ok)){TM.rl.hasDraft=false;TM.rl.draft='';TM.rl.info='Handoff sent to target pane.';TM.back=700;tmKick();toast('Handoff sent');tmLive('Handoff sent');return 'ok'}
     TM.rl.err=tmMsg(r,'sending handoff');return 'error';
   }).finally(()=>{TM.rl.busy=false;tmPatch()});
@@ -5787,17 +5787,17 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('hashchange',()=>{if(route()==='terminals')tmKick();else{clearTimeout(TM.pt);TM.pt=0}tmBgKick()});
 setTimeout(()=>{if(!TM.asked&&location.protocol!=='file:')tmStatus(false)},300);
 
-/* ---------- MCP: read-only inventory of MCP servers in other tools' configs. Paneboard never writes configs and never starts a server. ---------- */
+/* ---------- MCP: read-only inventory of MCP servers in other tools' configs. MissionPerch never writes configs and never starts a server. ---------- */
 ICON.plug='<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>';
 const MC={d:null,err:'',loading:false,at:0,seq:0,client:'all',q:'',cat:null,catErr:'',sel:'',sc:'claude-code-json',os:/Win/i.test(navigator.platform||'')?'nt':'posix',snip:null,snipErr:'',chk:{},flat:[]};
 const MC_LABEL={'claude-code-cli':'Claude Code (CLI)','claude-code-json':'Claude Code (.mcp.json)','claude-desktop':'Claude Desktop','cursor':'Cursor','vscode':'VS Code','gemini':'Gemini CLI','codex':'Codex','windsurf':'Windsurf'};
 const MC_CMD=/^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$/;
 function mcErr(st,j,what){
   if(j&&j.message&&st===503)return String(j.message);
-  if(st===404)return 'This server has no '+what+'. It is an older serve.py: stop it and run python serve.py in the Paneboard folder.';
-  if(st===403)return 'The server refused the request. Open Paneboard from http://127.0.0.1 so the Host matches, then press Retry.';
+  if(st===404)return 'This server has no '+what+'. It is an older serve.py: stop it and run python serve.py in the MissionPerch folder.';
+  if(st===403)return 'The server refused the request. Open MissionPerch from http://127.0.0.1 so the Host matches, then press Retry.';
   if(st)return 'serve.py failed while reading '+what+' (HTTP '+st+'). Check its console, then press Retry.';
-  return 'Start serve.py to load the MCP page. Run python serve.py in the Paneboard folder, then press Retry.';
+  return 'Start serve.py to load the MCP page. Run python serve.py in the MissionPerch folder, then press Retry.';
 }
 function mcGet(url){return fetch(url,{cache:'no-store'}).then(r=>r.json().catch(()=>null).then(j=>({st:r.status,ok:r.ok,j})),()=>({st:0,ok:false,j:null}))}
 function mcFetch(refresh){
@@ -5854,17 +5854,17 @@ function mcAdd(){
     '<div class="frow"><button type="button" class="btn sm" data-mcp="pick" data-id="'+esc(e.id)+'" aria-pressed="'+(MC.sel===e.id)+'">'+(MC.sel===e.id?'Selected':'Show snippet')+'</button></div></article>').join('');
   let sn='';const sel=C.entries.find(e=>e.id===MC.sel);
   if(sel){
-    sn='<div class="tb-warn" role="note"><b>'+esc(C.note||'Paneboard does not write configs. Paste it yourself.')+'</b></div>'+
+    sn='<div class="tb-warn" role="note"><b>'+esc(C.note||'MissionPerch does not write configs. Paste it yourself.')+'</b></div>'+
      '<div class="tabs" role="group" aria-label="Client">'+(C.clients||[]).map(k=>'<button type="button" data-mcp="sc" data-c="'+esc(k)+'" aria-pressed="'+(MC.sc===k)+'">'+esc(MC_LABEL[k]||k)+'</button>').join('')+'</div>'+
      '<div class="tabs" role="group" aria-label="Operating system">'+[['posix','macOS / Linux'],['nt','Windows']].map(o=>'<button type="button" data-mcp="os" data-o="'+o[0]+'" aria-pressed="'+(MC.os===o[0])+'">'+o[1]+'</button>').join('')+'</div>'+
      (MC.snipErr?'<p class="ferr" role="alert">'+esc(MC.snipErr)+'</p>':!MC.snip?'<p class="muted" role="status">Loading the snippet...</p>':
       '<p class="mc-kv">'+esc(sel.name)+' for '+esc(MC_LABEL[MC.snip.client]||MC.snip.client)+' ('+esc(MC.snip.format)+')</p><pre class="mc-snip" id="mcSnip" tabindex="0" aria-label="Snippet"><code>'+esc(MC.snip.text)+'</code></pre><div class="frow"><button type="button" class="btn sm" data-mcp="copy" aria-label="Copy snippet for '+esc(sel.name)+'">Copy</button></div>');
   }
-  return '<section class="card s12" aria-labelledby="hMcA"><h2 id="hMcA">Add a server</h2><p>Pick a server, then your client. Paneboard does not write configs. Paste it yourself.</p><div class="tb-list">'+cards+'</div>'+(sn?'<div style="display:grid;gap:10px;margin-top:14px;min-width:0">'+sn+'</div>':'')+'</section>';
+  return '<section class="card s12" aria-labelledby="hMcA"><h2 id="hMcA">Add a server</h2><p>Pick a server, then your client. MissionPerch does not write configs. Paste it yourself.</p><div class="tb-list">'+cards+'</div>'+(sn?'<div style="display:grid;gap:10px;margin-top:14px;min-width:0">'+sn+'</div>':'')+'</section>';
 }
 function vMcp(){
   if(!MC.d&&!MC.loading&&!MC.err)setTimeout(()=>{if(route()==='mcp'&&!MC.loading&&!MC.d)mcFetch()},0);
-  const d=MC.d,head='<section class="card s12" aria-labelledby="hMc"><h2 id="hMc">MCP servers'+(MC.loading&&d?'<span class="sub">Updating...</span>':'')+'</h2><p>Read-only: Paneboard lists the MCP servers your AI tools are set up with. Secrets are masked. Paneboard never edits a config or starts a server.</p>'+
+  const d=MC.d,head='<section class="card s12" aria-labelledby="hMc"><h2 id="hMc">MCP servers'+(MC.loading&&d?'<span class="sub">Updating...</span>':'')+'</h2><p>Read-only: MissionPerch lists the MCP servers your AI tools are set up with. Secrets are masked. MissionPerch never edits a config or starts a server.</p>'+
     '<div class="frow"><button type="button" class="btn sm" data-mcp="refresh"'+(MC.loading?' disabled':'')+'>Rescan</button></div>';
   if(MC.err&&!d)return '<h2 class="sr">MCP</h2><div class="grid">'+head+'<p class="ferr" role="alert">'+esc(MC.err)+'</p><button type="button" class="btn" data-mcp="retry">Retry</button></section>'+mcAdd()+'</div>';
   if(!d)return '<h2 class="sr">MCP</h2><div class="grid">'+head+'<p class="muted" role="status">Scanning MCP configs...</p></section></div>';
@@ -5873,14 +5873,14 @@ function vMcp(){
   let h=head+'<div class="mc-sum" role="status"><span>Clients detected: <b>'+esc(det.length)+'</b> of '+esc(cl.length)+'</span><span>Servers: <b>'+esc(nS)+'</b></span><span>Files with errors: <b>'+esc(bad.length)+'</b></span>'+(d.truncated?'<span>List shortened to fit</span>':'')+'</div>'+
     (MC.err?'<p class="ferr" role="alert">'+esc(MC.err)+' <button type="button" class="btn sm" data-mcp="retry">Retry</button></p>':'')+'</section>';
   if(!det.length){
-    h+='<section class="card s12" aria-labelledby="hMcE"><h2 id="hMcE">No MCP clients detected</h2><p>No MCP clients detected. Paneboard looked in:</p><ul class="mc-paths">'+(d.checked||[]).map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>'+
+    h+='<section class="card s12" aria-labelledby="hMcE"><h2 id="hMcE">No MCP clients detected</h2><p>No MCP clients detected. MissionPerch looked in:</p><ul class="mc-paths">'+(d.checked||[]).map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>'+
      (d.trackedRepos?'':'<p class="muted small">Project files (.mcp.json and similar) are checked only in repos listed under sources.git.repos in paneboard.config.json.</p>')+'</section>';
   }else{
     h+='<section class="card s12" aria-label="Servers"><div class="tabs mc-chips" role="group" aria-label="Filter by client"><button type="button" data-mcp="client" data-c="all" aria-pressed="'+(MC.client==='all')+'">All ('+esc(nS)+')</button>'+
      cl.map(c=>'<button type="button" data-mcp="client" data-c="'+esc(c.id)+'" aria-pressed="'+(MC.client===c.id)+'"'+(c.detected?'':' class="off" aria-label="'+esc(c.name)+': not detected"')+'>'+esc(c.name)+' ('+esc((c.servers||[]).length)+')</button>').join('')+'</div>'+
      '<div class="field" style="margin-top:12px"><label for="mcQ">Search servers</label><input id="mcQ" type="search" autocomplete="off" value="'+esc(MC.q)+'" placeholder="Name, command or URL"></div><div class="tb-list" id="mcBody">'+mcBody()+'</div></section>';
   }
-  if(bad.length)h+='<section class="card s12" aria-labelledby="hMcX"><h2 id="hMcX">Files Paneboard could not read</h2><ul class="mc-errs">'+bad.map(b=>'<li><b>'+esc(b.c)+'</b>: '+esc(b.p)+' - '+esc(b.e)+'</li>').join('')+'</ul></section>';
+  if(bad.length)h+='<section class="card s12" aria-labelledby="hMcX"><h2 id="hMcX">Files MissionPerch could not read</h2><ul class="mc-errs">'+bad.map(b=>'<li><b>'+esc(b.c)+'</b>: '+esc(b.p)+' - '+esc(b.e)+'</li>').join('')+'</ul></section>';
   return '<h2 class="sr">MCP</h2><div class="grid">'+h+mcAdd()+'</div>';
 }
 ROUTES.mcp=['MCP',vMcp,'plug'];
@@ -5940,7 +5940,7 @@ function favClean(f){
 function favParse(text){
   if(typeof text!=='string'||text.length>1048576)return {err:'That file is larger than 1 MB.'};
   let j;try{j=JSON.parse(text)}catch(e){return {err:'That file is not valid JSON.'}}
-  if(!j||typeof j!=='object'||(j.app!=='paneboard-favourites'&&j.app!=='dock-favourites')||j.version!==1||!Array.isArray(j.items))return {err:'That file is not a Paneboard favourites export.'};
+  if(!j||typeof j!=='object'||(j.app!=='paneboard-favourites'&&j.app!=='dock-favourites')||j.version!==1||!Array.isArray(j.items))return {err:'That file is not a MissionPerch favourites export.'};
   if(j.items.length>200)return {err:'That file has more than 200 items.'};
   const d=favClean(j);return {data:d,dropped:j.items.length-d.items.length};
 }
@@ -5990,7 +5990,7 @@ function vFavorites(){
     '<div class="fv-form"><label class="field wide">Search favourites<input type="text" id="fvQ" maxlength="80" value="'+esc(FV.q)+'" autocomplete="off"></label></div>'+
     '<div class="tb-list" id="fvBody">'+favBody()+'</div><div class="frow"><button type="button" class="btn sm" data-fav="export">Export JSON</button><button type="button" class="btn sm" data-fav="import">Import JSON</button>'+
     '<input type="file" id="fvFile" accept="application/json,.json" hidden aria-label="Import favourites JSON file"><span class="muted small" id="fvMsg" role="status"></span></div>'+
-    '<p class="muted small">Saved in this browser with your other Paneboard data. GitHub is contacted only when you press Refresh details, and nothing but the repo name is sent.</p></section>'+w4FavSections()+'</div>';
+    '<p class="muted small">Saved in this browser with your other MissionPerch data. GitHub is contacted only when you press Refresh details, and nothing but the repo name is sent.</p></section>'+w4FavSections()+'</div>';
 }
 function favUndoApply(F,rm,addIds,prof){
   /* undo only this action's own changes, by id; later edits stay */
@@ -6628,7 +6628,7 @@ function teamKpisHtml(sum){
     '<div class="tmi-kpi"><b>'+esc(s.membersCount)+'</b><span>Team Members</span><small>'+esc(repoSub)+'</small></div>'+
     '<div class="tmi-kpi commits"><b>'+esc(s.totalCommits)+'</b><span>Total Commits</span><small>'+esc(stageSub)+'</small></div>'+
     '<div class="tmi-kpi jira"><b>'+esc(s.jiraLinkedCount)+'</b><span>Jira Issues Linked</span><small>Assignee + commit keys</small></div>'+
-    '<div class="tmi-kpi tasks"><b>'+esc(s.openTasksCount)+'</b><span>Open Manual Tasks</span><small>Assigned in Paneboard</small></div>'+
+    '<div class="tmi-kpi tasks"><b>'+esc(s.openTasksCount)+'</b><span>Open Manual Tasks</span><small>Assigned in MissionPerch</small></div>'+
     '</div>';
 }
 function teamCardHtml(m,delArmId,relFn){
@@ -6736,11 +6736,11 @@ function teamPageInnerHtml(manualTeam,insightsData,tasks,q,delArmId,relFn,view){
 function tmiExplain(err,timedOut){
   if(timedOut)return 'Loading Team & TPM Insights took longer than 45 seconds. Press Retry.';
   const m=String(err&&err.message||err);
-  if(/^HTTP 404/.test(m))return 'This server has no /api/team/insights. Restart serve.py (or update Paneboard) to see live contributor & Jira insights.';
-  if(/^HTTP 403/.test(m))return 'The server refused the request. Open Paneboard from '+pbOrigin()+' so the Host matches.';
+  if(/^HTTP 404/.test(m))return 'This server has no /api/team/insights. Restart serve.py (or update MissionPerch) to see live contributor & Jira insights.';
+  if(/^HTTP 403/.test(m))return 'The server refused the request. Open MissionPerch from '+pbOrigin()+' so the Host matches.';
   if(/^HTTP 5\d\d/.test(m))return 'serve.py hit an error while reading team insights ('+m+'). Check its console, then press Retry.';
   if(m==='bad payload')return 'The server answered with unexpected team insights data. Make sure serve.py is running at '+pbOrigin()+'.';
-  return 'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry.';
+  return 'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry.';
 }
 function tmiFetch(refresh){
   const seq=++TMI.seq,days=TMI.days;
@@ -6995,10 +6995,10 @@ function calWrite(method,url,body,retry,ms){
     return r});
 }
 function calErr(e){
-  if(e&&e.net)return e.timeout?'The server did not answer within 40 seconds. Press Retry.':'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry. (Calendar feeds do not work when this page is opened as a plain file.)';
-  if(e&&e.status===404&&!e.j)return 'This page is not served by serve.py, so calendar feeds are unavailable. Run python serve.py in the Paneboard folder and open '+pbOrigin()+'index.html.';
+  if(e&&e.net)return e.timeout?'The server did not answer within 40 seconds. Press Retry.':'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry. (Calendar feeds do not work when this page is opened as a plain file.)';
+  if(e&&e.status===404&&!e.j)return 'This page is not served by serve.py, so calendar feeds are unavailable. Run python serve.py in the MissionPerch folder and open '+pbOrigin()+'index.html.';
   if(e&&e.j&&e.j.message)return String(e.j.message);
-  if(e&&e.status===403)return 'The server refused the request. Open Paneboard from '+pbOrigin()+' and reload the page.';
+  if(e&&e.status===403)return 'The server refused the request. Open MissionPerch from '+pbOrigin()+' and reload the page.';
   if(e&&e.status)return 'Unexpected reply from the server (HTTP '+e.status+').';
   return 'Something went wrong reading calendars.';
 }
@@ -7060,16 +7060,16 @@ function calPanel(){
   let h='';
   if(CAL.error)h+='<div class="state err" role="alert"><b>Calendars unavailable</b>'+esc(CAL.error)+'<br><button class="btn sm" style="margin-top:10px" data-act="calRetry" data-fk="cfRetry">Retry</button></div>';
   else if(!CAL.loaded||(CAL.loading&&!CAL.feeds.length))h+='<div class="state" role="status"><b>Loading calendars…</b></div>';
-  else if(!CAL.feeds.length)h+='<div class="empty">No calendars yet. Add a Google or Outlook calendar to see its events here. Paneboard only reads them.</div>';
+  else if(!CAL.feeds.length)h+='<div class="empty">No calendars yet. Add a Google or Outlook calendar to see its events here. MissionPerch only reads them.</div>';
   h+=CAL.feeds.map(feedRow).join('');
   const anyOn=CAL.feeds.some(f=>f.enabled);
   h+='<div class="frow"><button class="btn primary" data-act="calAdd" data-fk="cfAdd">'+ic('plus')+'Add calendar</button><button class="btn" data-act="calRefresh" data-fk="cfRef"'+(CAL.busy?' disabled':'')+'>'+ic('reset')+(CAL.busy?'Refreshing…':'Refresh')+'</button>'+(anyOn?'<span class="cf-auto">Auto-sync on · every 15 min</span>':'')+'</div>'+
-   '<p class="muted small" style="margin:10px 0 0">Imported events are read-only. Paneboard never changes your calendars and never reads your email.</p>';
+   '<p class="muted small" style="margin:10px 0 0">Imported events are read-only. MissionPerch never changes your calendars and never reads your email.</p>';
   return h;
 }
 /* ---------- Jira (read-only; served by serve.py) ---------- */
 // The API token is typed here once, sent to serve.py, and never stored or shown again. Issues are fetched live from
-// /api/jira-issues and kept in memory only (never in browser storage or the Paneboard data file).
+// /api/jira-issues and kept in memory only (never in browser storage or the MissionPerch data file).
 const JI={cfg:null,err:false,loaded:false,loading:false,busy:false,msg:'',ok:true,show:false,adv:false,at:0,draft:{site:'',email:'',token:'',jql:''}};
 const JW={data:null,loading:false,err:'',at:0,tries:0,retry:0,filter:'all',q:''};
 const JIRA_URL=/^https:\/\/[a-z0-9][a-z0-9-]*\.atlassian\.net\/browse\/[A-Z][A-Z0-9_]+-\d+$/;
@@ -7097,10 +7097,10 @@ function jiPrivacy(){
   const enc=t.encrypted?'<li>The saved token is encrypted with your Windows account (Windows DPAPI). Another Windows user, or a copy of the file on another computer, cannot read it.</li>'
     :'<li class="ci-warn">The saved token is stored in plain text on this computer (encryption is not available here). It stays out of Git, but treat this computer as the only place it is protected.</li>';
   return '<ul>'+git+'<li>The token is stored only on this computer (not in the browser\'s saved data) and is sent only to your Atlassian site to read your issues.</li>'+enc+
-    '<li>Paneboard only reads: it never creates, edits or comments on issues. It reads the key, title, status, priority, type, due date and last update of the issues assigned to you, and nothing else.</li>'+
-    '<li>After saving, Paneboard shows only a masked token.</li></ul>'+
+    '<li>MissionPerch only reads: it never creates, edits or comments on issues. It reads the key, title, status, priority, type, due date and last update of the issues assigned to you, and nothing else.</li>'+
+    '<li>After saving, MissionPerch shows only a masked token.</li></ul>'+
     '<p>Treat the token like a password. To cut access, revoke it at id.atlassian.com (Security, API tokens).</p>'+
-    '<p>Remove Jira in Paneboard to delete the saved token from this computer.</p>';
+    '<p>Remove Jira in MissionPerch to delete the saved token from this computer.</p>';
 }
 function jiForm(){
   if(JI.err||!JI.cfg)return '';
@@ -7117,8 +7117,8 @@ function jiForm(){
 function jiSection(){
   if(!JI.loading&&!JI.busy&&Date.now()-JI.at>10000){JI.at=Date.now();jiLoad()}
   return '<section class="card s12" aria-labelledby="hJi"><h2 id="hJi">Jira</h2><div class="ci">'+
-   '<p>Paneboard can show the Jira issues assigned to you, read-only, together with your own tasks on the My work page.</p>'+
-   '<details data-ji="steps"><summary>How to connect</summary><ol><li>Create an API token: go to id.atlassian.com &gt; Security &gt; API tokens &gt; Create API token, name it Paneboard.</li><li>Use the email of your Atlassian account (it may differ from your Google login).</li><li>Paste the site, the email and the token here, then select Save and test.</li></ol></details>'+
+   '<p>MissionPerch can show the Jira issues assigned to you, read-only, together with your own tasks on the My work page.</p>'+
+   '<details data-ji="steps"><summary>How to connect</summary><ol><li>Create an API token: go to id.atlassian.com &gt; Security &gt; API tokens &gt; Create API token, name it MissionPerch.</li><li>Use the email of your Atlassian account (it may differ from your Google login).</li><li>Paste the site, the email and the token here, then select Save and test.</li></ol></details>'+
    '<div id="jiStatus" aria-live="polite">'+jiStatusHtml()+'</div>'+jiForm()+
    '<div><a class="btn" href="#/mywork">Go to My work</a></div>'+
    '<div class="ci-priv" aria-live="polite"><h3>Your privacy</h3>'+jiPrivacy()+'</div></div></section>';
@@ -7187,10 +7187,10 @@ function brFmtMtime(v,agoFn){
 /*BR-PURE-END*/
 const BR={cfg:null,loaded:false,loading:false,busy:false,err:'',msg:'',ok:true,at:0,dirty:false,draft:{path:'',label:'',kind:'obsidian'},q:'',sLoading:false,sErr:'',sRes:null,sSeq:0,sTimer:0};
 function brExplain(e){
-  if(e&&e.net)return e.timeout?'The server did not answer in time. Press Retry.':'Cannot reach serve.py. Run python serve.py in the Paneboard folder, then press Retry.';
+  if(e&&e.net)return e.timeout?'The server did not answer in time. Press Retry.':'Cannot reach serve.py. Run python serve.py in the MissionPerch folder, then press Retry.';
   if(e&&e.status===404&&(!e.j||!e.j.message))return 'This server does not expose /api/brain yet. Restart serve.py to enable Brain / Knowledge Vault.';
   if(e&&e.j&&e.j.message)return String(e.j.message);
-  if(e&&e.status===403)return 'The server refused the request. Open Paneboard from '+pbOrigin()+' and reload.';
+  if(e&&e.status===403)return 'The server refused the request. Open MissionPerch from '+pbOrigin()+' and reload.';
   if(e&&e.status)return 'Unexpected reply from the server (HTTP '+e.status+').';
   return 'Could not read Brain / Knowledge Vault status.';
 }
@@ -7205,7 +7205,7 @@ function brSyncDraftFromCfg(c){
 }
 function brLoad(force){
   if(BR.loading)return;
-  if(location.protocol==='file:'){BR.loaded=true;BR.err='Open Paneboard via serve.py ('+pbOrigin()+') to connect a local vault.';if(route()==='settings')brPatch();return}
+  if(location.protocol==='file:'){BR.loaded=true;BR.err='Open MissionPerch via serve.py ('+pbOrigin()+') to connect a local vault.';if(route()==='settings')brPatch();return}
   BR.loading=true;if(force)BR.err='';
   calReq('GET','/api/brain').then(r=>{
     if(!r.ok||!r.j||typeof r.j.configured!=='boolean')throw r;
@@ -7307,7 +7307,7 @@ function brPanelHtml(){
   }
   const c=BR.cfg;
   if(!c||!c.configured){
-    return '<div class="br-empty"><b>No vault connected yet</b><span>Paste an Obsidian vault or Markdown RAG folder path on the left and press <b>Save &amp; Scan</b>. Paneboard auto-detects <code>.obsidian</code>, counts notes &amp; folders, extracts top <code>#tags</code>, and enables instant secret-redacted search.</span></div>';
+    return '<div class="br-empty"><b>No vault connected yet</b><span>Paste an Obsidian vault or Markdown RAG folder path on the left and press <b>Save &amp; Scan</b>. MissionPerch auto-detects <code>.obsidian</code>, counts notes &amp; folders, extracts top <code>#tags</code>, and enables instant secret-redacted search.</span></div>';
   }
   const bdg=brKindBadge(c);
   const title=c.label||(c.path?String(c.path).replace(/[\\/]+$/,'').split(/[\\/]/).pop():'Knowledge Vault');
@@ -7355,7 +7355,7 @@ function brainSection(){
   const kind=brCleanKind(d.kind||(c&&c.kind)||'obsidian');
   return '<section class="card s12" aria-labelledby="hBrain"><h2 id="hBrain">Brain / Knowledge Vault (Obsidian / RAG)<span class="sub">Read-only local index</span></h2>'+
     '<div class="set-grid"><div class="set-col">'+
-      '<p class="muted small" style="margin:0">Point Paneboard at a local Obsidian vault or Markdown RAG folder for note counts, top <code>#tags</code>, recent notes, and instant secret-redacted search. Paneboard never writes to your vault.</p>'+
+      '<p class="muted small" style="margin:0">Point MissionPerch at a local Obsidian vault or Markdown RAG folder for note counts, top <code>#tags</code>, recent notes, and instant secret-redacted search. MissionPerch never writes to your vault.</p>'+
       '<form id="brForm" autocomplete="off" novalidate style="display:grid;gap:12px">'+
         '<label class="field" for="brPath">Vault or RAG folder path<input type="text" id="brPath" class="br-mono" value="'+esc(d.path)+'" maxlength="500" spellcheck="false" autocapitalize="off" placeholder="e.g. C:\\Users\\you\\Notes\\Vault or ~/Documents/Obsidian"></label>'+
         '<div class="br-row2">'+
@@ -7445,14 +7445,14 @@ function mwHomeCard(){
 const CAL_STEPS={
   google:['Open Google Calendar on the web and go to Settings (the gear icon).','Under "Settings for my calendars" choose the calendar, then open "Integrate calendar".','Copy "Secret address in iCal format" (it ends in .ics) and paste it below.'],
   outlook:['Open Outlook on the web and go to Settings > Calendar > Shared calendars.','Under "Publish a calendar" choose the calendar, set "Can view all details", then select Publish.','Copy the ICS link and paste it below. (If your work IT hides Shared calendars, use the "Desktop Sync" or "Local .ics file" tab instead.)'],
-  ics_file:['Export your calendar as an .ics file from Outlook (File > Save Calendar), Apple Calendar (File > Export), or Google Calendar.','Pick the .ics file below to import it, OR paste a local .ics file path so Paneboard re-reads it every time you click Refresh.'],
+  ics_file:['Export your calendar as an .ics file from Outlook (File > Save Calendar), Apple Calendar (File > Export), or Google Calendar.','Pick the .ics file below to import it, OR paste a local .ics file path so MissionPerch re-reads it every time you click Refresh.'],
   local_desktop:['Syncs directly from Classic Outlook on Windows or Apple Calendar on macOS — no secret URL, OAuth app, or password needed.','Reads events for the past 30 days through the next 120 days strictly read-only. (If you use New Outlook on Windows without Classic Outlook, use "Local .ics file".)']
 };
 const CAL_WARN={
-  google:'<b>Treat this link like a password.</b> Anyone who has it can read that calendar. Paneboard keeps it only on this computer, in calendars.local.json, and never shows it again. Paneboard only reads your calendar: it cannot change or delete anything.',
-  outlook:'<b>Treat this link like a password.</b> Anyone who has it can read that calendar. Paneboard keeps it only on this computer, in calendars.local.json, and never shows it again. Paneboard only reads your calendar: it cannot change or delete anything.',
-  ics_file:'<b>Local &amp; private.</b> Uploaded .ics files stay in your local Paneboard data folder on this machine. Paneboard only reads events and never modifies your calendar.',
-  local_desktop:'<b>Local &amp; read-only.</b> Paneboard queries your local desktop calendar app directly on this machine (Classic Outlook COM on Windows / Apple Calendar on macOS). It never sends your events off this computer and cannot edit or delete anything.'
+  google:'<b>Treat this link like a password.</b> Anyone who has it can read that calendar. MissionPerch keeps it only on this computer, in calendars.local.json, and never shows it again. MissionPerch only reads your calendar: it cannot change or delete anything.',
+  outlook:'<b>Treat this link like a password.</b> Anyone who has it can read that calendar. MissionPerch keeps it only on this computer, in calendars.local.json, and never shows it again. MissionPerch only reads your calendar: it cannot change or delete anything.',
+  ics_file:'<b>Local &amp; private.</b> Uploaded .ics files stay in your local MissionPerch data folder on this machine. MissionPerch only reads events and never modifies your calendar.',
+  local_desktop:'<b>Local &amp; read-only.</b> MissionPerch queries your local desktop calendar app directly on this machine (Classic Outlook COM on Windows / Apple Calendar on macOS). It never sends your events off this computer and cannot edit or delete anything.'
 };
 const CAL_DEFAULTS={google:'Google Calendar',outlook:'Outlook',ics_file:'Work Calendar (.ics)',local_desktop:'Desktop Calendar'};
 function calDlgTab(){
@@ -7844,9 +7844,9 @@ const SY={ready:false,booted:false,offline:false,rev:0,lastJ:'',savedAt:'',t:0,b
 try{SY.rev=+localStorage.getItem(REVKEY)||0}catch(e){}
 function setRev(n){SY.rev=n;try{localStorage.setItem(REVKEY,String(n))}catch(e){}}
 function dlText(){
-  if(SY.offline)return 'Offline: saved in this browser only. Paneboard will save to your local Paneboard data file on this computer when the server is running again.';
+  if(SY.offline)return 'Offline: saved in this browser only. MissionPerch will save to your local MissionPerch data file on this computer when the server is running again.';
   if(!SY.ready)return 'Checking the local data file…';
-  return 'Saved on this computer in your local Paneboard data file (excluded from Git).'+(SY.savedAt?' Last saved '+esc(new Date(SY.savedAt).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))+'.':' Nothing saved to the file yet.');
+  return 'Saved on this computer in your local MissionPerch data file (excluded from Git).'+(SY.savedAt?' Last saved '+esc(new Date(SY.savedAt).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))+'.':' Nothing saved to the file yet.');
 }
 function dlUpdate(){const el=$('#dlLine');if(el)el.innerHTML=dlText();const c=$('#offChip');if(c)c.hidden=!SY.offline}
 function setOffline(v){if(SY.offline!==v){SY.offline=v;dlUpdate()}}
@@ -7891,7 +7891,7 @@ function syncPush(){
     return r})).then(r=>{
     if(r.ok&&r.j&&typeof r.j.rev==='number'){setRev(r.j.rev);SY.lastJ=j;SEEDED=false;SY.seedJ='';SY.savedAt=r.j.updatedAt||new Date().toISOString();setOffline(false);dlUpdate()}
     else if(r.status===409&&r.j&&r.j.state){adoptRemote(r.j,true)}
-    else if(r.status===413){toast('Paneboard data is too large to save to the local file')}
+    else if(r.status===413){toast('MissionPerch data is too large to save to the local file')}
     else throw {net:true};
   }).catch(()=>{setOffline(true)}).finally(()=>{SY.busy=false;if(SY.again||(!SY.offline&&!SY.pend&&JSON.stringify(S)!==SY.lastJ)){SY.again=false;syncSoon()}});
 }
@@ -8080,7 +8080,7 @@ function obSection(){
   const host=w4Str(d.bindHost,64)||'127.0.0.1';
   const reposN=Number.isFinite(+d.reposCount)?Math.max(0,Math.floor(+d.reposCount)):0;
   const cmdSnip=obSnippet(OB.tab),cfgSnip=obConfigSnippet();
-  return '<section class="card s12 w4-ob" aria-labelledby="hOb"><div class="ins-head"><h2 id="hOb">Setup Paneboard</h2>'+
+  return '<section class="card s12 w4-ob" aria-labelledby="hOb"><div class="ins-head"><h2 id="hOb">Setup MissionPerch</h2>'+
     '<button type="button" class="btn sm" style="margin-left:auto" data-w4="obDismiss">Dismiss</button></div>'+
     '<div class="w4-ob-badges">'+
     '<span class="w4-pill '+(d.pty&&d.pty.available?'ok':'warn')+'">'+esc(obPtyLabel(d))+'</span>'+
@@ -8089,7 +8089,7 @@ function obSection(){
     '<span class="w4-pill '+(d.terminalsEnabled?'ok':'warn')+'">'+(d.terminalsEnabled?'Terminals enabled':'Terminals off')+'</span></div>'+
     discHtml+
     (tools.length?'<div class="w4-tools" aria-label="Detected CLIs">'+tools.map(t=>'<span class="w4-tool"><b>'+esc(t.label||t.id||'')+'</b><span class="w4-pill '+(t.found?'ok':'warn')+'">'+(t.found?'Found':'Missing')+'</span></span>').join('')+'</div>':'')+
-    '<p class="muted small" style="margin:0 0 10px">'+esc(tiles)+' are app tiles (opened outside Paneboard, not local CLIs).</p>'+
+    '<p class="muted small" style="margin:0 0 10px">'+esc(tiles)+' are app tiles (opened outside MissionPerch, not local CLIs).</p>'+
     '<div class="tabs" role="group" aria-label="Shell command platform"><button type="button" data-w4="obTab" data-t="win" aria-pressed="'+(OB.tab!=='mac')+'">Windows PowerShell</button><button type="button" data-w4="obTab" data-t="mac" aria-pressed="'+(OB.tab==='mac')+'">macOS zsh</button></div>'+
     '<div class="w4-snip-grid"><div><div class="frow" style="margin:6px 0 0"><span class="small muted"><b>Enable managed terminals</b></span><button type="button" class="btn sm" style="margin-left:auto" data-w4="obCopyCmd">Copy command</button></div><pre class="w4-snip" id="obCmdSnip" tabindex="0">'+esc(cmdSnip)+'</pre></div>'+
     '<div><div class="frow" style="margin:6px 0 0"><span class="small muted"><b>paneboard.config.json</b></span><button type="button" class="btn sm" style="margin-left:auto" data-w4="obCopyCfg">Copy config</button></div><pre class="w4-snip" id="obCfgSnip" tabindex="0">'+esc(cfgSnip)+'</pre></div></div></section>';
@@ -8458,7 +8458,7 @@ window.addEventListener('storage',e=>{
 document.addEventListener('close',e=>{
   if((syncPending||SY.pend)&&e.target&&e.target.tagName==='DIALOG'&&!$$('dialog[open]').length)setTimeout(syncApply,0);
 },true);
-window.Paneboard=window.Dock={state:()=>S,timer:T,tick:timerTick,sync:()=>SY};
+window.MissionPerch=window.Dock={state:()=>S,timer:T,tick:timerTick,sync:()=>SY};
 /* ---------- Live: every recent session & connected terminal as a node orbiting its repo. Server text is esc()'d or drawn as canvas text. ---------- */
 ICON.live='<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>';
 ROUTES.live=['Live',vLive,'live'];
@@ -8919,7 +8919,7 @@ function lvReplyBox(s,showQuick){
   const toolLbl=SS_SRC[s.source]||s.providerName||'your AI tool';
   if(!lvCanAnswer(s)){
     if(s.source==='claude'&&LV.d&&LV.d.canReply===false)return '<div class="lv-rst err">Claude Code CLI (<code>claude</code>) was not found on PATH.</div>';
-    return s.status==='needs_you'?'<div class="lv-rst">Open this workspace in '+esc(toolLbl)+' to reply. Paneboard cannot send input to that tool from the browser.</div>':'';
+    return s.status==='needs_you'?'<div class="lv-rst">Open this workspace in '+esc(toolLbl)+' to reply. MissionPerch cannot send input to that tool from the browser.</div>':'';
   }
   const id=String(s.id),src=String(s.source||'claude'),key='s:'+id,rs=lvReplyState(id);
   const running=!!LV.sending[key]||(rs&&rs.status==='running');
@@ -8962,7 +8962,7 @@ function lvDetail(s){
     '<button type="button" class="btn sm" data-lv="hideSess" data-id="'+esc(s.id)+'" data-title="'+esc(s.title)+'" data-repo="'+esc(s.repo)+'" title="Archive / hide this session from Live view">Archive</button></div>'+
     '<h2 class="lv-h" style="--c:'+lvCol(s.status)+'">'+esc(s.title)+'</h2>'+lvPct(s)+lvStop(s)+lvReplyBox(s,true)+lvSessionActs(s,false)+'<dl>'+
     row('Status',LV_NAME[s.status]+', '+lvAge(s.age))+'<dt>Project folder</dt><dd><i class="lv-rdot" style="--rc:'+rc+'"></i>'+esc(s.repo)+'</dd>'+row('Branch',s.branch)+row('Source',s.source)+row('Running tool',s.status==='dormant'?'':s.tool)+
-    row('Waiting for your OK',s.waitingOn?(s.waitingOn.tool?s.waitingOn.tool+': ':'')+(s.waitingOn.summary||''):'')+row('Where to answer',s.waitingOn||(s.source==='agy'&&s.status==='needs_you')?'In the agy terminal for this folder (Paneboard cannot answer agy prompts)':'')+
+    row('Waiting for your OK',s.waitingOn?(s.waitingOn.tool?s.waitingOn.tool+': ':'')+(s.waitingOn.summary||''):'')+row('Where to answer',s.waitingOn||(s.source==='agy'&&s.status==='needs_you')?'In the agy terminal for this folder (MissionPerch cannot answer agy prompts)':'')+
     row('Last minute',s.calls+' calls, '+lvNum(s.tokens)+' tokens')+row('Subagents',s.subagents?String(s.subagents):'')+row('Asked',s.prompt)+row('Latest reply',s.note)+
     row('Recent files ('+s.files+')',(s.fileNames||[]).join(', '))+'</dl>';
 }
@@ -9212,7 +9212,7 @@ function lvFetch(){
   const ctl=typeof AbortController==='function'?new AbortController():null;
   const to=setTimeout(()=>ctl&&ctl.abort(),10000);
   LV._p=fetch('/api/live',{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{LV.d=j;LV.err='';LV.at=Date.now()})
-    .catch(()=>{LV.err='Cannot reach the Paneboard server.'}).finally(()=>{
+    .catch(()=>{LV.err='Cannot reach the MissionPerch server.'}).finally(()=>{
       clearTimeout(to);LV.busy=false;LV._p=null;lvPatch();
       if(lvStill()&&route()==='live')lvDraw(performance.now());
       if($('#projDlg')&&$('#projDlg').open)projRenderRepoPicker();

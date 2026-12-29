@@ -1,4 +1,4 @@
-"""Read-only on-demand Repo Insights analyzer for Paneboard (stdlib only, cross-platform).
+"""Read-only on-demand Repo Insights analyzer for MissionPerch (stdlib only, cross-platform).
 
 Accepts any of:
   - a local git repository path (e.g. C:/code/acme/web-app)

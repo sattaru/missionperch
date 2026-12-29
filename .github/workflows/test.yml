@@ -78,15 +78,15 @@ jobs:
           python -m pip wheel --no-deps -w "$RUNNER_TEMP/dist" .
           python -m venv "$RUNNER_TEMP/venv"
           if [ -x "$RUNNER_TEMP/venv/bin/python" ]; then VPY="$RUNNER_TEMP/venv/bin"; else VPY="$RUNNER_TEMP/venv/Scripts"; fi
-          "$VPY/python" -m pip install --no-deps "$RUNNER_TEMP"/dist/paneboard-*.whl
+          "$VPY/python" -m pip install --no-deps "$RUNNER_TEMP"/dist/missionperch-*.whl
           SRC="$PWD"
           cd "$RUNNER_TEMP"
           export PANEBOARD_DATA_DIR="$RUNNER_TEMP/pbdata"
-          "$VPY/paneboard" --version
-          "$VPY/paneboard" doctor
+          "$VPY/missionperch" --version
+          "$VPY/missionperch" doctor
           "$VPY/python" -m paneboard --version
-          "$VPY/python" "$SRC/scripts/smoke_test.py" -- "$VPY/paneboard"
-          python -m zipfile -l "$RUNNER_TEMP"/dist/paneboard-*.whl | tee "$RUNNER_TEMP/wheel.txt"
+          "$VPY/python" "$SRC/scripts/smoke_test.py" -- "$VPY/missionperch"
+          python -m zipfile -l "$RUNNER_TEMP"/dist/missionperch-*.whl | tee "$RUNNER_TEMP/wheel.txt"
           grep -q 'paneboard/static/index.html' "$RUNNER_TEMP/wheel.txt"
           grep -q 'paneboard/data/toolbox_catalog.json' "$RUNNER_TEMP/wheel.txt"
           grep -q 'paneboard/data/mcp_catalog.json' "$RUNNER_TEMP/wheel.txt"
@@ -97,7 +97,7 @@ jobs:
           set -euo pipefail
           python -m pip install --upgrade build
           python -m build --sdist --outdir "$RUNNER_TEMP/sdist" .
-          python -m tarfile -l "$RUNNER_TEMP"/sdist/paneboard-*.tar.gz | tee "$RUNNER_TEMP/sdist.txt"
+          python -m tarfile -l "$RUNNER_TEMP"/sdist/missionperch-*.tar.gz | tee "$RUNNER_TEMP/sdist.txt"
           grep -q 'paneboard/static/index.html' "$RUNNER_TEMP/sdist.txt"
           grep -q 'paneboard/data/toolbox_catalog.json' "$RUNNER_TEMP/sdist.txt"
           grep -q 'paneboard/data/mcp_catalog.json' "$RUNNER_TEMP/sdist.txt"
@@ -107,14 +107,14 @@ jobs:
           if grep -E '\.local\.json|__pycache__|\.pyc|\.impeccable' "$RUNNER_TEMP/sdist.txt"; then echo "::error::unexpected file in sdist"; exit 1; fi
           python -m venv "$RUNNER_TEMP/venv-sdist"
           if [ -x "$RUNNER_TEMP/venv-sdist/bin/python" ]; then VPY="$RUNNER_TEMP/venv-sdist/bin"; else VPY="$RUNNER_TEMP/venv-sdist/Scripts"; fi
-          "$VPY/python" -m pip install --no-deps "$RUNNER_TEMP"/sdist/paneboard-*.tar.gz
+          "$VPY/python" -m pip install --no-deps "$RUNNER_TEMP"/sdist/missionperch-*.tar.gz
           SRC="$PWD"
           cd "$RUNNER_TEMP"
           export PANEBOARD_DATA_DIR="$RUNNER_TEMP/pbdata-sdist"
-          "$VPY/paneboard" --version
-          "$VPY/paneboard" doctor
+          "$VPY/missionperch" --version
+          "$VPY/missionperch" doctor
           "$VPY/python" -m paneboard --version
-          "$VPY/python" "$SRC/scripts/smoke_test.py" -- "$VPY/paneboard"
+          "$VPY/python" "$SRC/scripts/smoke_test.py" -- "$VPY/missionperch"
 
   windows-pty:
     # Optional Windows ConPTY verification with the .[pty] extra (pywinpty).

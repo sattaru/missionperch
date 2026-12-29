@@ -223,7 +223,7 @@ class McpRoutes(unittest.TestCase):
         self.assertEqual(st, 200)
         self.assertEqual(self.last_headers.get("cache-control"), "no-store")
         self.assertIn("cursor", j["clients"])
-        self.assertEqual(j["note"], "Paneboard does not write configs. Paste it yourself.")
+        self.assertEqual(j["note"], "MissionPerch does not write configs. Paste it yourself.")
         self.assertIn(j["os"], ("posix", "nt"))
         ids = [e["id"] for e in j["entries"]]
         self.assertIn("memory", ids)
@@ -239,7 +239,7 @@ class McpRoutes(unittest.TestCase):
                 self.assertEqual(self.last_headers.get("cache-control"), "no-store")
                 self.assertEqual(j["format"], fmt)
                 self.assertTrue(j["text"].strip())
-                self.assertEqual(j["note"], "Paneboard does not write configs. Paste it yourself.")
+                self.assertEqual(j["note"], "MissionPerch does not write configs. Paste it yourself.")
 
     def test_snippet_bad_params(self):
         bad = ("/api/mcp/snippet", "/api/mcp/snippet?id=nope-nope&client=cursor&os=posix",
@@ -288,7 +288,7 @@ class McpRoutes(unittest.TestCase):
         with mock.patch.dict(sys.modules, {"paneboard.mcp_scan": None}):
             st, j = self.call("GET", "/api/mcp?refresh=1")
             self.assertEqual((st, j["error"]), (503, "unavailable"))
-            self.assertIn("rest of Paneboard still works", j["message"])
+            self.assertIn("rest of MissionPerch still works", j["message"])
             self.assertEqual(self.post_check({"command": "python"})[0], 503)
             self.assertEqual(self.call("GET", "/api/csrf")[0], 200)
             self.assertEqual(self.call("GET", "/index.html")[0], 200)

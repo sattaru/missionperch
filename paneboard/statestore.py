@@ -1,6 +1,6 @@
-"""Local file store for the Paneboard state (dock-data.local.json). Python 3 stdlib only.
+"""Local file store for the MissionPerch state (dock-data.local.json). Python 3 stdlib only.
 
-File shape: {"version": 1, "rev": <int>, "updatedAt": <ISO>, "state": <Paneboard state object>}.
+File shape: {"version": 1, "rev": <int>, "updatedAt": <ISO>, "state": <MissionPerch state object>}.
 Plain JSON on disk (NOT encrypted); kept out of Git via .gitignore. State contents are never logged.
 """
 import json

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Source-checkout launcher: `python serve.py` starts Paneboard exactly as before the package move.
+"""Source-checkout launcher: `python serve.py` starts MissionPerch exactly as before the package move.
 Data files (dock-data.local.json, calendars.local.json, jira.local.json, dock.log) stay next to this file
 unless PANEBOARD_DATA_DIR or dataDir says otherwise. Installed copies use the `paneboard` command instead."""
 import os

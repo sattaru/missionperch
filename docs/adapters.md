@@ -1,6 +1,6 @@
 # Adapters and app tiles
 
-An adapter tells Paneboard how to find one CLI and how to build its argument list for a managed terminal ([terminals.md](terminals.md)). Terminals must be enabled first (`PANEBOARD_TERMINALS=1`). Code: `Adapter`, `builtin_adapters()` and `SessionManager._add_generic()` in `paneboard/sessions.py`.
+An adapter tells MissionPerch how to find one CLI and how to build its argument list for a managed terminal ([terminals.md](terminals.md)). Terminals must be enabled first (`PANEBOARD_TERMINALS=1`). Code: `Adapter`, `builtin_adapters()` and `SessionManager._add_generic()` in `paneboard/sessions.py`.
 
 ## Built-in adapters
 
@@ -16,9 +16,9 @@ Detection is `shutil.which` only; nothing is executed to check a version.
 | `gemini` | `gemini` | agent | heuristic | `GEMINI_API_KEY`, `GOOGLE_API_KEY`, `GOOGLE_CLOUD_PROJECT` | `model` as `--model` |
 | `agy` | `agy` (Google Antigravity CLI), no arguments | agent | heuristic | `GEMINI_API_KEY`, `GOOGLE_API_KEY`, `GOOGLE_GEMINI_BASE_URL`, `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_CLOUD_PROJECT`, `AGY_ADC_AUTH`, `AGY_ACCOUNT` | `model` as `--model` |
 
-`agy` deliberately offers no `--mode`, `--dangerously-skip-permissions`, `--sandbox` or `--settings` option: those change what the agent may do without asking, and a browser request should not choose that. The env keys come from `agy --help` and the CLI's own messages (no guessing). Note that agy and Claude Code both use their own saved default mode (for example agy `auto`, Claude Code auto mode), which Paneboard does not change.
+`agy` deliberately offers no `--mode`, `--dangerously-skip-permissions`, `--sandbox` or `--settings` option: those change what the agent may do without asking, and a browser request should not choose that. The env keys come from `agy --help` and the CLI's own messages (no guessing). Note that agy and Claude Code both use their own saved default mode (for example agy `auto`, Claude Code auto mode), which MissionPerch does not change.
 
-The id `shell` picks a default: `pwsh`, then `powershell`, then `cmd` on Windows; `zsh`, then `bash` elsewhere. Env keys are copied from Paneboard's own environment only if they exist there. Agent adapters also carry prompt regexes used to mark a session `waiting`.
+The id `shell` picks a default: `pwsh`, then `powershell`, then `cmd` on Windows; `zsh`, then `bash` elsewhere. Env keys are copied from MissionPerch's own environment only if they exist there. Agent adapters also carry prompt regexes used to mark a session `waiting`.
 
 ## What is verified and what is assumed
 
@@ -87,19 +87,19 @@ Status and adapter ids are listed by `GET /api/terminals/status`.
 
 ## Writing an adapter module (design sketch, not implemented)
 
-Paneboard has no plug-in loader today. Adding a built-in adapter means editing `builtin_adapters()` in `paneboard/sessions.py`. A future adapter module would implement this small contract; the first three already exist in `Adapter` and `SessionManager`, and the last two are planned:
+MissionPerch has no plug-in loader today. Adding a built-in adapter means editing `builtin_adapters()` in `paneboard/sessions.py`. A future adapter module would implement this small contract; the first three already exist in `Adapter` and `SessionManager`, and the last two are planned:
 
 - `detect()`: report whether the CLI is installed (PATH lookup, no execution). Exists.
 - `status(session)`: return one of `running`, `idle`, `waiting`, `exited`, `error`. Today this is generic, from output timing plus the adapter's prompt regexes.
 - `tail(session, since)`: return redacted output chunks after a sequence number. Exists as `SessionManager.read` and `GET /api/terminals/<id>/read`.
 - `send(session, text)`: pass through the classifier, the confirm token and the audit log before writing. Exists; adapters do not bypass it.
-- `usage(session)`: report token or cost data. Not implemented. Today Paneboard reads usage only from local transcripts (Claude Code and agy) in Insights, and nothing from a live session.
+- `usage(session)`: report token or cost data. Not implemented. Today MissionPerch reads usage only from local transcripts (Claude Code and agy) in Insights, and nothing from a live session.
 
 Any adapter must keep the existing rules: an argv list built on the server, a minimal environment, a folder inside a configured repo, and no browser-supplied commands.
 
 ## App tiles: Grok, Muse and other apps
 
-Some tools are phone or desktop apps, not CLIs. They appear as app tiles on the Terminals page: a name and a link. Paneboard does not launch them, send input, tail output or read any cost data for them. Launching an app tile id as a terminal is refused with `app_tile`.
+Some tools are phone or desktop apps, not CLIs. They appear as app tiles on the Terminals page: a name and a link. MissionPerch does not launch them, send input, tail output or read any cost data for them. Launching an app tile id as a terminal is refused with `app_tile`.
 
 Built-in tiles are Grok (`https://grok.com`) and Muse. Muse has no built-in link, so it is dropped until you set one in `appTiles`. To define your own, set `terminals.appTiles` (this replaces the built-in list):
 

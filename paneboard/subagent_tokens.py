@@ -1,4 +1,4 @@
-"""Subagent token scanner for Paneboard. Stdlib only, read-only.
+"""Subagent token scanner for MissionPerch. Stdlib only, read-only.
 
 Claude Code writes subagent runs to <projects>/<project>/<session-uuid>/subagents/agent-*.jsonl. This module reads those
 files for TOKENS ONLY: per assistant message it keeps the message id (for de-duplication), the model name, the four

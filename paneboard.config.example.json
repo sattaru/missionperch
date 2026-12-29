@@ -24,7 +24,7 @@
     }
   },
   "terminals": {
-    "_comment": "Managed terminals are OFF by default. Set enabled to true (or PANEBOARD_TERMINALS=1) and restart Paneboard. A terminal starts only in one of sources.git.repos, picked by id; Paneboard never takes a folder, command or env var from the page. maxSessions and bufferBytes are optional. generic adds your own commands (argv list, read from this file only; classifyMode strict asks before anything that is not a read-only command). appTiles are links to phone or desktop apps (http/https only); Paneboard never launches them.",
+    "_comment": "Managed terminals are OFF by default. Set enabled to true (or PANEBOARD_TERMINALS=1) and restart MissionPerch. A terminal starts only in one of sources.git.repos, picked by id; MissionPerch never takes a folder, command or env var from the page. maxSessions and bufferBytes are optional. generic adds your own commands (argv list, read from this file only; classifyMode strict asks before anything that is not a read-only command). appTiles are links to phone or desktop apps (http/https only); MissionPerch never launches them.",
     "enabled": false,
     "maxSessions": 8,
     "bufferBytes": 262144,

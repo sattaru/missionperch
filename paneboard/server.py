@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paneboard local server: serves this folder statically and GET /api/items, /api/sessions, /api/session (read-only transcript viewer) and /api/session-insights (counts only).
+"""MissionPerch local server: serves this folder statically and GET /api/items, /api/sessions, /api/session (read-only transcript viewer) and /api/session-insights (counts only).
 
 Also read-only calendar feeds (/api/calendars, /api/calendar-events); the calendar write endpoints need a token.
 Binds to 127.0.0.1 only. Python 3 stdlib only. Run: python serve.py
@@ -1687,8 +1687,8 @@ TOOLBOX = toolbox.Toolbox(TOOLBOX_CATALOG, TOOLBOX_PATHS, toolbox.GitHubRefreshe
 
 
 # ------------------------------------------------------------------ MCP (read-only)
-# Paneboard never writes another tool's config and never launches an MCP server. mcp_scan / mcp_snippets are imported
-# lazily inside the handlers, so a broken module or catalog only breaks the MCP page, never the rest of Paneboard.
+# MissionPerch never writes another tool's config and never launches an MCP server. mcp_scan / mcp_snippets are imported
+# lazily inside the handlers, so a broken module or catalog only breaks the MCP page, never the rest of MissionPerch.
 MCP_CATALOG = config.env("MCP_CATALOG") or resources.get("data", "mcp_catalog.json")
 MCP_PATHS = None  # tests inject an mcp_scan.Paths; None means the real environment
 MCP_TTL = 10
@@ -1729,7 +1729,7 @@ def _mcp_fit(data):
 
 
 def mcp_payload(refresh=False):
-    """JSON bytes of mcp_scan.scan() plus the list of paths Paneboard looked in. Cached MCP_TTL seconds."""
+    """JSON bytes of mcp_scan.scan() plus the list of paths MissionPerch looked in. Cached MCP_TTL seconds."""
     ms = _mcp_import("mcp_scan")
     with _mcp_lock:
         if not refresh and _mcp_cache["data"] is not None and time.time() - _mcp_cache["at"] < MCP_TTL:
@@ -1771,7 +1771,7 @@ def mcp_catalog():
 
 # ------------------------------------------------------------------ managed terminals (flag, OFF by default)
 # /api/terminals* only (/api/sessions is the read-only transcript lister and is not touched). sessions.py and
-# safety.py are imported lazily, only when the flag is on, so a broken module can never break the rest of Paneboard.
+# safety.py are imported lazily, only when the flag is on, so a broken module can never break the rest of MissionPerch.
 # cwd comes ONLY from a tracked-repo id; no route accepts a client path, command line, env var or argv.
 TERM_CFG = CFG.terminals if isinstance(getattr(CFG, "terminals", None), dict) else {}
 TERMINALS_ENABLED = (str(os.environ.get("PANEBOARD_TERMINALS", "")).strip().lower() in ("1", "true", "on", "yes")
@@ -2454,7 +2454,7 @@ def term_status():
                 "limits": {"maxSessions": int(st.max_sessions), "bufferKb": int(st.buffer_bytes) // 1024},
                 "howToEnable": None, "problem": None}
     except Exception:  # noqa: BLE001  (no exception text: it could carry a path)
-        return dict(off, enabled=True, howToEnable=None, problem="Managed terminals could not start. See the Paneboard log.")
+        return dict(off, enabled=True, howToEnable=None, problem="Managed terminals could not start. See the MissionPerch log.")
 
 
 def _term_view(info, rmap):
@@ -2895,7 +2895,7 @@ class Handler(SimpleHTTPRequestHandler):
             ok = hmac.compare_digest(tok, BRIDGE_TOKEN.encode("utf-8")) or ok
         return ok
 
-    MCP_DOWN = {"error": "unavailable", "message": "The MCP scanner or catalog could not be loaded. The rest of Paneboard still works."}
+    MCP_DOWN = {"error": "unavailable", "message": "The MCP scanner or catalog could not be loaded. The rest of MissionPerch still works."}
 
     def _mcp_get(self, u):
         """GET /api/mcp, /api/mcp/catalog, /api/mcp/snippet. Read-only; never echoes raw config text or exception text."""
@@ -3034,7 +3034,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             self._term_err(404, "not_found", "No such terminals route.")
         except TermUnavailable:
-            self._term_err(503, "unavailable", "Managed terminals could not be loaded. The rest of Paneboard still works.")
+            self._term_err(503, "unavailable", "Managed terminals could not be loaded. The rest of MissionPerch still works.")
         except Exception as e:  # noqa: BLE001  (SessionError is mapped; nothing else echoes exception text)
             if type(e).__name__ == "SessionError" and hasattr(e, "code") and hasattr(e, "message"):
                 self._term_session_error(e)
@@ -3147,7 +3147,7 @@ class Handler(SimpleHTTPRequestHandler):
                     return
                 reason = re.sub(r"[\x00-\x1f\x7f]", " ", reason or "").strip()
                 if action == "trip":
-                    mgr.kill_switch.trip(reason or "manual (Paneboard)")  # its listener audits the trip and kills every session
+                    mgr.kill_switch.trip(reason or "manual (MissionPerch)")  # its listener audits the trip and kills every session
                 else:
                     from . import safety as _sf  # noqa: PLC0415
                     try:  # audit first, fail closed: an unrecorded reset is refused
@@ -3178,7 +3178,7 @@ class Handler(SimpleHTTPRequestHandler):
                 elif r.get("sent"):
                     self._json(200, {"sent": True})
                 else:
-                    self._json(403, {"error": "blocked", "message": "Paneboard blocked this input.",
+                    self._json(403, {"error": "blocked", "message": "MissionPerch blocked this input.",
                                      "reasons": list(r.get("reasons") or [])})
                 return
             if kind == "approve":
@@ -3225,7 +3225,7 @@ class Handler(SimpleHTTPRequestHandler):
                     repo_lookup=lambda p: rmap.get(os.path.normcase(os.path.realpath(p))),
                 )
                 if r.get("error") == "blocked":
-                    self._json(403, {"error": "blocked", "message": "Paneboard blocked this input.",
+                    self._json(403, {"error": "blocked", "message": "MissionPerch blocked this input.",
                                      "reasons": list(r.get("reasons") or []),
                                      "targets": r.get("targets") or [], "warnings": r.get("warnings") or []})
                 elif r.get("preview"):
@@ -3274,7 +3274,7 @@ class Handler(SimpleHTTPRequestHandler):
                     repo_lookup=lambda p: rmap.get(os.path.normcase(os.path.realpath(p))),
                 )
                 if r.get("error") == "blocked":
-                    self._json(403, {"error": "blocked", "message": "Paneboard blocked this input.",
+                    self._json(403, {"error": "blocked", "message": "MissionPerch blocked this input.",
                                      "reasons": list(r.get("reasons") or [])})
                 elif r.get("preview"):
                     self._json(200, {"preview": True, "draft": r["draft"], "to_status": r["to_status"],
@@ -3364,7 +3364,7 @@ class Handler(SimpleHTTPRequestHandler):
             _drop_wrapped_pid(sid)
             self._json(200, {"killed": True})
         except TermUnavailable:
-            self._term_err(503, "unavailable", "Managed terminals could not be loaded. The rest of Paneboard still works.")
+            self._term_err(503, "unavailable", "Managed terminals could not be loaded. The rest of MissionPerch still works.")
         except Exception as e:  # noqa: BLE001  (SessionError is mapped; nothing else echoes exception text)
             if type(e).__name__ == "SessionError" and hasattr(e, "code") and hasattr(e, "message"):
                 self._term_session_error(e)
@@ -3446,7 +3446,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not self._origin_ok() or not sfs_ok:
                 self._json(403, {"error": "forbidden", "message": "Cross-site request refused."})
             else:
-                self._json(403, {"error": "forbidden", "message": "Missing or stale token. Reload Paneboard and try again."})
+                self._json(403, {"error": "forbidden", "message": "Missing or stale token. Reload MissionPerch and try again."})
             return
         try:
             n = int(self.headers.get("Content-Length") or 0)
@@ -3815,7 +3815,7 @@ def _auto_repos_enabled():
 
 
 def main():
-    """Start Paneboard (what `python serve.py` did). Blocks until Ctrl+C or SIGTERM."""
+    """Start MissionPerch (what `python serve.py` did). Blocks until Ctrl+C or SIGTERM."""
     if _auto_repos_enabled():
         try:
             discovered_repos = auto_discover_local_repos(
@@ -3832,7 +3832,7 @@ def main():
     try:
         srv = DockServer((HOST, PORT), Handler)
     except OSError:
-        log("port %d is already in use; Paneboard is probably already running. Exiting." % PORT)
+        log("port %d is already in use; MissionPerch is probably already running. Exiting." % PORT)
         sys.exit(1)
     def _warm_outcomes_and_impact():
         try:
@@ -3877,9 +3877,9 @@ def main():
         token_eff.kick(30)  # default window only; never a 400-day scan
 
     threading.Thread(target=_warm_all, name="startup-warm", daemon=True).start()
-    log("Paneboard serving http://%s:%d/index.html (localhost only)" % (HOST, PORT))
+    log("MissionPerch serving http://%s:%d/index.html (localhost only)" % (HOST, PORT))
     if sys.stdout is not None:
-        print("Paneboard serving http://%s:%d/index.html  (localhost only; writes: calendar feeds, read-only Jira settings and the local data file, all token-protected)" % (HOST, PORT), flush=True)
+        print("MissionPerch serving http://%s:%d/index.html  (localhost only; writes: calendar feeds, read-only Jira settings and the local data file, all token-protected)" % (HOST, PORT), flush=True)
     def _sigterm(*_a):
         raise KeyboardInterrupt  # same clean path as Ctrl+C: stop serving, then stop every managed terminal
 

@@ -1,4 +1,4 @@
-"""Tests for the local Paneboard data file (GET/PUT /api/state). Run: python -m unittest discover -s tests -v. Stdlib only."""
+"""Tests for the local MissionPerch data file (GET/PUT /api/state). Run: python -m unittest discover -s tests -v. Stdlib only."""
 import atexit
 import glob
 import http.client

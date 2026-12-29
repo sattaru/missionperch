@@ -1,6 +1,6 @@
 """A small VT100 / xterm-subset screen emulator (standard library only; Python 3.9+).
 
-Paneboard feeds every managed terminal's (already redacted) output through one Screen per session so the
+MissionPerch feeds every managed terminal's (already redacted) output through one Screen per session so the
 Terminals page can show what a full-screen CLI (claude, agy, codex, gemini, a shell) actually has on screen,
 instead of an escape-stripped stream where repaints merge lines and words run together.
 

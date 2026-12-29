@@ -1,4 +1,4 @@
-"""Antigravity (agy) conversations for the Paneboard Sessions page. Stdlib only, read-only.
+"""Antigravity (agy) conversations for the MissionPerch Sessions page. Stdlib only, read-only.
 
 Reads ONLY (under ~/.gemini):
   antigravity-cli/history.jsonl                                   (prompt text, timestamp, workspace, conversationId)

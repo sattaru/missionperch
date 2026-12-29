@@ -4,7 +4,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "paneboard"
+name = "missionperch"
 dynamic = ["version"]
 description = "A local, loopback-only dashboard for your AI coding sessions, notes, calendar and tools."
 readme = "README.md"
@@ -26,17 +26,19 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Software Development",
 ]
-# [project.urls] is left out on purpose until the public repository address is final.
+[project.urls]
+Repository = "https://github.com/sattaru/missionperch"
 
 [project.optional-dependencies]
 # Windows PTY backend for managed terminals (full-screen CLIs). Optional; pipe mode works without it.
 pty = ["pywinpty>=2.0; sys_platform == 'win32'"]
 
 [project.scripts]
+missionperch = "paneboard.cli:main"
 paneboard = "paneboard.cli:main"
 
 [tool.setuptools]
-packages = ["paneboard"]
+packages = ["paneboard", "missionperch"]
 include-package-data = false
 
 [tool.setuptools.package-data]

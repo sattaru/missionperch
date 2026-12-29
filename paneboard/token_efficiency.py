@@ -1,4 +1,4 @@
-"""Token-efficiency metrics for Paneboard. Stdlib only, read-only, localhost.
+"""Token-efficiency metrics for MissionPerch. Stdlib only, read-only, localhost.
 
 PRIVACY: everything here is counts, sizes and timestamps. The inputs are the hourly token buckets and the per-model /
 per-tool counters that session_insights.py and agy_insights.py already keep in memory. The context-overhead section reads
@@ -24,7 +24,7 @@ EARLY_MINUTES = 30
 EARLY_CAP_X = 3.0
 BURN_WINDOW_MIN = 60
 NOTE = ("Estimate only: blocks are built from hourly token buckets, so a block starts at the beginning of the first hour with "
-        "activity (not the exact first message), and Anthropic's real rolling window may differ. No plan limits are known to Paneboard; "
+        "activity (not the exact first message), and Anthropic's real rolling window may differ. No plan limits are known to MissionPerch; "
         "use Claude's /usage for the enforced numbers.")
 OVERHEAD_CAVEAT = ("Upper bound only. Most of this fixed context is served from the prompt cache (cache reads), so the real cost "
                    "is far lower than the token count suggests. Characters / 4 is a rough token estimate.")

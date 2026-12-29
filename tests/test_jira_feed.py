@@ -182,7 +182,7 @@ class FetchTests(MockCase):
         want = {"401": "Atlassian rejected the email or token. Check both and that the token was created for this account.",
                 "403": "This token cannot read those issues (permission).",
                 "404": "That Atlassian site was not found. Use the name before .atlassian.net.",
-                "429": "Atlassian is rate limiting requests. Paneboard will retry later."}
+                "429": "Atlassian is rate limiting requests. MissionPerch will retry later."}
         for mode, msg in want.items():
             self.mst.mode = mode
             with self.assertRaises(JiraError) as cm:

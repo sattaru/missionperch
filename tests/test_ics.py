@@ -1,4 +1,4 @@
-"""Run: python -m unittest discover -s tests -v   (from the Paneboard folder). Stdlib only, no network."""
+"""Run: python -m unittest discover -s tests -v   (from the MissionPerch folder). Stdlib only, no network."""
 import atexit
 import http.client
 import json

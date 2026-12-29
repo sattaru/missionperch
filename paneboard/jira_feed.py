@@ -1,4 +1,4 @@
-"""Paneboard read-only Jira integration.
+"""MissionPerch read-only Jira integration.
 
 Config lives in jira.local.json: {site, email, tokenEnc (DPAPI base64), enc, jql, createdAt, lastSync, lastError}.
 The API token is encrypted with DPAPI (current user) when possible, decrypted in memory for one fetch, and is never
@@ -45,15 +45,15 @@ MSG = {
     "auth": "Atlassian rejected the email or token. Check both and that the token was created for this account.",
     "forbidden": "This token cannot read those issues (permission).",
     "not_found": "That Atlassian site was not found. Use the name before .atlassian.net.",
-    "rate_limited": "Atlassian is rate limiting requests. Paneboard will retry later.",
-    "timeout": "Atlassian did not answer within 15 seconds. Paneboard will retry later.",
+    "rate_limited": "Atlassian is rate limiting requests. MissionPerch will retry later.",
+    "timeout": "Atlassian did not answer within 15 seconds. MissionPerch will retry later.",
     "network": "Could not reach Atlassian. Check your internet connection.",
-    "bad_json": "Atlassian sent a reply Paneboard could not read.",
+    "bad_json": "Atlassian sent a reply MissionPerch could not read.",
     "bad_type": "Atlassian sent an unexpected kind of reply.",
-    "too_large": "Atlassian's reply was too large for Paneboard to read.",
-    "redirect": "Atlassian answered with a redirect, which Paneboard does not follow. Check the site name.",
+    "too_large": "Atlassian's reply was too large for MissionPerch to read.",
+    "redirect": "Atlassian answered with a redirect, which MissionPerch does not follow. Check the site name.",
     "bad_jql": "Jira rejected the JQL query. Check the Advanced JQL field.",
-    "server": "Atlassian is having problems. Paneboard will retry later.",
+    "server": "Atlassian is having problems. MissionPerch will retry later.",
     "unreadable": UNREADABLE,
 }
 
@@ -179,7 +179,7 @@ def _get(site, path, auth, base):
             conn = http.client.HTTPConnection(base[0], base[1], timeout=TIMEOUT)
         else:
             conn = http.client.HTTPSConnection(site, 443, timeout=TIMEOUT)
-        conn.request("GET", path, headers={"Authorization": auth, "Accept": "application/json", "User-Agent": "Paneboard-readonly/1"})
+        conn.request("GET", path, headers={"Authorization": auth, "Accept": "application/json", "User-Agent": "MissionPerch-readonly/1"})
         r = conn.getresponse()
         code = r.status
         if code in (301, 302, 303, 307, 308) or 300 <= code < 400:

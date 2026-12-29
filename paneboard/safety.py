@@ -1,4 +1,4 @@
-"""Paneboard safety layer: risky-input classifier, kill switch, confirm tokens and audit log.
+"""MissionPerch safety layer: risky-input classifier, kill switch, confirm tokens and audit log.
 
 Standard library only; runs on Python 3.9+. Nothing here starts a process.
 
@@ -1293,7 +1293,7 @@ class AuditLog:
     and never has to lower the counter, so a crash during recovery is just another crash.
 
     THREAT MODEL (be precise: the key sits next to the log). An attacker with the same OS-user file access as
-    Paneboard can read the key, so this log is tamper-EVIDENT, not tamper-proof.
+    MissionPerch can read the key, so this log is tamper-EVIDENT, not tamper-proof.
       Detected (no external anchor needed), when the attacker does NOT use the key:
         - editing, inserting, reordering or deleting any row (including the first row of the oldest file);
         - truncating the tail; recomputing the chain or head without the key; forging the counter;

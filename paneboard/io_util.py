@@ -1,6 +1,6 @@
 """Shared atomic private file writer (Python stdlib only, Windows + POSIX).
 
-Every local Paneboard data/config/cache file written to disk goes through `atomic_write_bytes`:
+Every local MissionPerch data/config/cache file written to disk goes through `atomic_write_bytes`:
 - creates parent directory (mode 0700 where supported)
 - opens a unique sibling temp file with O_CREAT | O_EXCL | O_BINARY (mode 0600)
 - loops os.write() until all bytes are written
